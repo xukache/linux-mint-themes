@@ -1,67 +1,148 @@
-# linux-mint-themes
+<h1 align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/pineveil.svg#still">
+    <img src="docs/images/pineveil.svg" width="100%" alt="松霭 Pineveil · Linux Mint Cinnamon 主题合集">
+  </picture>
+</h1>
 
-Linux Mint Cinnamon 主题合集，收录桌面、GTK 应用程序、图标和鼠标指针主题。每个系列都有自己的名称、预览和安装说明。
+<p align="center">
+  <strong>松霭 · Linux Mint Cinnamon 主题</strong><br>
+  中性灰的窗口，松绿色的文件夹。桌面、GTK 应用和图标一起切换深浅模式。
+</p>
 
-## 松霭 · Pineveil
+<p align="center">
+  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz"><strong>下载完整包</strong></a> ·
+  <a href="https://github.com/xukache/linux-mint-themes/releases/latest">发布说明</a> ·
+  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/SHA256SUMS">校验</a>
+</p>
 
-**下载 1.0.0**　打开本仓库的 **Releases → 松霭 · Pineveil 1.0.0**，选择 `Pineveil.tar.xz` 即可安装整套主题。只需要图标或指针时，可在发布页单独下载。[查看安装说明](docs/INSTALL.md)
+<p align="center">
+  <a href="#快速安装">安装</a> ·
+  <a href="#文件图标">图标</a> ·
+  <a href="#五套独立的鼠标指针">指针</a> ·
+  <a href="#桌面预览">日历</a> ·
+  <a href="docs/INSTALL.md#手动安装与卸载">卸载</a>
+</p>
 
-松霭是合集的第一个系列。顶栏和侧栏使用中性灰，绿色集中在按钮、焦点和细边框。桌面、应用程序和图标可跟随系统切换深浅模式。Nemo 的文件夹在深色背景上用灰绿，在浅色背景上用松绿，同类文件共用一种图标。
+<a name="linux-mint-themes"></a>
+<a name="松霭--pineveil"></a>
 
-| 深色 · 灰绿 | 浅色 · 松绿 |
-| --- | --- |
-| [![松霭深色文件管理器](docs/images/dark.png)](docs/images/dark.png) | [![松霭浅色文件管理器](docs/images/light.png)](docs/images/light.png) |
-| `Pineveil-Dark` · 文件夹 `#88AF99` | `Pineveil-Light` · 文件夹 `#567F6C` |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/dark.png">
+  <img src="docs/images/light.png" width="100%" alt="松霭主题下的 Nemo 文件管理器，左侧是位置列表，右侧是文件夹和各类文件图标">
+</picture>
 
-[深色日历](docs/images/calendar-dark.png) · [浅色日历](docs/images/calendar-light.png)
+<p align="center">
+  <a href="docs/images/dark.png">深色 · 灰绿</a> ·
+  <a href="docs/images/light.png">浅色 · 松绿</a><br>
+  <sub>预览跟随系统外观，点击可看原图。</sub>
+</p>
 
-### 五套独立的鼠标指针
+## 快速安装
 
-[![松霭五款 Xcursor 指针在深浅背景上的效果](docs/images/cursors.png)](docs/images/cursors.png)
+在 Linux Mint 的软件管理器中安装 `papirus-icon-theme`，用于补齐松霭未覆盖的图标。只想换[鼠标指针](#五套独立的鼠标指针)可以跳过这一步。
 
-| 方案 | 设置中的名称 | 造型 |
-| --- | --- | --- |
-| A 雪瓷 | `Pineveil-Porcelain` | 白色箭头与蓝灰切面 |
-| C 折光 | `Pineveil-Prism` | 蓝紫折纸 |
-| F 玄石 | `Pineveil-Basalt` | 炭黑直边与白色细边 |
-| G 象牙 | `Pineveil-Ivory` | 圆角暖白 |
-| H 雾帆 | `Pineveil-Sail` | 雾蓝帆形 |
+**1. 下载并校验。** 把 [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz) 和 [SHA256SUMS](https://github.com/xukache/linux-mint-themes/releases/latest/download/SHA256SUMS) 放在同一目录，在该目录打开终端。
 
-只需指针时，在项目或完整包根目录运行 `./install.sh --cursors`。也可指定单款，例如 `./install.sh --cursors Pineveil-Sail`。在「系统设置 → 主题 → 高级设置 → 鼠标指针」中选择。深浅模式切换时保留当前指针，五款都能单独安装，无需 Papirus。
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+```
 
-### 快速安装
+**2. 解压并安装。** 确认 `Pineveil.tar.xz` 校验通过后，在 Linux 上用普通账户运行以下命令，无需 `sudo`。
 
-先在 Mint 软件管理器安装 `papirus-icon-theme`。下载完整发布包并解压，或在 Linux 上克隆本项目。进入含有 `install.sh` 的目录，用普通账户执行以下命令。
+```sh
+tar -xJf Pineveil.tar.xz
+cd Pineveil
+./install.sh
+```
+
+**3. 选择深色或浅色。** 运行 `./install.sh` 会安装深浅两版和五款指针，保留当前桌面和指针选择。进入「系统设置 → 主题 → 高级设置」，将「应用程序」「图标」「桌面」都设为 `Pineveil-Dark` 或 `Pineveil-Light`。
+
+### 让桌面跟随系统
+
+希望安装后立即应用，并在每次登录时自动同步，可以把上面最后一行换成下面的命令。已经安装过也可以在同一目录执行。
 
 ```sh
 ./install.sh --sync
 ```
 
-这会安装松霭的深浅两个版本和五款指针，保留当前指针及其大小，立即应用当前偏好的版本并启用 Cinnamon 登录同步。只需安装文件时使用 `./install.sh`，再到「系统设置 → 主题 → 高级设置」为「应用程序」「图标」「桌面」选择同一版本。
+自动同步需要已登录的 Cinnamon 桌面、用户级 systemd、Python 3 和 `python3-gi`。在「系统设置 → 主题 → 设置 → 深色模式」切换偏好后，桌面、应用和图标会一起更新，壁纸、鼠标指针和指针大小保持原样。高对比度模式下暂停同步。
 
-[安装、切换和卸载](docs/INSTALL.md) · [来源与修改记录](docs/CREDITS.md) · [图标与界面用语](docs/GLOSSARY.md)
+[暂停或恢复同步](docs/INSTALL.md#暂停和恢复同步) · [手动安装与卸载](docs/INSTALL.md#手动安装与卸载) · [适配范围](docs/INSTALL.md#适配范围)
+
+## 文件图标
+
+Nemo 的深色版使用灰绿色文件夹 `#88AF99`，浅色版使用松绿色文件夹 `#567F6C`。同类文件共用一种图标，小尺寸列表另有 16 像素的文件图标。
+
+**[只下载图标](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-icons.tar.xz)** · 安装 Papirus 后，将压缩包内的 `Pineveil-Dark` 和 `Pineveil-Light` 两个目录复制到 `~/.local/share/icons/`，保留相对符号链接。重新打开主题设置，在「图标」中选一款即可。
+
+## 五套独立的鼠标指针
+
+[![雪瓷、折光、玄石、象牙和雾帆在深浅背景上的箭头、链接、文本、抓取和等待状态](docs/images/cursors.png)](docs/images/cursors.png)
+
+**[下载五款合集](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-cursors.tar.xz)**，或点下表中的中文名单独下载。每款都能独立使用，无需 Papirus。
+
+| 下载 | 设置名称与外观 |
+| --- | --- |
+| [A 雪瓷](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-Porcelain.tar.xz) | `Pineveil-Porcelain`<br>白色箭头、蓝灰切面 |
+| [C 折光](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-Prism.tar.xz) | `Pineveil-Prism`<br>蓝紫折纸 |
+| [F 玄石](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-Basalt.tar.xz) | `Pineveil-Basalt`<br>炭黑直边、白描边 |
+| [G 象牙](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-Ivory.tar.xz) | `Pineveil-Ivory`<br>圆角暖白 |
+| [H 雾帆](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-Sail.tar.xz) | `Pineveil-Sail`<br>雾蓝帆形 |
+
+- **下载了指针包**，解压后把所需的 `Pineveil-*` 目录复制到 `~/.icons/`，保留符号链接。
+- **使用完整包或源码**，在含 `install.sh` 的目录运行 `./install.sh --cursors` 安装五款。仅安装雾帆可用 `./install.sh --cursors Pineveil-Sail`。
+
+重新打开「系统设置 → 主题 → 高级设置 → 鼠标指针」选择新款式。部分应用需要重启才能看到效果。[查看尺寸、安装路径与卸载方法](docs/INSTALL.md#只安装鼠标指针)
+
+## 桌面预览
+
+<p align="center">
+  <a href="docs/images/calendar-dark.png"><img src="docs/images/calendar-dark.png" width="49%" alt="松霭深色桌面的顶栏与日历"></a>
+  <a href="docs/images/calendar-light.png"><img src="docs/images/calendar-light.png" width="49%" alt="松霭浅色桌面的顶栏与日历"></a>
+</p>
+
+松霭是这套 Linux Mint Cinnamon 主题合集的第一个系列。桌面主题已在 Cinnamon 6.8.7 的 X11 会话中测试。GTK 3 样式主要针对 Nemo 和系统设置，GTK 2、GTK 4 沿用对应基础主题的资源。点击日历截图可查看原图。
 
 ## 项目结构
 
 | 位置 | 用途 |
 | --- | --- |
-| `themes/Pineveil-{Dark,Light}/` | Cinnamon 桌面和 GTK 2、3、4 样式及资源 |
-| `icons/Pineveil-{Dark,Light}/` | 文件夹、文件类型和操作符号，含 16 像素专用文件图标 |
-| `cursors/Pineveil-*/` | 五套可直接安装的 Xcursor 文件、兼容名称和 Cinnamon 缩略图 |
-| `cursors/src/` | 指针 SVG 源图和兼容名称表 |
-| `sync/` | 可选的 Cinnamon 深浅模式同步程序和用户服务 |
-| `docs/` | 安装说明、来源、术语和示例截图 |
-| `scripts/` | 从项目文件构建发布包 |
-| `tests/` | 安装、图标解析和深浅切换测试，含示例文件 |
-| `dist/` | 本地生成的发布包及校验值，不纳入版本控制 |
+| [themes/](themes/) | 深浅两版 Cinnamon 桌面和 GTK 样式 |
+| [icons/](icons/) | 文件夹、文件类型与操作图标 |
+| [cursors/](cursors/) | 五套 Xcursor 主题、兼容名称与缩略图 |
+| [cursors/src/](cursors/src/) | 指针 SVG 源图和兼容名称表 |
+| [sync/](sync/) | 可选的深浅同步程序与用户服务 |
+| [docs/](docs/) | 安装说明、来源、术语与预览 |
+| [scripts/](scripts/) · [tests/](tests/) | 指针构建、打包和隔离测试 |
+| `dist/` | 本地生成的发布包与校验文件，未纳入版本控制 |
 
 ## 维护和发布
 
-桌面、应用程序和图标以 `themes/` 和 `icons/` 中的文件为准。Cinnamon 桌面样式位于各版本的 `cinnamon/cinnamon.css`，GTK 3 主样式在 `gtk-3.0/gtk.css`。图标中的 `scalable/places` 是文件夹，`scalable/actions` 是操作符号，`scalable/mimetypes` 和 `16x16/mimetypes` 是文件类型。添加同类格式时优先增加指向原 SVG 的相对符号链接。
+<details>
+<summary>修改桌面、应用样式和图标</summary>
 
-指针使用 `cursors/src/` 中的 SVG 和 `scripts/build_cursors.py` 中的热点、动画与辅助图形。修改后在项目根目录运行 `/usr/bin/python3 -B scripts/build_cursors.py`，需要 PyGObject、GdkPixbuf 的 SVG 加载器和 `xcursorgen`。生成文件随项目提供，安装时无需重新编译。可加 `--output 目录` 对照测试构建，使用空目录可避免已废弃的文件残留。
+各版本的桌面样式在 `cinnamon/cinnamon.css`，GTK 3 主样式在 `gtk-3.0/gtk.css`。图标中的 `scalable/places` 存放文件夹，`scalable/actions` 存放操作符号，`scalable/mimetypes` 和 `16x16/mimetypes` 存放文件类型。添加同类格式时，优先用相对符号链接指向原 SVG。
 
-在项目根目录构建并测试。构建只读取本项目的正式文件，测试在临时主目录内安装。
+</details>
+
+<details>
+<summary>重建鼠标指针</summary>
+
+[构建脚本](scripts/build_cursors.py)定义热点、动画与辅助图形。修改 SVG 后，需要 PyGObject、GdkPixbuf 的 SVG 加载器和 `xcursorgen`。在项目根目录执行以下命令。
+
+```sh
+/usr/bin/python3 -B scripts/build_cursors.py
+```
+
+可加 `--output 目录` 在空目录中对照测试，避免留下已废弃的文件。仓库已提供生成文件，普通安装无需编译。
+
+</details>
+
+<details>
+<summary>构建、校验并发布新版本</summary>
+
+在 Linux 上从项目根目录执行。测试会使用临时主目录。
 
 ```sh
 /usr/bin/python3 -B scripts/package.py
@@ -69,11 +150,10 @@ Linux Mint Cinnamon 主题合集，收录桌面、GTK 应用程序、图标和�
 /usr/bin/python3 -B tests/check_release.py
 ```
 
-- `dist/Pineveil.tar.xz` 是完整包，含深浅两版桌面、应用程序和图标主题、五款指针、可选同步服务、安装脚本及说明。
-- `dist/Pineveil-icons.tar.xz` 是独立图标包，解压后可直接复制到图标目录。
-- `dist/Pineveil-cursors.tar.xz` 为指针合集。另有五个以主题名命名的独立包，例如 `dist/Pineveil-Sail.tar.xz`。解压后把所需主题目录复制到 `~/.icons/`。
-- `dist/SHA256SUMS` 用于校验全部压缩包。
+[打包脚本](scripts/package.py)保留相对符号链接，统一所有者和时间戳。完整包内的 README 来自 [安装说明](docs/INSTALL.md)。`dist/` 中还会生成独立图标包、指针合集、五个单款包和 `SHA256SUMS`。设计探索、个人配置、缓存和测试素材不进入发布包。
 
-发布时使用上述构建产物。打包脚本保留 Linux 相对链接，并统一归档的所有者和时间戳。设计探索、个人配置、图标缓存和测试素材不进入发布包。发布前请确认[第三方来源和独立作品的授权范围](docs/CREDITS.md)。
+发布前核对[来源与授权范围](docs/CREDITS.md)。在 [.github/releases/](.github/releases/) 中准备与版本标签同名的 `.md.in` 说明。推送新的 `pineveil-vX.Y.Z` 正式标签后，[GitHub Actions](.github/workflows/pineveil-release.yml) 会构建并发布附件。普通分支推送不会发布新版本。首页下载链接使用固定的附件名，发布其他主题系列时请一并检查这些链接。
 
-发布松霭新版本时，在 `.github/releases/` 中准备与版本标签同名的 `.md.in` 说明文件。推送形如 `pineveil-v1.0.0` 的正式版本标签会触发 GitHub Actions，从该提交构建并发布附件。普通分支推送不会触发发布。
+</details>
+
+[安装手册](docs/INSTALL.md) · [来源与修改记录](docs/CREDITS.md) · [图标与界面用语](docs/GLOSSARY.md)
