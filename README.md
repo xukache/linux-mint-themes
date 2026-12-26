@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+<p align="center"><strong>简体中文</strong> · <a href="README_en.md">English</a></p>
+
 <p align="center">
   <strong>松霭 · Linux Mint Cinnamon 主题</strong><br>
   中性灰的窗口，松绿色的文件夹。桌面、GTK 应用和图标一起切换深浅模式。
