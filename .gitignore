@@ -1,0 +1,33 @@
+# Local experiments, session notes and generated archives
+/.scratch/
+/references/
+/dist/
+__pycache__/
+*.py[cod]
+icon-theme.cache
+.DS_Store
+*~
+.vscode/
+.idea/
+
+# Local accounts, editor sessions, logs and credentials
+.codex/
+.agents/
+.orca/
+.ssh/
+.gnupg/
+.direnv/
+.env
+.env.*
+!.env.example
+*.log
+*.bak
+*.swp
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+.git-credentials
+.netrc

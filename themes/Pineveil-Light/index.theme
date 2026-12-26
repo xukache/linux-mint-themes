@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Pineveil-Light
+Comment=Pineveil based on Mint-Y-Teal
+
+[X-GNOME-Metatheme]
+GtkTheme=Pineveil-Light
+IconTheme=Pineveil-Light

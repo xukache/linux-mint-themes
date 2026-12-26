@@ -1,0 +1,12 @@
+[Unit]
+Description=Pineveil desktop, GTK and icon theme sync for Cinnamon
+PartOf=cinnamon-session.target
+
+[Service]
+Type=exec
+ExecStart=/usr/bin/python3 -I %h/.local/libexec/pineveil_sync.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=cinnamon-session.target

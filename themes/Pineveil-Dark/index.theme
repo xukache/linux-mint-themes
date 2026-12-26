@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Pineveil-Dark
+Comment=Pineveil based on Orchis-Dark
+
+[X-GNOME-Metatheme]
+GtkTheme=Pineveil-Dark
+IconTheme=Pineveil-Dark

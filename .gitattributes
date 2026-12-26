@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.zip binary
+*.tar.xz binary
+*.svg text eol=lf
+/cursors/Pineveil-*/cursors/* binary
+/.scratch export-ignore
+/references export-ignore
+/dist export-ignore

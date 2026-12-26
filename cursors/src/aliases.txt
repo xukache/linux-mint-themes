@@ -1,0 +1,46 @@
+# Each line names an Xcursor file followed by its direct sibling links.
+left_ptr default arrow top_left_arrow left-arrow-pointer wayland-cursor default_cursor left-pointer
+right_ptr right-arrow-pointer draft_large draft_small
+hand2 pointer hand pointing_hand pointing-hand pointinghand link-select
+grab hand1 openhand open_hand open-hand
+grabbing closedhand closed_hand closed-hand
+xterm text ibeam i-beam text_cursor
+vertical-text vertical_text
+move fleur all-scroll all-resize size_all size-all pointer-move move-all
+cell plus cross-plus
+crosshair cross cross_reverse diamond_cross tcross dotbox dot_box_mask draped_box target icon precision
+wait watch busy clock
+left_ptr_watch progress left_ptr_wait half-busy appstarting
+help question_arrow left_ptr_help whats_this dnd-ask dnd_ask question
+copy dnd-copy dnd_copy drag-copy
+alias link dnd-link dnd_link drag-link
+dnd-move dnd_move drag-move
+context-menu context_menu
+not-allowed forbidden crossed_circle circle invalid not_allowed
+no-drop dnd_no_drop dnd-no-drop dnd-none dnd_none no_drop
+ew-resize e-resize w-resize left_side right_side left_tee right_tee sb_h_double_arrow h_double_arrow size-hor size_hor split_h col-resize h-resize horizontal-resize
+ns-resize n-resize s-resize top_side bottom_side top_tee bottom_tee sb_v_double_arrow v_double_arrow double_arrow size-ver size_ver split_v row-resize v-resize vertical-resize
+nwse-resize nw-resize se-resize top_left_corner bottom_right_corner bd_double_arrow size_fdiag size-fdiag ul_angle lr_angle
+nesw-resize ne-resize sw-resize top_right_corner bottom_left_corner fd_double_arrow size_bdiag size-bdiag ur_angle ll_angle
+sb_down_arrow down-arrow down_arrow
+sb_up_arrow up-arrow up_arrow center_ptr
+sb_right_arrow right-arrow right_arrow
+sb_left_arrow left-arrow left_arrow
+X_cursor x-cursor pirate kill
+zoom-in zoom_in zoomIn
+zoom-out zoom_out zoomOut
+color-picker color_picker eyedropper
+pencil draft
+# Legacy X11 bitmap names used by desktop applications.
+left_ptr_watch 00000000000000020006000e7e9ffc3f 08e8e1c95fe2fc01f976f1e063a24ccd 3ecb610c1bf2410f44200f48c40d3599
+ns-resize 00008160000006810000408080010102 2870a09082c103050810ffdffffe0204
+ew-resize 028006030e0e7ebffc7f7070c0600140 14fef782d02440884392942c1120523 14fef782d02440884392942c11205230
+nwse-resize c7088f0f3e6c8088236ef8e1e3e70000
+nesw-resize fcf1c3c7cd4491d801f1e1c78f100000
+not-allowed 03b6e0fcb3499374a867c041f52298f0
+copy 1081e37283d90000800003c07f3ef6bf 6407b0e94181790501fd1e167b474872 b66166c04f8c3109214a4fbd64a50fc8
+alias 3085a0e285430894940527032f8b26df 640fb0e74195791501fd1ed57b41487f a2a266d0498c3104214a47bd64ab0fc8
+move 4498f0e0c1937ffe01fd06f973665830 9081237383d90e509aa00f00170e968f
+help 5c6cd98b3f3ebcb1f9c7f1c204630408 d9ce0ab605698f320427677b458ad60b
+hand2 9d800788f1b08800ae810202380a0822 e29285e634086352946a0e7090d73106
+grabbing fcf21c00b30f7e3f83fe0dfd12e71cff
