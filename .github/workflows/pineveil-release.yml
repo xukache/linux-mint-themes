@@ -1,0 +1,44 @@
+name: Publish Pineveil
+
+on:
+  push:
+    tags:
+      - 'pineveil-v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and check the packages from the tagged commit
+        shell: bash
+        run: |
+          notes=".github/releases/$GITHUB_REF_NAME.md.in"
+          test -s "$notes"
+          repo="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          sed -e "s|{{download}}|$repo/releases/download/$GITHUB_REF_NAME|g" \
+              -e "s|{{source}}|$repo/blob/$GITHUB_REF_NAME|g" \
+              "$notes" > "$RUNNER_TEMP/notes.md"
+          /usr/bin/python3 -B scripts/package.py
+          cd dist
+          sha256sum --check --strict SHA256SUMS
+          for archive in Pineveil*.tar.xz; do
+            tar -tJf "$archive" > /dev/null
+          done
+
+      - name: Publish the release with its archives and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "松霭 · Pineveil ${GITHUB_REF_NAME#pineveil-v}" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            dist/Pineveil*.tar.xz dist/SHA256SUMS

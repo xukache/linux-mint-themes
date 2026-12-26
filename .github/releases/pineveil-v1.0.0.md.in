@@ -1,0 +1,39 @@
+**[下载松霭完整包 · Pineveil.tar.xz]({{download}}/Pineveil.tar.xz)**　·　[安装与卸载]({{source}}/docs/INSTALL.md)　·　[校验文件]({{download}}/SHA256SUMS)
+
+适用于 Linux Mint Cinnamon。完整包包含深浅两版桌面、GTK 应用程序样式、文件图标、五款独立鼠标指针和可选的自动切换服务。已在 Cinnamon 6.8.7 的 X11 会话中测试。
+
+| 深色 · 灰绿 | 浅色 · 松绿 |
+| --- | --- |
+| ![深色文件管理器]({{source}}/docs/images/dark.png?raw=true) | ![浅色文件管理器]({{source}}/docs/images/light.png?raw=true) |
+
+## 安装整套主题
+
+先在软件管理器安装 `papirus-icon-theme`。下载上方的完整包，在下载文件所在的目录打开终端，用普通账户运行以下命令。
+
+```sh
+tar -xJf Pineveil.tar.xz
+cd Pineveil
+./install.sh --sync
+```
+
+这会立即应用松霭并启用登录同步，桌面、应用程序和图标会跟随系统深浅模式切换。当前鼠标指针和大小保持不变。自动同步需要 Cinnamon、用户级 systemd 和 `python3-gi`。
+
+想先安装再手动选择时，最后一行改用 `./install.sh`。在「系统设置 → 主题 → 高级设置」中选择 `Pineveil-Dark` 或 `Pineveil-Light`。
+
+## 只安装部分组件
+
+![五款鼠标指针在深浅背景上的效果]({{source}}/docs/images/cursors.png?raw=true)
+
+| 下载 | 安装方法 |
+| --- | --- |
+| [深浅两版文件图标]({{download}}/Pineveil-icons.tar.xz) | 安装 Papirus，再把解压出的两个主题目录复制到 `~/.local/share/icons/`。 |
+| [五款鼠标指针合集]({{download}}/Pineveil-cursors.tar.xz) | 把解压出的五个主题目录复制到 `~/.icons/`，无需 Papirus。 |
+| [雪瓷]({{download}}/Pineveil-Porcelain.tar.xz) · [折光]({{download}}/Pineveil-Prism.tar.xz) · [玄石]({{download}}/Pineveil-Basalt.tar.xz) · [象牙]({{download}}/Pineveil-Ivory.tar.xz) · [雾帆]({{download}}/Pineveil-Sail.tar.xz) | 每个链接是一款独立指针。将解压出的主题目录复制到 `~/.icons/`。 |
+
+在 Linux 下解压并保留符号链接。复制完成后，重新打开「系统设置 → 主题 → 高级设置」，选择图标或鼠标指针。
+
+## 校验下载
+
+把 [SHA256SUMS]({{download}}/SHA256SUMS) 和下载的压缩包放在同一目录，运行 `sha256sum --check --ignore-missing SHA256SUMS`。确认下载的每个文件都通过校验后再安装。
+
+[源码与预览]({{source}}/README.md) · [来源及许可说明]({{source}}/docs/CREDITS.md)
