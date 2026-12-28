@@ -8603,9 +8603,10 @@ menuitem:hover, menubar > menuitem:hover {background:@wash; color:@mark;}
  color:@mark; background:@wash; box-shadow:none; }
 .nemo-window .primary-toolbar button.text-button:checked {
  color:@ink; box-shadow:inset 0 -2px @pine; background:transparent; }
-.nemo-window .nemo-window-pane, .nemo-window .nemo-window-pane scrolledwindow,
-.nemo-window .nemo-window-pane .view:not(:selected), .nemo-window .nemo-window-pane widget.view:not(:selected),
-.nemo-window .nemo-window-pane notebook > stack { background-color:@paper; color:@ink; }
+/* Nemo also uses a window pane to draw desktop icons over the wallpaper. */
+.nemo-window:not(.nemo-desktop-window) .nemo-window-pane, .nemo-window:not(.nemo-desktop-window) .nemo-window-pane scrolledwindow,
+.nemo-window:not(.nemo-desktop-window) .nemo-window-pane .view:not(:selected), .nemo-window:not(.nemo-desktop-window) .nemo-window-pane widget.view:not(:selected),
+.nemo-window:not(.nemo-desktop-window) .nemo-window-pane notebook > stack { background-color:@paper; color:@ink; }
 .nemo-window .nemo-window-pane .view:selected, .nemo-window .nemo-window-pane .view selection,
 .nemo-window .nemo-window-pane .view:selected:focus, treeview.view:selected, .view:selected {
  background:@wash; color:@mark; border-radius:7px; }
