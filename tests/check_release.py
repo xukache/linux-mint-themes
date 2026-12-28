@@ -2,6 +2,7 @@
 """Exercise the public archives without touching the current user's settings."""
 import os
 from pathlib import Path
+import runpy
 import subprocess
 import tarfile
 import tempfile
@@ -30,6 +31,12 @@ def check(work):
     extract('Pineveil-icons.tar.xz', work / 'icons only')
     extract('Pineveil-cursors.tar.xz', work / 'pointers')
     release = work / 'Pineveil'
+    meters = release / 'panels' / 'meters@pineveil'
+    staged = work / 'meters@pineveil'
+    runpy.run_path(str(meters / 'build.py'))['build'](staged)
+    assert {p.name for p in staged.iterdir()} == {'metadata.json', 'extension.js', 'stylesheet.css'}
+    for file in staged.iterdir():
+        assert file.read_bytes() == (ROOT / 'panels' / staged.name / file.name).read_bytes()
     assert set(p.name for p in release.iterdir()) == {
         'themes', 'icons', 'cursors', 'wallpapers', 'sync', 'panels', 'install.sh', 'README.md', 'CREDITS.md'
     }

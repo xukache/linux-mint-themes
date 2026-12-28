@@ -1,0 +1,8 @@
+{
+  "layout": {
+    "type": "combobox",
+    "description": "控制中心布局",
+    "default": "C",
+    "options": {"A 分立": "A", "B 轻简": "B", "C 方格": "C"}
+  }
+}

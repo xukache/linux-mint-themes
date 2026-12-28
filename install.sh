@@ -4,10 +4,12 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 usage() {
-    echo "用法  ./install.sh [--sync [--wallpaper] | --panel qingfeng|fudao | --day | --cursors [主题名]]"
+    echo "用法  ./install.sh [--sync [--wallpaper] | --panel qingfeng|fudao | --day | --controls | --meters | --cursors [主题名]]"
     echo "默认安装整套主题。--sync 另启用自动切换。--cursors 只安装所有指针或指定的一款。"
     echo "加 --sync --wallpaper 会为各屏幕选用跟随深浅模式的山湖壁纸。"
     echo "--panel 安装两款顶部面板和一屏菜单，启用深浅同步，选用清风或浮岛。"
+    echo "--meters 给已有内存和 CPU 监控小程序应用文字百分比样式。"
+    echo "--controls 安装分立、轻简、方格控制中心，保留系统小程序。"
     echo "--day 给已开启同步的松霭桌面安装素月与山湖日历及通知扩展。"
     echo "可选名称  ${cursor_names[*]}"
 }
@@ -32,6 +34,13 @@ case "${1:-}" in
             if ! "$found"; then usage >&2; exit 2; fi
             cursor_names=("$2")
         fi
+        ;;
+    --meters)
+        exec /usr/bin/python3 -I panels/meters@pineveil/build.py
+        ;;
+    --controls)
+        systemctl --user is-active --quiet pineveil-sync.service || fail "请先用 --panel 或 --sync 开启松霭同步。"
+        exec /usr/bin/python3 -I panels/control@pineveil/build.py
         ;;
     --day)
         systemctl --user is-active --quiet pineveil-sync.service || fail "请先用 --panel 或 --sync 开启松霭同步。"

@@ -1,0 +1,51 @@
+.menu.pvcc-{MODE} {
+  margin:8px;background-color:{BASE};color:{INK};border:1px solid {EDGE};border-radius:18px;
+  box-shadow:0 10px 26px rgba(0,0,0,{SHADOW});
+}
+.pvcc-{MODE} .popup-menu-content {padding:8px;}
+.pvcc-{MODE} .popup-menu-item {padding:9px 13px;border-radius:11px;color:{INK};font-size:.88em;}
+.pvcc-{MODE} .popup-menu-item:active,.pvcc-{MODE} .popup-menu-item:hover {background-color:{HOVER};color:{INK};}
+.pvcc-{MODE} .popup-menu-item:checked,.pvcc-{MODE} .pvcc-choice:checked {color:{ACCENT};}
+.pvcc-{MODE} .popup-inactive-menu-item {color:{MUTE};}
+.pvcc-{MODE} .popup-menu-item.popup-subtitle-menu-item {color:{INK};font-weight:bold;}
+.pvcc-{MODE} .popup-subtitle-menu-item .popup-inactive-menu-item {color:{DETAIL};}
+.pvcc-{MODE} .toggle-switch.toggle-switch-us,.pvcc-{MODE} .toggle-switch.toggle-switch-intl {
+  width:44px;height:22px;background-image:url('cc-off-{MODE}.svg');background-size:contain;
+}
+.pvcc-{MODE} .toggle-switch.toggle-switch-us:checked,.pvcc-{MODE} .toggle-switch.toggle-switch-intl:checked {background-image:url('cc-on-{MODE}.svg');}
+.pvcc-{MODE} .slider,.pvcc-{MODE} .popup-slider-menu-item {
+  -slider-height:7px;-slider-handle-radius:8px;-slider-border-width:0;
+  -slider-background-color:{EDGE};-slider-active-background-color:{ACCENT};
+  -slider-border-color:{EDGE};-slider-active-border-color:{ACCENT};color:{ACCENT};
+}
+.pvcc-{MODE} .pvcc-choice-line {spacing:12px;min-width:246px;min-height:24px;}
+.pvcc-{MODE} .pvcc-home {padding:10px 12px;width:350px;spacing:8px;}
+.pvcc-{MODE} .pvcc-grid {width:416px;spacing:11px;}
+.pvcc-{MODE} .pvcc-head {height:34px;spacing:7px;padding:0 5px 6px;}
+.pvcc-{MODE} .pvcc-title {font-size:1em;font-weight:bold;color:{INK};}
+.pvcc-{MODE} .pvcc-label {font-size:.86em;color:{INK};font-weight:bold;}
+.pvcc-{MODE} .pvcc-detail {font-size:.78em;color:{DETAIL};font-weight:bold;}
+.pvcc-{MODE} .pvcc-pill {border-radius:12px;background-color:{TILE};padding:6px 11px;}
+.pvcc-{MODE} .pvcc-line {spacing:10px;color:{INK};}
+.pvcc-{MODE} .pvcc-network {height:46px;}
+.pvcc-{MODE} .pvcc-tile {background-color:{TILE};border-radius:15px;width:203px;height:72px;}
+.pvcc-{MODE} .pvcc-toggle {padding:0 10px 0 6px;border-radius:16px;}
+.pvcc-{MODE} .pvcc-tile .pvcc-toggle {padding-left:12px;}
+.pvcc-{MODE} .pvcc-disc {padding:8px;border-radius:18px;background-color:{TILE};color:{MUTE};}
+.pvcc-{MODE} .pvcc-tile .pvcc-disc {background-color:{BASE};}
+.pvcc-{MODE} .pvcc-disc.enabled {background-color:{ACCENT};color:{ON};}
+.pvcc-{MODE} .pvcc-link {padding:0 8px 0 0;border-radius:11px;}
+.pvcc-{MODE} .pvcc-jump {padding:11px 12px;border-radius:11px;}
+.pvcc-{MODE} .pvcc-grid .pvcc-jump {background-color:{TILE};border-radius:15px;padding:16px 14px;width:175px;}
+.pvcc-{MODE} .pvcc-levels {border-top:1px solid {EDGE};padding-top:6px;spacing:4px;}
+.pvcc-{MODE} .pvcc-grid .pvcc-levels {padding:9px 14px;border:0;background-color:{TILE};border-radius:15px;}
+.pvcc-{MODE} .pvcc-level {height:42px;spacing:10px;}
+.pvcc-{MODE} .pvcc-level .slider {height:26px;width:100px;min-width:100px;}
+.pvcc-{MODE} .pvcc-value {width:58px;text-align:right;color:{INK};}
+.pvcc-{MODE} .pvcc-mark {width:34px;height:34px;border-radius:11px;color:{INK};}
+.pvcc-{MODE} .pvcc-button:hover,.pvcc-{MODE} .pvcc-button:focus,.pvcc-{MODE} .pvcc-grid .pvcc-jump:hover {background-color:{HOVER};}
+#panelRight .applet-box.pvcc-tab-{MODE} {margin:5px 0;border-radius:15px;}
+#panelRight .applet-box.pvcc-tab-{MODE}.pvcc-left {border-radius:15px 0 0 15px;margin-right:0;}
+#panelRight .applet-box.pvcc-tab-{MODE}.pvcc-mid {border-radius:0;margin:5px 0;}
+#panelRight .applet-box.pvcc-tab-{MODE}.pvcc-right {border-radius:0 15px 15px 0;margin:5px 4px 5px 0;}
+#panelRight .applet-box.pvcc-tab-{MODE}.pvcc-lit {background-color:{HOVER};}

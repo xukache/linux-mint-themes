@@ -25,6 +25,13 @@ EXTRA = {
         'build.py', 'metadata.json', 'settings-schema.json', 'extension.js', 'base.css',
         'style.css.in', 'ridge.svg.in', 'bell-symbolic.svg', 'date-symbolic.svg',
         'download-symbolic.svg', 'folder-symbolic.svg', 'moon-symbolic.svg', 'lake-symbolic.svg')},
+    **{f'panels/control@pineveil/{name}': f'panels/control@pineveil/{name}' for name in (
+        'build.py', 'symbols.py', 'metadata.json', 'settings-schema.json', 'extension.js', 'style.css.in',
+        'cc-on.svg', 'cc-off.svg', 'battery-good-symbolic.svg',
+        'network-wireless-signal-excellent-symbolic.svg', 'display-brightness-symbolic.svg',
+        'go-next-symbolic.svg')},
+    **{f'panels/meters@pineveil/{name}': f'panels/meters@pineveil/{name}' for name in (
+        'build.py', 'metadata.json', 'extension.js', 'stylesheet.css')},
     'sync/pineveil-sync.service': 'sync/pineveil-sync.service',
     'docs/INSTALL.md': 'README.md',
     'docs/CREDITS.md': 'CREDITS.md',

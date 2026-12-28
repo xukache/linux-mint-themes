@@ -84,7 +84,7 @@ def build(dest):
     (dest / "stylesheet.css").write_text(sheet)
 
 
-def install():
+def install(uuid="day@pineveil", builder=build):
     import filecmp
     import json
     import subprocess
@@ -92,16 +92,27 @@ def install():
     import time
     from gi.repository import Gio, GLib
 
-    uuid = "day@pineveil"
     settings = Gio.Settings.new("org.cinnamon")
     theme = Gio.Settings.new("org.cinnamon.theme")["name"]
     if not re.fullmatch(r"Pineveil-(Fudao-|Qingfeng-)?(Light|Dark)", theme):
         raise SystemExit("请先启用松霭桌面与深浅同步。")
     version = subprocess.check_output(["cinnamon", "--version"], text=True)
     if not re.search(r"\b6\.8\.", version):
-        raise SystemExit("日历扩展目前仅适配 Cinnamon 6.8。")
+        raise SystemExit("松霭扩展目前仅适配 Cinnamon 6.8。")
     rows = settings["enabled-applets"]
-    for applet in ("calendar", "notifications"):
+    folder, required, message = {
+        "day@pineveil": ("calendar", ("calendar", "notifications"),
+                         "松霭日历与通知已启用。右键时钟或铃铛切换素月与山湖。"),
+        "control@pineveil": ("controls", ("network", "sound", "power"),
+                             "松霭控制中心已启用。右键网络、声音或电源切换布局。"),
+        "meters@pineveil": ("meters", (), "松霭内存与 CPU 文字样式已启用。"),
+    }[uuid]
+    if uuid == "meters@pineveil" and not any(
+        ":mem-monitor-text@datanom.net:" in row or ":cpu-monitor-text@gnemonix:" in row
+        for row in rows
+    ):
+        raise SystemExit("请先在面板上添加内存或 CPU 文字监控小程序。")
+    for applet in required:
         if sum(f":{applet}@cinnamon.org:" in row for row in rows) != 1:
             raise SystemExit(f"面板需要一个系统小程序 {applet}@cinnamon.org。")
     extensions = Path(GLib.get_user_data_dir()) / "cinnamon/extensions"
@@ -112,7 +123,7 @@ def install():
         raise SystemExit("扩展设置不可写。")
     with tempfile.TemporaryDirectory(dir=extensions.parent) as work:
         staged = Path(work) / uuid
-        build(staged)
+        builder(staged)
         if dest.is_symlink() or dest.exists():
             if (
                 dest.is_symlink()
@@ -129,7 +140,7 @@ def install():
         else:
             staged.rename(dest)
     if uuid not in before:
-        root = Path(GLib.get_user_state_dir()) / "pineveil/calendar"
+        root = Path(GLib.get_user_state_dir()) / "pineveil" / folder
         root.mkdir(mode=0o700, parents=True, exist_ok=True)
         backup = Path(tempfile.mkdtemp(dir=root, prefix="before-"))
         (backup / "settings.json").write_text(
@@ -159,7 +170,7 @@ def install():
             None,
         ).unpack()[0]
         if uuid in running:
-            print("松霭日历与通知已启用。右键时钟或铃铛切换素月与山湖。")
+            print(message)
             return
         time.sleep(0.25)
     if uuid not in before:
@@ -167,7 +178,7 @@ def install():
             s for s in settings["enabled-extensions"] if s != uuid
         ]
         Gio.Settings.sync()
-    raise SystemExit("Cinnamon 未加载松霭日历扩展，请查看系统扩展日志。")
+    raise SystemExit("Cinnamon 未加载松霭扩展，请查看系统扩展日志。")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/xukache/linux-mint-themes",
+  "uuid": "control@pineveil",
+  "name": "松霭 · 控制中心",
+  "description": "分立、轻简与方格三种布局，沿用系统网络、声音与电源小程序。",
+  "icon": "preferences-system",
+  "cinnamon-version": ["6.8"]
+}

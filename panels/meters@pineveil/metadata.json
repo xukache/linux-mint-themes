@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/xukache/linux-mint-themes",
+  "uuid": "meters@pineveil",
+  "name": "松霭 · 内存与 CPU",
+  "description": "用紧凑的 MEM 和 CPU 百分比显示原有监控小程序的读数。",
+  "icon": "utilities-system-monitor",
+  "cinnamon-version": ["6.8"]
+}

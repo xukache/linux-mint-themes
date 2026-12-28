@@ -658,6 +658,15 @@ class Pineveil {
         });
       }
       const bell = this.bell;
+      const glyph = bell._applet_icon;
+      if (glyph) {
+        this.listen(glyph, 'notify::icon-size', () => {
+          if (!bell._blinking && glyph.icon_size > 24) glyph.icon_size = 24;
+        }, this.bound);
+        this.listen(glyph, 'notify::icon-name', () => {
+          if (!bell._blinking && glyph.icon_name) this.queueRefresh();
+        }, this.bound);
+      }
       this.listen(bell.menu_label.label, 'notify::text', () => this.queueRefresh(), this.bound);
       this.listen(
         bell.actor,
@@ -736,9 +745,10 @@ class Pineveil {
     if (!this.views?.length) return;
     this.bell.actor.show();
     if (!this.bell._blinking) {
-      if (this.muted) this.bell.set_applet_icon_symbolic_name('weather-clear-night-symbolic');
-      else this.bell.set_applet_icon_symbolic_path(folder + '/bell-symbolic.svg');
-      this.bell._applet_icon?.add_style_class_name('pc-status-icon');
+      const name = this.muted ? 'moon' : 'bell';
+      this.bell.set_applet_icon_symbolic_path(folder + '/' + name + '-symbolic.svg');
+      const icon = this.bell._applet_icon;
+      icon.icon_size = Math.min(24, icon.icon_size);
     }
     for (const view of this.views) view.sync();
   }
@@ -783,7 +793,6 @@ class Pineveil {
       }
     }
     if (this.bell?.actor?.get_parent()) {
-      this.bell._applet_icon?.remove_style_class_name('pc-status-icon');
       this.bell.update_list();
     }
     this.bell = null;

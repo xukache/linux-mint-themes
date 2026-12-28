@@ -1,0 +1,7 @@
+.pvm-face {spacing:7px;}
+.pvm-face .pvm-title, .pvm-face .pvm-number {
+  font-family:"Liberation Sans";font-size:.88em;font-weight:bold;
+}
+.pvm-face .pvm-number {min-width:2.68em;text-align:left;}
+.pvm-light:warning .pvm-number,.pvm-light:warning .pvm-title {color:#b83038;}
+.pvm-dark:warning .pvm-number,.pvm-dark:warning .pvm-title {color:#ff8989;}
