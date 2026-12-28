@@ -18,7 +18,9 @@ EXTRA = {
     'sync/pineveil_panel.py': 'sync/pineveil_panel.py',
     **{f'panels/{name}': f'panels/{name}' for name in (
         'build.py', 'common.css', 'menu.css', 'Qingfeng/panel.css', 'Fudao/panel.css',
-        'menu@pineveil/applet.js', 'menu@pineveil/metadata.json', 'menu@pineveil/start-symbolic.svg')},
+        'menu@pineveil/applet.js', 'menu@pineveil/context.js', 'menu@pineveil/metadata.json',
+        'menu@pineveil/start-symbolic.svg', 'menu@pineveil/qingfeng-symbolic.svg', 'menu@pineveil/fudao-symbolic.svg',
+        'menu@pineveil/settings-schema.json', 'menu@pineveil/stylesheet.css')},
     'sync/pineveil-sync.service': 'sync/pineveil-sync.service',
     'docs/INSTALL.md': 'README.md',
     'docs/CREDITS.md': 'CREDITS.md',

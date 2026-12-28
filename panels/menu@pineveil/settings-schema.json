@@ -1,0 +1,8 @@
+{
+  "force-dark": {
+    "type": "switch",
+    "default": false,
+    "description": "开始菜单固定深色",
+    "tooltip": "只影响开始菜单。关闭后，菜单配色跟随松霭桌面。"
+  }
+}

@@ -144,7 +144,11 @@ def check(work):
     assert settings("get","panels-height") == "['3:46', '4:36']"
     assert "panel3:center:0:calendar@cinnamon.org:4" in settings("get","enabled-applets")
     assert len(list((home/".themes").glob("Pineveil-*-*/cinnamon/cinnamon.css"))) == 4
-    assert (data/"cinnamon/applets/menu@pineveil/applet.js").is_file()
+    menu = data / "cinnamon/applets/menu@pineveil"
+    for filename in ("applet.js", "context.js", "settings-schema.json", "stylesheet.css",
+                     "start-symbolic.svg", "qingfeng-symbolic.svg", "fudao-symbolic.svg"):
+        assert (menu / filename).read_bytes() == (ROOT / "panels/menu@pineveil" / filename).read_bytes()
+    assert json.loads((menu / "settings-schema.json").read_text())["force-dark"]["default"] is False
     service = subprocess.Popen(["/usr/bin/python3","-I",home/".local/libexec/pineveil_sync.py"], env=env)
     try:
         for family in ("Qingfeng", "Fudao"):

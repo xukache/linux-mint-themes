@@ -1,0 +1,55 @@
+**[下载松霭完整包 · Pineveil.tar.xz]({{download}}/Pineveil.tar.xz)**　·　[校验文件]({{download}}/SHA256SUMS)　·　[安装与卸载]({{source}}/docs/INSTALL.md)　·　[English guide]({{source}}/README_en.md)
+
+松霭 1.1.0 为 Linux Mint Cinnamon 带来两套可选顶栏、一屏开始菜单和一对 4K 山湖壁纸。已在 Cinnamon 6.8.7 的 X11 会话中测试。
+
+| 清风 · 46 px 连续顶栏 | 浮岛 · 54 px 分段顶栏 |
+| --- | --- |
+| ![浅色清风与一屏菜单]({{source}}/docs/images/qingfeng-light.png?raw=true) | ![深色浮岛与一屏菜单]({{source}}/docs/images/fudao-dark.png?raw=true) |
+
+## 这次更新了什么
+
+- **清风与浮岛**都有深浅两版。右键四格按钮就能切换布局。点「配置」可查看预览，点「关于」可查看快捷键。
+- **一屏菜单**将常用位置、分类、应用和搜索放在一起。锁屏、注销和电源选项原位展开。右键开启「开始菜单固定深色」，即可在浅色桌面使用深色菜单。
+- **山湖壁纸**支持随系统切换晨光和夜色。手动为某块屏幕更换壁纸后，该屏幕保留你的选择。
+- **应用与文件管理器**新增五个应用图标和六个 Nemo 底栏图标，便于区分目录树、侧栏和文件预览。
+
+## 安装
+
+在软件管理器安装 `papirus-icon-theme`。将完整包和 `SHA256SUMS` 保存到同一目录。打开终端，用普通账户执行校验。
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+确认 `Pineveil.tar.xz` 通过校验后，解压并进入安装目录。
+
+```sh
+tar -xJf Pineveil.tar.xz
+cd Pineveil
+```
+
+| 选择 | 命令 |
+| --- | --- |
+| 只安装主题，稍后手动选择 | `./install.sh` |
+| 应用主题并同步深浅模式 | `./install.sh --sync` |
+| 同步主题并为各屏幕启用山湖壁纸 | `./install.sh --sync --wallpaper` |
+| 启用清风、一屏菜单和同步 | `./install.sh --panel qingfeng` |
+| 启用浮岛、一屏菜单和同步 | `./install.sh --panel fudao` |
+
+同步需要已登录的 Cinnamon 桌面、用户级 systemd 和 `python3-gi`。安装可选顶栏还需要 `python3-cairo` 和一个带系统菜单、分组窗口列表、日历的顶部面板。安装器会备份原布局，替换开始菜单并调整面板高度和排列。要同时使用新顶栏和壁纸，先安装顶栏，再运行 `./install.sh --sync --wallpaper`。
+
+**从旧版升级**时，若安装器提示同名目录内容不同，请先备份并移走提示的旧目录，再重新运行安装命令。[查看安装路径与恢复方法]({{source}}/docs/INSTALL.md)
+
+## 只安装部分组件
+
+![五款鼠标指针在深浅背景上的效果]({{source}}/docs/images/cursors.png?raw=true)
+
+| 下载 | 安装方法 |
+| --- | --- |
+| [深浅两版文件图标]({{download}}/Pineveil-icons.tar.xz) | 安装 Papirus，再把解压出的两个主题目录复制到 `~/.local/share/icons/`。 |
+| [五款鼠标指针合集]({{download}}/Pineveil-cursors.tar.xz) | 把解压出的五个主题目录复制到 `~/.icons/`，无需 Papirus。 |
+| [雪瓷]({{download}}/Pineveil-Porcelain.tar.xz) · [折光]({{download}}/Pineveil-Prism.tar.xz) · [玄石]({{download}}/Pineveil-Basalt.tar.xz) · [象牙]({{download}}/Pineveil-Ivory.tar.xz) · [雾帆]({{download}}/Pineveil-Sail.tar.xz) | 每个链接是一款独立指针。将解压出的主题目录复制到 `~/.icons/`。 |
+
+在 Linux 下解压并保留符号链接。复制完成后，重新打开「系统设置 → 主题 → 高级设置」，选择图标或鼠标指针。
+
+[源码与预览]({{source}}/README.md) · [来源及许可说明]({{source}}/docs/CREDITS.md)

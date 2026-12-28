@@ -2,8 +2,10 @@
 const Main = imports.ui.main;
 const Applet = imports.ui.applet;
 const Popup = imports.ui.popupMenu;
+const Settings = imports.ui.settings;
 const { Cinnamon, CMenu, St, Clutter, Gio, GLib } = imports.gi;
 const Util = imports.misc.util;
+const { MenuControls } = imports.ui.extension.getCurrentExtension().imports.context;
 const center = Clutter.ActorAlign.CENTER;
 const home = GLib.get_home_dir();
 const appSystem = Cinnamon.AppSystem.get_default();
@@ -179,7 +181,9 @@ class PineveilMenu extends Applet.Applet {
     mark.set_gicon(new Gio.FileIcon({ file: Gio.File.new_for_path(meta.path + "/start-symbolic.svg") }));
     add(this.actor, mark);
     this.set_applet_tooltip("开始菜单");
-    this.menu.setCustomStyleClass("pv-launcher");
+    this.settings = new Settings.AppletSettings(this, meta.uuid, id);
+    this.settings.bind("force-dark", "forceDark", () => this.updateAppearance());
+    this.updateAppearance();
     const section = new Popup.PopupMenuSection();
     this.menu.addMenuItem(section);
     const heightLimit = Math.max(285, Main.layoutManager.primaryMonitor.height - 203);
@@ -250,14 +254,13 @@ class PineveilMenu extends Applet.Applet {
         return GLib.SOURCE_REMOVE;
       });
     });
-    for (const [profile, name] of [
-      ["qingfeng", "清风"],
-      ["fudao", "浮岛"],
-    ]) {
-      this._applet_context_menu.addAction("松霭 · " + name, () =>
-        Util.spawn(["/usr/bin/python3", "-I", home + "/.local/libexec/pineveil_panel.py", profile]),
-      );
-    }
+    this.preferences = new MenuControls(this, orientation, meta.path);
+  }
+  // Supply all context actions locally instead of adding the stock rows twice.
+  finalizeContextMenu() {}
+  updateAppearance() {
+    this.menu.setCustomStyleClass(this.forceDark ? "pv-launcher pv-dark" : "pv-launcher");
+    this.preferences?.refresh();
   }
   on_applet_added_to_panel() {
     Main.keybindingManager.addXletHotKey(this, "overlay-key", "Super_L::Super_R", () => {
@@ -266,6 +269,8 @@ class PineveilMenu extends Applet.Applet {
   }
   on_applet_removed_from_panel() {
     this._removed = true;
+    this.preferences.destroy();
+    this.settings.finalize();
     Main.keybindingManager.removeXletHotKey(this, "overlay-key");
     this.dismiss(false);
     this.menu.destroy();

@@ -1,0 +1,96 @@
+/* Scope the dark palette to the launcher, excluding the panel and context menu. */
+.menu.pv-launcher.pv-dark {
+  background-color: #262b30; border-color: #393f46; color: #ebeff2;
+  box-shadow: 0 9px 24px rgba(0,0,0,.32);
+}
+.pv-dark .pv-locations, .pv-dark .pv-section:checked {background-color:#2b3239;}
+.pv-dark .pv-name, .pv-dark .pv-system .pv-name {color:#ebeff2;}
+.pv-dark .pv-divider {background-color:#393f46;}
+.pv-dark .pv-controls {border-color:#393f46;}
+.pv-dark .pv-sub, .pv-dark .pv-count, .pv-dark .pv-search .hint-text,
+.pv-dark .pv-section StIcon, .pv-dark .pv-place StIcon,
+.pv-dark .pv-system StIcon, .pv-dark .pv-choice StIcon {color:#b0bac3;}
+.pv-dark .pv-section:hover, .pv-dark .pv-section:focus,
+.pv-dark .pv-place:hover, .pv-dark .pv-place:focus,
+.pv-dark .pv-system:hover, .pv-dark .pv-system:focus, .pv-dark .pv-system:checked,
+.pv-dark .pv-result:hover, .pv-dark .pv-result:focus, .pv-dark .pv-result:checked,
+.pv-dark .pv-choice:hover, .pv-dark .pv-choice:focus, .pv-dark .pv-choice:checked {background-color:#424951;}
+.pv-dark .pv-heading, .pv-dark .pv-search StIcon,
+.pv-dark .pv-section:checked .pv-name, .pv-dark .pv-section:checked StIcon,
+.pv-dark .pv-system:checked .pv-name {color:#9bcdb4;}
+.pv-dark .pv-system.pv-power StIcon, .pv-dark .pv-choice.pv-danger StIcon {color:#d76861;}
+.pv-dark .pv-search {
+  background-color:#2b3239; color:#ebeff2; border-color:#393f46;
+  caret-color:#9bcdb4; selected-color:#ebeff2; selection-background-color:#424951;
+}
+.pv-dark .pv-search:focus {border-color:#393f46; box-shadow:inset 0 -2px #9bcdb4;}
+.pv-dark .pv-drawer {
+  background-color:#262b30; border-color:#393f46; box-shadow:0 5px 18px rgba(0,0,0,.32);
+}
+.pv-dark .pv-tip {background-color:#262b30;}
+.pv-dark .pv-scroll StScrollBar StButton#vhandle:hover {background-color:#9bcdb4;}
+
+/* The context menu, preferences and About panel share one neutral surface. */
+.menu.pvc-pop {
+  margin: 8px;
+  background-color: #fdfdfd;
+  color: #252c33;
+  border: 1px solid #d5dadd;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.15);
+}
+.menu.pvc-pop.pvc-night {
+  background-color: #262b30;
+  color: #ebeff2;
+  border-color: #414950;
+  box-shadow: 0 8px 22px rgba(0,0,0,.34);
+}
+.pvc-context .popup-menu-content {padding: 7px;}
+.pvc-pop .pvc-action {
+  color:#252c33; padding: 0 13px; border: 0; border-radius: 9px;
+  background-color: transparent;
+}
+.pvc-pop .pvc-line {spacing: 13px; min-height: 43px;}
+.pvc-context .pvc-line {min-width: 252px;}
+.pvc-pop .pvc-label {font-size:.84em;font-weight:normal;}
+.pvc-pop .pvc-action:checked .pvc-label {font-weight:bold;}
+.pvc-pop .pvc-action:active, .pvc-pop .pvc-action:focus, .pvc-pop .pvc-action:hover,
+.pvc-pop .pvc-pref:hover,.pvc-pop .pvc-pref:focus,.pvc-pop .pvc-header-button:focus,.pvc-pop .pvc-header-button:hover {background-color:#e9edef;color:#20272d;}
+.pvc-pop.pvc-night .pvc-action {color:#ebeff2;}
+.pvc-pop.pvc-night .pvc-action:active,.pvc-pop.pvc-night .pvc-action:focus,.pvc-pop.pvc-night .pvc-action:hover,
+.pvc-pop.pvc-night .pvc-pref:hover,.pvc-pop.pvc-night .pvc-pref:focus,.pvc-pop.pvc-night .pvc-header-button:focus,.pvc-pop.pvc-night .pvc-header-button:hover {background-color:#3a4148;color:#f5f7f8;}
+.pvc-pop .pvc-icon,.pvc-pop .pvc-muted,.pvc-pop .pvc-remove .pvc-label {color:#59636b;}
+.pvc-pop.pvc-night .pvc-icon,.pvc-pop.pvc-night .pvc-muted,.pvc-pop.pvc-night .pvc-remove .pvc-label {color:#b0bac3;}
+.pvc-pop .pvc-action:checked .pvc-icon,.pvc-pop .pvc-action:checked .pvc-label,
+.pvc-pop .pvc-option:checked .pvc-icon,.pvc-pop .pvc-brand {color:#32674f;}
+.pvc-pop.pvc-night .pvc-action:checked .pvc-icon,.pvc-pop.pvc-night .pvc-action:checked .pvc-label,
+.pvc-pop.pvc-night .pvc-option:checked .pvc-icon,.pvc-pop.pvc-night .pvc-brand {color:#a3dabe;}
+.pvc-pop .pvc-remove:active .pvc-label,.pvc-pop .pvc-remove:active .pvc-icon {color:#b83e38;}
+.pvc-pop.pvc-night .pvc-remove:active .pvc-label,.pvc-pop.pvc-night .pvc-remove:active .pvc-icon {color:#f2968e;}
+.pvc-pop .pvc-divider {padding: 5px 12px;}
+.pvc-pop .pvc-rule {height:1px;background-color:rgba(127,139,148,.25);}
+.pvc-pop .pvc-switchbox {padding:11px 0;}
+.pvc-pop .pvc-toggle {width:32px; height:16px; padding:2px; border-radius:12px; background-color:#8a969e;}
+.pvc-pop .pvc-toggle:checked {background-color:#386b56;}
+.pvc-pop .pvc-dot {width:16px; height:16px; border-radius:8px; background-color:white;}
+.pvc-pop.pvc-night .pvc-toggle {background-color:#5a646c;}
+.pvc-pop.pvc-night .pvc-toggle:checked {background-color:#9bcdb4;}
+.pvc-pop.pvc-night .pvc-toggle:checked .pvc-dot {background-color:#183929;}
+.pvc-detail .popup-menu-content {padding: 0;}
+.pvc-pop .pvc-body {width:360px; padding:17px 19px 18px;spacing:12px;}
+.pvc-pop .pvc-heading {spacing:8px;}
+.pvc-pop .pvc-title {font-size:.96em;font-weight:bold;}
+.pvc-pop .pvc-header-button {width:30px; height:30px; border-radius:15px;}
+.pvc-pop .pvc-choices {spacing:12px;}
+.pvc-pop .pvc-option {padding:4px; border:2px solid transparent; border-radius:12px;}
+.pvc-pop .pvc-option:hover,.pvc-pop .pvc-option:focus {background-color:#e9edef;}
+.pvc-pop.pvc-night .pvc-option:hover,.pvc-pop.pvc-night .pvc-option:focus {background-color:#3a4148;}
+.pvc-pop .pvc-option:checked {border-color:#528167;}
+.pvc-pop.pvc-night .pvc-option:checked {border-color:#95c9ae;}
+.pvc-pop .pvc-option:focus,.pvc-pop.pvc-night .pvc-option:focus {box-shadow:inset 0 0 0 1px #779d8d;}
+.pvc-pop .pvc-caption {padding:6px 5px 2px;}
+.pvc-pop .pvc-muted {font-size:.75em;font-weight:normal;}
+.pvc-pop .pvc-pref {padding:1px 9px; border-radius:9px;}
+.pvc-pop .pvc-keyrow {spacing:5px; padding:0 2px;}
+.pvc-pop .pvc-key {font-size:.73em;font-weight:normal;padding:2px 9px;border-radius:6px;background-color:#eceff1;color:#45505a;}
+.pvc-pop.pvc-night .pvc-key {background-color:#353d45;color:#c8d1d7;}
