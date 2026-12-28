@@ -1,0 +1,16 @@
+#panel,#panel.panel-top,.panel-top {border:0;box-shadow:none;background-color:transparent;}
+#panelLeft,#panelCenter,#panelRight,.panelLeft,.panelCenter,.panelRight {
+    color:INK;border:1px solid EDGE; border-radius:21px;
+    margin:5px 7px; padding:0 5px; background-color:FACE; box-shadow:0 3px 8px rgba(0,0,0,.16);}
+#panelLeft {padding-left:3px;padding-right:10px;}
+#panelCenter {margin:0 7px; padding:0 10px;background-color:transparent;
+    border:0; box-shadow:none; border-image:url('pv-island.png') 26 26 26 26;}
+#panelRight {padding-left:12px;padding-right:2px;}
+.applet-box.pv-trigger {margin:3px 0; padding:0 8px; border-radius:17px;}
+#panelLeft .applet-label {font-size:.91em;}
+.grouped-window-list-item-box.top {padding:0 11px;margin:0 3px;border:0; border-radius:17px;}
+.grouped-window-list-item-box.top:active,.grouped-window-list-item-box.top:checked {background-color:transparent;background-image:url('pv-running.svg');}
+.grouped-window-list-item-box.top:closed {background-color:transparent; background-image:none;}
+.grouped-window-list-item-box.top:focus {background-color:transparent; border:0; border-color:transparent; background-image:url('pv-focus.svg');}
+.grouped-window-list-item-box.top:hover {background-color:transparent; background-image:url('pv-running.svg');}
+.grouped-window-list-item-box.top:focus:hover {background-image:url('pv-focus.svg');}

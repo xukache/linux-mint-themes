@@ -58,6 +58,12 @@ cd Pineveil
 
 If the script has lost its executable bit, use `bash install.sh`. If the installer finds a different version under the same name, it stops. Back up the existing files and move them aside before trying again.
 
+### Optional Cinnamon panels
+
+Run `./install.sh --panel qingfeng` to install both layouts with light and dark variants and enable automatic sync. This needs `python3-cairo` and a single top panel with the stock menu, grouped window list and calendar. The new menu uses Chinese labels. The existing pinned apps and tray stay in place.
+
+**Qingfeng** uses a 46 px bar with left-aligned apps and a centered clock. **Fudao** uses three floating sections in a 54 px bar with apps in the middle. Right-click the four-tile launcher to change layouts. Press Super to browse or search apps. Run `/usr/bin/python3 -I ~/.local/libexec/pineveil_panel.py restore` to bring back the stock menu and original layout before removing the panels.
+
 ### Follow the system color scheme
 
 To apply Pineveil immediately and enable automatic switching at login, replace the last command above with the following. You can also run it later from the same directory.

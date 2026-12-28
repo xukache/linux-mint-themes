@@ -1,0 +1,7 @@
+{
+  "uuid": "menu@pineveil",
+  "name": "松霭 · 一屏菜单",
+  "description": "位置、分类、应用搜索和会话操作。右键可切换清风与浮岛。",
+  "icon": "view-grid-symbolic",
+  "max-instances": 1
+}

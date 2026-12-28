@@ -1,0 +1,14 @@
+#panel.panel-top, #panel, .panel-top {background-color:BAR;color:INK;box-shadow:0 1px EDGE;}
+#panelLeft,#panelRight,#panelCenter {spacing:3px;}
+#panelLeft {padding-left:5px;}
+.applet-box {padding:0 6px;}
+.applet-separator-line {background-color:EDGE;width:1px;}
+.grouped-window-list-item-box.top {padding:0 11px; border:0; border-bottom:2px solid transparent; color:INK;}
+.grouped-window-list-item-box.top:active,.grouped-window-list-item-box.top:checked,
+.grouped-window-list-item-box.top:running {border-color:FAINT;}
+.grouped-window-list-item-box.top:closed {background-color:transparent; border-color:transparent;}
+.grouped-window-list-item-box.top:focus {border-color:ACTIVE; background-color:transparent;}
+.grouped-window-list-item-box.top:hover {background-color:TILE;}
+.applet-box.pv-trigger {padding:0 10px;margin:4px 0;border-radius:8px;}
+.applet-cornerbar {width:2px;background-color:transparent; border:0;}
+.applet-cornerbar-box:hover > .applet-cornerbar {background-color:EDGE;}

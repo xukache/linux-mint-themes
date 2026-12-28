@@ -1,0 +1,48 @@
+/* One-screen launcher */
+.pv-trigger:checked,.pv-trigger:hover {background-color:OVER;color:GREEN;}
+.menu.pv-launcher {background-color:SURFACE;color:INK;border-radius:16px; border:1px solid EDGE;
+  box-shadow:0 9px 24px rgba(0,0,0,SHADOW); margin:9px;}
+.pv-launcher .popup-menu-content {padding:0;}
+.pv-search {background-color:FIELD; color:INK; padding:10px 14px;border:1px solid EDGE;
+  border-radius:10px;spacing:10px;font-size:.91em;font-weight:normal;caret-color:GREEN;selected-color:INK;selection-background-color:OVER;}
+.pv-search:focus {border-color:EDGE; box-shadow:inset 0 -2px GREEN;}
+.pv-search StIcon {color:GREEN;icon-size:20px;}
+.pv-search .hint-text {color:SECOND;}
+.pv-heading {color:GREEN; font-weight:bold; font-size:.82em;}
+.pv-name {color:INK;font-weight:normal;}
+.pv-sub {color:SECOND;font-size:.78em;font-weight:normal;}
+.pv-trigger {color:GREEN;padding:0 9px;margin:4px 0;border-radius:8px;}
+.pv-trigger StIcon {color:GREEN;}
+.pv-body {padding:12px;spacing:0;}
+.pv-locations {background-color:FIELD;border-radius:12px;}
+.pv-head {spacing:10px;padding:1px 10px;}
+.pv-head .pv-heading {font-size:.84em;}
+.pv-count {font-size:.75em;color:SECOND;font-weight:normal;}
+.pv-item {spacing:10px;}
+.pv-place,.pv-section,.pv-choice,.pv-result {border-radius:8px;padding:0 10px;}
+.pv-place {height:39px;}
+.pv-section {height:41px;}
+.pv-result {height:46px;}
+.pv-listbox {spacing:1px;}
+.pv-place .pv-name,.pv-result .pv-name {font-size:.86em;}
+.pv-section .pv-name,.pv-choice .pv-name {font-size:.82em;}
+.pv-section StIcon,.pv-place StIcon,.pv-system StIcon,.pv-choice StIcon {color:SECOND;}
+.pv-section:hover,.pv-section:focus,.pv-place:hover,.pv-place:focus,
+.pv-system:hover,.pv-system:focus,.pv-system:checked,.pv-result:hover,.pv-result:focus,
+.pv-result:checked,.pv-choice:hover,.pv-choice:focus,.pv-choice:checked {background-color:OVER;}
+.pv-section:checked {background-color:FIELD;border-radius:8px;}
+.pv-section:checked .pv-name,.pv-section:checked StIcon,.pv-system:checked .pv-name {color:GREEN;font-weight:bold;}
+.pv-system {border-radius:9px;padding:4px 0;}
+.pv-system .pv-name {font-size:.72em;color:INK;}
+.pv-key-label {spacing:2px;}
+.pv-divider {background-color:EDGE;}
+.pv-controls {border-top:1px solid EDGE;padding-top:3px;spacing:0;}
+.pv-drawer {border-radius:12px;background-color:SURFACE;padding:7px;border:1px solid EDGE;box-shadow:0 5px 18px rgba(0,0,0,SHADOW);}
+.pv-tip {background-color:SURFACE;}
+.pv-system.pv-power StIcon,.pv-choice.pv-danger StIcon {color:#d76861;}
+.pv-scroll StScrollBar StButton#vhandle {background-color:rgba(129,139,150,.53);border-radius:6px;}
+.pv-scroll StScrollBar StButton#vhandle:hover {background-color:GREEN;}
+.pv-scroll StScrollBar {width:10px;min-width:8px;}
+.pv-scroll StScrollBar StBin#trough {background-color:transparent;}
+.pv-none {padding:28px 12px;spacing:8px;}
+StScrollView.vfade.pv-scroll {-st-vfade-offset:28px;}

@@ -31,7 +31,7 @@ def check(work):
     extract('Pineveil-cursors.tar.xz', work / 'pointers')
     release = work / 'Pineveil'
     assert set(p.name for p in release.iterdir()) == {
-        'themes', 'icons', 'cursors', 'wallpapers', 'sync', 'install.sh', 'README.md', 'CREDITS.md'
+        'themes', 'icons', 'cursors', 'wallpapers', 'sync', 'panels', 'install.sh', 'README.md', 'CREDITS.md'
     }
     for folder in (release/'cursors', work/'pointers'):
         assert {item.name for item in folder.iterdir()} == set(CURSOR_NAMES)
@@ -58,7 +58,7 @@ def check(work):
     (mock / 'systemctl').write_text('#!/bin/sh\necho "$@" >> "$HOME/service.log"\n')
     (mock / 'systemctl').chmod(0o755)
     env = dict(os.environ, HOME=str(home), XDG_CONFIG_HOME=str(config),
-               XDG_DATA_HOME=str(data), XDG_CACHE_HOME=str(home / 'cache'),
+               XDG_STATE_HOME=str(home / 'state'), XDG_DATA_HOME=str(data), XDG_CACHE_HOME=str(home / 'cache'),
                PATH=f'{mock}:/usr/bin:/bin', GSETTINGS_BACKEND='keyfile',
                XAUTHORITY=os.environ.get('XAUTHORITY', str(Path.home() / '.Xauthority')))
     env.pop('XCURSOR_PATH', None)
@@ -106,6 +106,7 @@ def check(work):
                capture_output=True, text=True, check=True).stdout.strip() == repr(selected.as_uri())
     assert '--user enable --now pineveil-sync.service' in (home / 'service.log').read_text()
     for src, dst in [('pineveil-sync.service', config / 'systemd/user'),
+                     ('pineveil_panel.py', home / '.local/libexec'),
                      ('pineveil_sync.py', home / '.local/libexec')]:
         assert (dst / src).read_bytes() == (ROOT / 'sync' / src).read_bytes()
     for name in NAMES:
@@ -115,6 +116,62 @@ def check(work):
     assert default.read_text() == '[Icon Theme]\nInherits=Bibata-Modern-Classic\n'
     for script in ('check_installed.py', 'check_sync.py'):
         run('/usr/bin/python3', '-B', ROOT / 'tests' / script, check=True)
+
+
+    # A non-default panel ID and existing tray exercise layout preservation.
+    def settings(action, key, *args, schema="org.cinnamon"):
+        return run("gsettings", action, schema, key, *args, capture_output=True,
+                   check=True, text=True).stdout.strip()
+
+    import json
+    import time
+    assert run(installer, "--panel", "invalid", capture_output=True).returncode == 2
+    task = "grouped-window-list@cinnamon.org"
+    tray = "panel3:right:0:example@local:20"
+    other = "panel4:left:0:separator@cinnamon.org:21"
+    rows = ["panel3:left:0:menu@cinnamon.org:1", "panel3:left:1:separator@cinnamon.org:2",
+            f"panel3:left:2:{task}:3", tray, "panel3:right:1:calendar@cinnamon.org:4", other]
+    settings("set", "panels-enabled", "['3:0:top', '4:1:bottom']")
+    settings("set", "panels-height", "['3:41', '4:36']")
+    settings("set", "enabled-applets", repr(rows))
+    original = {key: settings("get", key) for key in ("panels-height", "panel-zone-icon-sizes", "enabled-applets")}
+    clock = config / "cinnamon/spices/calendar@cinnamon.org/4.json"
+    clock.parent.mkdir(parents=True)
+    saved = {"custom-format":{"value":"%x"},"use-custom-format":{"value":False},"other":{"value":42}}
+    clock.write_text(json.dumps(saved))
+    run(installer, "--panel", "qingfeng", check=True)
+    cmd = ["/usr/bin/python3","-I",str(home/".local/libexec/pineveil_panel.py")]
+    assert settings("get","panels-height") == "['3:46', '4:36']"
+    assert "panel3:center:0:calendar@cinnamon.org:4" in settings("get","enabled-applets")
+    assert len(list((home/".themes").glob("Pineveil-*-*/cinnamon/cinnamon.css"))) == 4
+    assert (data/"cinnamon/applets/menu@pineveil/applet.js").is_file()
+    service = subprocess.Popen(["/usr/bin/python3","-I",home/".local/libexec/pineveil_sync.py"], env=env)
+    try:
+        for family in ("Qingfeng", "Fudao"):
+            run(*cmd, family.lower(), check=True)
+            for mode in ("Light","Dark"):
+                settings("set","color-scheme", "prefer-"+mode.lower(),schema="org.x.apps.portal")
+                time.sleep(.85)
+                assert service.poll() is None
+                assert settings("get","name",schema="org.cinnamon.theme")==repr(f"Pineveil-{family}-{mode}")
+                for key in ["icon-theme","gtk-theme"]:
+                    assert settings("get",key,schema="org.cinnamon.desktop.interface")==repr(f"Pineveil-{mode}")
+                current=settings("get","enabled-applets")
+                assert all(x in current for x in (tray,other,"menu@pineveil"))
+                assert current.count("menu@pineveil")==1
+        assert settings("get","panels-height") == "['3:54', '4:36']"
+        assert f"panel3:center:0:{task}:3" in settings("get","enabled-applets")
+        assert json.loads(clock.read_text())["custom-format"]["value"]=="%H:%M"
+        settings("set","name","Pineveil-Qingfeng-Light",schema="org.cinnamon.theme")
+        time.sleep(.85)
+        assert settings("get","panels-height") == "['3:46', '4:36']"
+        assert settings("get","name",schema="org.cinnamon.theme")=="'Pineveil-Qingfeng-Dark'"
+        run(*cmd,"restore",check=True)
+        assert all(settings("get",key)==value for key,value in original.items())
+        assert json.loads(clock.read_text())==saved
+    finally:
+        service.terminate()
+        service.wait(timeout=3)
 
 
 if __name__ == '__main__':

@@ -15,6 +15,10 @@ EXTRA = {
     **{f'wallpapers/Pineveil/{name}.png': f'wallpapers/Pineveil/{name}.png' for name in VARIANTS},
     'install.sh': 'install.sh',
     'sync/pineveil_sync.py': 'sync/pineveil_sync.py',
+    'sync/pineveil_panel.py': 'sync/pineveil_panel.py',
+    **{f'panels/{name}': f'panels/{name}' for name in (
+        'build.py', 'common.css', 'menu.css', 'Qingfeng/panel.css', 'Fudao/panel.css',
+        'menu@pineveil/applet.js', 'menu@pineveil/metadata.json', 'menu@pineveil/start-symbolic.svg')},
     'sync/pineveil-sync.service': 'sync/pineveil-sync.service',
     'docs/INSTALL.md': 'README.md',
     'docs/CREDITS.md': 'CREDITS.md',

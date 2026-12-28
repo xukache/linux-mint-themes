@@ -4,9 +4,10 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 usage() {
-    echo "用法  ./install.sh [--sync [--wallpaper] | --cursors [主题名]]"
+    echo "用法  ./install.sh [--sync [--wallpaper] | --panel qingfeng|fudao | --cursors [主题名]]"
     echo "默认安装整套主题。--sync 另启用自动切换。--cursors 只安装所有指针或指定的一款。"
     echo "加 --sync --wallpaper 会为各屏幕选用跟随深浅模式的山湖壁纸。"
+    echo "--panel 安装两款顶部面板和一屏菜单，启用深浅同步，选用清风或浮岛。"
     echo "可选名称  ${cursor_names[*]}"
 }
 
@@ -15,8 +16,10 @@ fail() { echo "$*" >&2; exit 1; }
 sync=false
 wallpaper=false
 only_cursors=false
+profile=
+upgrade=false
 cursor_names=(Pineveil-Porcelain Pineveil-Prism Pineveil-Basalt Pineveil-Ivory Pineveil-Sail)
-if (( $# > 2 )) || { (( $# == 2 )) && [[ $1 != --cursors && "$1 $2" != "--sync --wallpaper" ]]; }; then usage >&2; exit 2; fi
+if (( $# > 2 )) || { (( $# == 2 )) && [[ $1 != --cursors && $1 != --panel && "$1 $2" != "--sync --wallpaper" ]]; }; then usage >&2; exit 2; fi
 case "${1:-}" in
     --cursors)
         only_cursors=true
@@ -28,6 +31,12 @@ case "${1:-}" in
             if ! "$found"; then usage >&2; exit 2; fi
             cursor_names=("$2")
         fi
+        ;;
+    --panel)
+        case "${2:-}" in
+            qingfeng|fudao) profile=$2; sync=true ;;
+            *) usage >&2; exit 2 ;;
+        esac
         ;;
     --sync)
         sync=true
@@ -43,6 +52,7 @@ icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
 backgrounds="${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds"
 units="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 program="$HOME/.local/libexec/pineveil_sync.py"
+panel_program="$HOME/.local/libexec/pineveil_panel.py"
 service="$units/pineveil-sync.service"
 names=(Pineveil-Dark Pineveil-Light)
 if "$only_cursors"; then names=(); fi
@@ -73,13 +83,25 @@ if ! "$only_cursors"; then
     check_target wallpapers/Pineveil "$backgrounds/Pineveil"
 fi
 if "$sync"; then
-    check_target sync/pineveil_sync.py "$program"
+    # Only the unmodified pre-panel version is eligible for an in-place upgrade.
+    if [[ -f "$program" && ! -L "$program" ]] &&
+       [[ $(sha256sum <"$program") == 78871baf82931f2eea1eb967f2c6033595fc0afcaaacd0d861f098b597b901e5* ]]; then
+        upgrade=true
+    else
+        check_target sync/pineveil_sync.py "$program"
+    fi
+    check_target sync/pineveil_panel.py "$panel_program"
     check_target sync/pineveil-sync.service "$service"
     /usr/bin/python3 -I -c 'from gi.repository import Gio, GLib' || fail "自动切换需要 python3-gi。"
     gsettings list-keys org.x.apps.portal | grep -Fx color-scheme >/dev/null || fail "缺少 Cinnamon 深浅模式设置。"
     gsettings list-keys org.cinnamon.theme | grep -Fx name >/dev/null || fail "缺少 Cinnamon 桌面主题设置。"
     gsettings list-keys org.cinnamon.desktop.interface | grep -Fx high-contrast >/dev/null || fail "缺少 Cinnamon 外观设置。"
     systemctl --user show -p Version >/dev/null || fail "无法连接用户服务，请在 Cinnamon 登录后运行。"
+fi
+
+if [[ -n "$profile" ]]; then
+    /usr/bin/python3 -I -c 'import cairo' || fail "面板安装需要 python3-cairo。"
+    /usr/bin/python3 -I panels/build.py
 fi
 
 # libXcursor and Cinnamon both scan this path on Mint. Leave default/index.theme alone.
@@ -101,14 +123,28 @@ for name in "${names[@]}"; do
 done
 echo "已安装松霭深色和浅色主题。"
 if "$sync"; then
-    [[ -f "$program" ]] || install -Dm644 sync/pineveil_sync.py "$program"
+    [[ -f "$panel_program" ]] || install -Dm644 sync/pineveil_panel.py "$panel_program"
+    if "$upgrade"; then
+        backup="${XDG_STATE_HOME:-$HOME/.local/state}/pineveil"
+        mkdir -p -m 700 "$backup"
+        cp -p -- "$program" "$(mktemp "$backup/sync-before-panels.XXXXXXXX")"
+        stage=$(mktemp "$program.XXXXXXXX")
+        install -m644 sync/pineveil_sync.py "$stage"
+        mv -f -- "$stage" "$program"
+    elif [[ ! -f "$program" ]]; then
+        install -Dm644 sync/pineveil_sync.py "$program"
+    fi
     [[ -f "$service" ]] || install -Dm644 sync/pineveil-sync.service "$service"
     if "$wallpaper"; then
         /usr/bin/python3 -I "$program" --wallpaper
         echo "已应用山湖壁纸。单独更换某块屏幕的壁纸即可让该屏幕退出壁纸同步。"
     fi
+    if [[ -n "$profile" ]]; then
+        /usr/bin/python3 -I "$panel_program" "$profile"
+    fi
     systemctl --user daemon-reload
     systemctl --user enable --now pineveil-sync.service
+    if "$upgrade"; then systemctl --user restart pineveil-sync.service; fi
     echo "自动切换已启用。可在「系统设置 → 主题 → 设置 → 深色模式」切换。"
 else
     echo "在「系统设置 → 主题 → 高级设置」为应用程序、图标和桌面选用相同的 Pineveil 版本。"

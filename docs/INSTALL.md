@@ -32,6 +32,34 @@
 
 到「系统设置 → 主题 → 设置 → 深色模式」选择优先深色或优先浅色。选择「让应用程序决定」时，服务按 GTK 主题名称中的独立 Dark 片段判断。高对比度模式下暂停同步。服务同步「应用程序」「图标」「桌面」。顶栏、任务按钮、日历、菜单和通知随桌面主题变化，保留面板的位置、高度和小程序排列。自选壁纸、指针、文件关联和窗口边框设置保持原样。
 
+### 清风与浮岛顶部面板
+
+在 Cinnamon 6.8 的 X11 桌面上，准备一个带系统菜单、分组窗口列表和日历的顶部面板。安装需有 `python3-cairo`。以下命令安装两套面板的深浅版本、松霭一屏菜单及同步服务，先启用清风。若想先用浮岛，把 `qingfeng` 改成 `fudao`。
+
+```sh
+./install.sh --panel qingfeng
+```
+
+| 桌面主题 | 面板 | 如何认出当前应用 |
+| --- | --- | --- |
+| Pineveil-Qingfeng | 46 px，左侧应用，时钟居中 | 绿色细线 |
+| Pineveil-Fudao | 54 px，左侧时钟，应用居中 | 圆角细框 |
+
+- 右键左上角四格按钮，选「松霭 · 清风」或「松霭 · 浮岛」。也可以在「系统设置 → 主题 → 桌面」选对应系列，深浅由系统偏好决定。布局和配色切换无需重新登录。
+- 点击四格按钮或轻按 Super 打开菜单。滚动浏览全部应用，按分类筛选，或输入应用名、命令名和常用位置。用方向键与回车启动。点击锁屏、注销或电源会原位展开选项，按 Esc 收起。重启、关机和注销使用系统确认窗口。
+- 选择面板会替换系统菜单、移动分组窗口列表与时钟，并调整时钟格式、面板高度及图标大小。保留固定应用、系统托盘和其他小程序。浮岛背景会随应用数量伸缩。第三方小程序自行设置的字号和颜色可能与系统样式不同。
+- 安装前的面板排列和相关小程序设置保存在当前用户的 `~/.local/state/pineveil/panels/` 下。布局选择保存在 `~/.config/pineveil/panel.json`。若自定义了 XDG 目录，请使用对应位置。备份可能含个人配置，请勿分享。
+
+恢复之前的面板位置和原生菜单，继续使用松霭基础桌面的深浅同步，可执行以下命令。
+
+```sh
+/usr/bin/python3 -I ~/.local/libexec/pineveil_panel.py restore
+```
+
+如需再次启用，改用 `qingfeng` 或 `fudao` 替换上面的 `restore`。原生菜单恢复后，如要卸载面板，可移走 `~/.themes/` 中的 `Pineveil-Qingfeng-*`、`Pineveil-Fudao-*` 和 `~/.local/share/cinnamon/applets/menu@pineveil`。基础同步服务仍需两个 Python 文件。
+
+### 其他安装选项
+
 **同时启用山湖壁纸**　以下命令会将当前各屏幕的背景换成松霭的 4K 山湖壁纸，保留 Cinnamon 现有的多屏布局。运行前可记下原来各屏的壁纸，方便恢复。
 
 ```sh
@@ -48,7 +76,7 @@
 
 到「系统设置 → 主题 → 高级设置」，将「应用程序」「图标」「桌面」都选为 `Pineveil-Dark` 或 `Pineveil-Light`。如已启用过同步服务，先暂停它再固定主题。
 
-若解压后脚本失去可执行权限，可用 `bash install.sh` 或 `bash install.sh --sync`。安装脚本支持重复运行。发现内容不同的同名目录或文件时会先停止，请备份并移走旧版本后再安装。
+若解压后脚本失去可执行权限，可用 `bash install.sh` 或 `bash install.sh --sync`。安装脚本支持重复运行。未修改的上一版同步脚本会先备份再升级。发现其他内容不同的同名目录或文件时会先停止，请备份并移走旧版本后再安装。
 
 ## 暂停和恢复同步
 
@@ -72,12 +100,12 @@ systemctl --user enable --now pineveil-sync.service
 | `icons/Pineveil-Dark` 和 `icons/Pineveil-Light` | `~/.local/share/icons/` |
 | `wallpapers/Pineveil/` | `~/.local/share/backgrounds/Pineveil/` |
 | `cursors/` 下五个 `Pineveil-*` 主题目录 | `~/.icons/` |
-| `sync/pineveil_sync.py`（可选） | `~/.local/libexec/` |
+| `sync/pineveil_sync.py` 和 `sync/pineveil_panel.py`（可选） | `~/.local/libexec/` |
 | `sync/pineveil-sync.service`（可选） | `~/.config/systemd/user/` |
 
 自定义 XDG 路径时，图标位于 `$XDG_DATA_HOME/icons/`，壁纸位于 `$XDG_DATA_HOME/backgrounds/Pineveil/`，服务文件位于 `$XDG_CONFIG_HOME/systemd/user/`。手动复制请保留图标的相对符号链接。若只下载了独立图标包，直接把两个顶层目录放进图标目录，再到设置中选择图标。
 
-卸载时，先停用已启用的同步服务，再切回其他应用程序和图标主题。各屏幕选用其他背景后，可移走上表中的山湖壁纸目录。按表格移走 Pineveil 的四个深浅主题目录和两个可选文件。鼠标指针可以独立保留或按上文单独卸载。移走服务文件后运行 `systemctl --user daemon-reload`。
+若启用过清风或浮岛，请先按上文恢复面板。卸载时，先停用已启用的同步服务，再切回其他应用程序和图标主题。各屏幕选用其他背景后，可移走上表中的山湖壁纸目录。按表格移走 Pineveil 的四个深浅主题目录和三个可选文件。鼠标指针可以独立保留或按上文单独卸载。移走服务文件后运行 `systemctl --user daemon-reload`。
 
 ## 适配范围
 

@@ -6,6 +6,11 @@ import sys
 
 from gi.repository import Gio, GLib
 
+# -I excludes the script directory. Only load the matching installed sibling.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pineveil_panel as panel
+
+
 
 def pineveil_theme(scheme, gtk_theme):
     if scheme == "default":
@@ -68,7 +73,23 @@ class Sync:
         self.portal.connect("changed::color-scheme", self.schedule)
         self.desktop.connect("changed::gtk-theme", self.schedule)
         self.desktop.connect("changed::high-contrast", self.schedule)
+        self.shell.connect("changed::name", self.shell_changed)
         self.apply()
+
+    def shell_changed(self, settings, key):
+        # Selecting either installed desktop in Cinnamon changes the layout too.
+        # Choosing a swatch does not override the system light/dark preference.
+        family = panel.profile_for(settings.get_string(key))
+        if not family or self.pending or not panel.STATE.is_file():
+            return
+        try:
+            if family != panel.selected():
+                panel.set_layout(family)
+            if settings.get_string(key) != panel.theme_for(pineveil_theme(
+                    self.portal["color-scheme"], self.desktop["gtk-theme"])):
+                self.schedule(settings, key)
+        except (OSError, KeyError, ValueError) as error:
+            print(f"Could not switch panel: {error}", flush=True)
 
     def schedule(self, settings, key):
         # A Cinnamon preset writes color-scheme, gtk-theme and finally icon-theme.
@@ -86,9 +107,15 @@ class Sync:
         if self.desktop.get_boolean("high-contrast") or gtk == "HighContrast":
             return GLib.SOURCE_REMOVE
         target = pineveil_theme(scheme, gtk)
+        try:
+            shell_target = panel.theme_for(target)
+        except (OSError, ValueError, KeyError) as error:
+            print(f"Invalid panel settings: {error}", flush=True)
+            return GLib.SOURCE_REMOVE
+        shell_theme = Path.home() / ".themes" / shell_target
         theme = Path.home() / ".themes" / target
         index = Path(GLib.get_user_data_dir()) / "icons" / target / "index.theme"
-        for path in (theme / "cinnamon/cinnamon.css", theme / "gtk-3.0/gtk.css", index):
+        for path in (shell_theme / "cinnamon/cinnamon.css", theme / "gtk-3.0/gtk.css", index):
             if not path.is_file():
                 print(f"Missing {path}, keeping current themes", flush=True)
                 return GLib.SOURCE_REMOVE
@@ -99,9 +126,9 @@ class Sync:
                 self.desktop.revert()
                 print(f"Could not set {key} to {target}", flush=True)
                 return GLib.SOURCE_REMOVE
-        if self.shell.get_string("name") != target and not self.shell.set_string("name", target):
+        if self.shell.get_string("name") != shell_target and not self.shell.set_string("name", shell_target):
             self.desktop.revert()
-            print(f"Could not set Cinnamon theme to {target}", flush=True)
+            print(f"Could not set Cinnamon theme to {shell_target}", flush=True)
             return GLib.SOURCE_REMOVE
         self.desktop.apply()
         if not update_wallpaper(target):
