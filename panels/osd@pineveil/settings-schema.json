@@ -1,0 +1,20 @@
+{
+  "appearance": {
+    "type": "combobox",
+    "description": "按键提示样式",
+    "default": "B",
+    "options": {"A 细线条": "A", "B 浮动胶囊": "B", "C 圆角标尺": "C", "D 松霭卡片": "D"}
+  },
+  "position": {
+    "type": "combobox",
+    "description": "显示位置",
+    "default": "bottom",
+    "options": {"顶部居中": "top", "底部居中": "bottom", "右上角": "corner", "右侧居中": "side", "随样式": "auto"},
+    "tooltip": "右侧居中为竖排，其余位置为横排。"
+  },
+  "preview": {
+    "type": "button",
+    "description": "试显音量提示",
+    "callback": "preview"
+  }
+}

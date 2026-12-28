@@ -1,5 +1,6 @@
 #!/usr/bin/python3
 """Exercise the public archives without touching the current user's settings."""
+import json
 import os
 from pathlib import Path
 import runpy
@@ -31,6 +32,17 @@ def check(work):
     extract('Pineveil-icons.tar.xz', work / 'icons only')
     extract('Pineveil-cursors.tar.xz', work / 'pointers')
     release = work / 'Pineveil'
+    osd = work / 'osd@pineveil'
+    runpy.run_path(str(release / 'panels' / osd.name / 'build.py'))['build'](osd)
+    assert json.loads((osd / 'metadata.json').read_text())['uuid'] == osd.name
+    schema = json.loads((osd / 'settings-schema.json').read_text())
+    for key, choices in [('appearance', set('ABCD')),
+                         ('position', {'top', 'bottom', 'corner', 'side', 'auto'})]:
+        assert set(schema[key]['options'].values()) == choices
+        assert schema[key]['default'] in choices
+    for name in ['extension.js', 'stylesheet.css', 'display-brightness-symbolic.svg',
+                 *(f'audio-volume-{v}-symbolic.svg' for v in ('muted', 'low', 'medium', 'high'))]:
+        assert (osd / name).stat().st_size
     meters = release / 'panels' / 'meters@pineveil'
     staged = work / 'meters@pineveil'
     runpy.run_path(str(meters / 'build.py'))['build'](staged)
@@ -130,7 +142,6 @@ def check(work):
         return run("gsettings", action, schema, key, *args, capture_output=True,
                    check=True, text=True).stdout.strip()
 
-    import json
     import time
     assert run(installer, "--panel", "invalid", capture_output=True).returncode == 2
     task = "grouped-window-list@cinnamon.org"

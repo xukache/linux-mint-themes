@@ -1,0 +1,11 @@
+.pvc-pop .pvo-settings {spacing:9px; padding:10px 4px 0; border-top:1px solid rgba(127,139,148,.25);}
+.pvc-pop .pvo-header {spacing:9px; padding:0 4px;}
+.pvc-pop .pvo-row {spacing:6px;}
+.pvc-pop .pvo-button {padding:7px 5px; border-radius:9px; background-color:#edf1f3; color:#27343a; font-size:.75em;}
+.pvc-pop.pvc-night .pvo-button {background-color:#363f47; color:#edf3f5;}
+.pvc-pop .pvo-button:hover {background-color:#dae3e6;}
+.pvc-pop.pvc-night .pvo-button:hover {background-color:#47545c;}
+.pvc-pop .pvo-button:checked {background-color:#35694f; color:white;}
+.pvc-pop.pvc-night .pvo-button:checked {background-color:#a1d7ba; color:#132f21;}
+.pvc-pop .pvo-button:focus {box-shadow:inset 0 0 0 2px #79b999;}
+.pvc-pop .pvo-sample {padding:6px 12px;}

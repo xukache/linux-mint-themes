@@ -1,0 +1,8 @@
+{
+  "uuid": "osd@pineveil",
+  "name": "松霭 · 按键提示",
+  "description": "自选音量、静音和屏幕亮度的浮层样式与位置。配色跟随松霭桌面。",
+  "icon": "preferences-desktop-display",
+  "cinnamon-version": ["6.8"],
+  "url": "https://github.com/xukache/linux-mint-themes"
+}

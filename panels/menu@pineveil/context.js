@@ -458,6 +458,8 @@ var MenuControls = class MenuControls {
       this.prefToggle.accessible_role = Atk.Role.CHECK_BOX;
       updateSwitch(this.prefSlot, this.prefToggle, this.owner.forceDark);
       body.add_child(this.prefToggle);
+      const osd = imports.ui.extensionSystem.extensionObj["osd@pineveil"]?.preferences?.();
+      if (osd) body.add_child(osd);
     } else {
       body.add_child(landscape(null, this.night));
       const summary = text("打开常用位置，浏览分类或搜索应用。", "pvc-muted");
