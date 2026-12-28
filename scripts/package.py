@@ -21,6 +21,10 @@ EXTRA = {
         'menu@pineveil/applet.js', 'menu@pineveil/context.js', 'menu@pineveil/metadata.json',
         'menu@pineveil/start-symbolic.svg', 'menu@pineveil/qingfeng-symbolic.svg', 'menu@pineveil/fudao-symbolic.svg',
         'menu@pineveil/settings-schema.json', 'menu@pineveil/stylesheet.css')},
+    **{f'panels/day@pineveil/{name}': f'panels/day@pineveil/{name}' for name in (
+        'build.py', 'metadata.json', 'settings-schema.json', 'extension.js', 'base.css',
+        'style.css.in', 'ridge.svg.in', 'bell-symbolic.svg', 'date-symbolic.svg',
+        'download-symbolic.svg', 'folder-symbolic.svg', 'moon-symbolic.svg', 'lake-symbolic.svg')},
     'sync/pineveil-sync.service': 'sync/pineveil-sync.service',
     'docs/INSTALL.md': 'README.md',
     'docs/CREDITS.md': 'CREDITS.md',

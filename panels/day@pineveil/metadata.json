@@ -1,0 +1,8 @@
+{
+  "url": "https://github.com/xukache/linux-mint-themes",
+  "uuid": "day@pineveil",
+  "name": "松霭 · 日历与通知",
+  "description": "素月单栏与山湖双栏，时钟、通知列表和横幅跟随松霭深浅模式。",
+  "icon": "x-office-calendar",
+  "cinnamon-version": ["6.8"]
+}

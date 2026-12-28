@@ -1,0 +1,11 @@
+{
+  "layout": {
+    "type": "combobox",
+    "description": "日历、通知与横幅样式",
+    "default": "D",
+    "options": {
+      "A 素月 · 单栏日历与单行横幅": "A",
+      "D 山湖 · 双栏日历与山湖横幅": "D"
+    }
+  }
+}

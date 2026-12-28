@@ -77,6 +77,8 @@ cd linux-mint-themes
 | 同步主题，启用清风和一屏菜单 | `./install.sh --panel qingfeng` |
 | 同步主题，启用浮岛和一屏菜单 | `./install.sh --panel fudao` |
 
+**可选日历与通知**　Cinnamon 6.8 用户在启用同步后，可从包含 `panels/day@pineveil` 的版本运行 `./install.sh --day`。右键时钟或铃铛，切换 A 素月和 D 山湖。按住 Shift 左键点击时钟或铃铛可查看原生界面。两套都跟随系统深浅模式。[设置与停用](docs/INSTALL.md#素月与山湖日历和通知)
+
 要同时启用面板和山湖壁纸，先执行所选面板的命令，再运行 `./install.sh --sync --wallpaper`。所有方式都保留当前指针和大小。
 
 **手动选择**　打开「系统设置 → 主题 → 高级设置」，将「应用程序」「图标」「桌面」都设为 `Pineveil-Light` 或 `Pineveil-Dark`。
@@ -98,7 +100,7 @@ cd linux-mint-themes
 
 轻按 <kbd>Super</kbd>，常用位置、分类和应用会同时展开。可以滚动浏览全部应用，也可以直接打字搜索。按 <kbd>↑</kbd> <kbd>↓</kbd> 选择，按 <kbd>Enter</kbd> 打开。锁屏、注销和电源选项在原位展开。
 
-**右键左上角的四格按钮**即可切换布局。「配置」里可以对照两套顶栏的缩略图，右上角的齿轮打开 Cinnamon 原生设置。「关于」里可以查看快捷键。
+**右键左上角的四格按钮**即可切换布局。进入「配置」可以预览两套顶栏，拖动「顶栏透明度」实时调整背景。清风和浮岛分别保存数值，回转箭头恢复不透明。右上角的齿轮打开 Cinnamon 原生设置。「关于」里可以查看快捷键。
 
 <details>
 <summary>想让开始菜单一直用深色？</summary>

@@ -4,5 +4,25 @@
     "default": false,
     "description": "开始菜单固定深色",
     "tooltip": "只影响开始菜单。关闭后，菜单配色跟随松霭桌面。"
+  },
+  "qingfeng-transparency": {
+    "type": "scale",
+    "default": 0,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "清风顶栏透明度",
+    "tooltip": "0% 为不透明，100% 为完全透明。只影响背景。"
+  },
+  "fudao-transparency": {
+    "type": "scale",
+    "default": 0,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "units": "%",
+    "description": "浮岛顶栏透明度",
+    "tooltip": "0% 为不透明，100% 为完全透明。只影响背景。"
   }
 }

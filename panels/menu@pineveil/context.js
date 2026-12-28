@@ -1,9 +1,10 @@
 // Controls belonging only to the Pineveil launcher. The desktop owns the panel palette.
 const Applet = imports.ui.applet;
+const { Slider } = imports.ui.slider;
 const Popup = imports.ui.popupMenu;
 const Tooltips = imports.ui.tooltips;
 const Util = imports.misc.util;
-const { St, Gio, GLib, Clutter, Atk } = imports.gi;
+const { St, Gio, GLib, GdkPixbuf, Clutter, Atk } = imports.gi;
 const center = Clutter.ActorAlign.CENTER;
 const profiles = [
   ["qingfeng", "清风"],
@@ -212,6 +213,10 @@ var MenuControls = class MenuControls {
     this.popup.connect("open-state-changed", (_m, open) => {
       if (open) this.refresh();
     });
+    this.backgrounds = new Map();
+    for (const [key] of profiles) {
+      owner.settings.bind(key + "-transparency", key + "Transparency", () => this.updateTransparency());
+    }
     this.themeId = this.theme.connect("changed::name", () => this.refresh());
     this.refresh();
   }
@@ -239,12 +244,14 @@ var MenuControls = class MenuControls {
   refresh() {
     const name = this.theme.get_string("name");
     const themeChanged = this.themeName !== name;
+    if (themeChanged) this.clearBackgrounds();
     this.themeName = name;
     this.night = name.endsWith("-Dark");
     const cls = "pvc-pop" + (this.night ? " pvc-night" : "");
     this.popup.setCustomStyleClass(cls + " pvc-context");
     this.details.setCustomStyleClass(cls + " pvc-detail");
     this.active = name.match(/^Pineveil-(Fudao|Qingfeng)-(Light|Dark)$/)?.[1].toLowerCase();
+    this.updateTransparency();
     for (const { id, item, check } of this.items) {
       check.opacity = id === this.active ? 255 : 0;
       item.change_style_pseudo_class("checked", id === this.active);
@@ -255,6 +262,131 @@ var MenuControls = class MenuControls {
     // Keep the focused button alive while the user toggles it with the keyboard.
     if (themeChanged) this.render();
     else if (this.page === "prefs") updateSwitch(this.prefSlot, this.prefToggle, this.owner.forceDark);
+  }
+  // Only style the background actors. An opacity on the panel itself also
+  // fades the clock, status icons and running applications.
+  clearBackgrounds() {
+    for (const [actor, original] of this.backgrounds) {
+      if (actor.get_parent()) actor.set_style(original);
+    }
+    this.backgrounds.clear();
+  }
+  // Keep the center island's nine-slice geometry so its icons never move.
+  islandStyle(amount) {
+    const source = GLib.build_filenamev([
+      GLib.get_home_dir(),
+      ".themes",
+      this.themeName,
+      "cinnamon",
+      "pv-island.png",
+    ]);
+    const dir = GLib.build_filenamev([GLib.get_user_cache_dir(), "pineveil", "islands"]);
+    const file = GLib.build_filenamev([dir, this.themeName + "-" + amount + ".png"]);
+    if (!GLib.file_test(file, GLib.FileTest.IS_REGULAR)) {
+      GLib.mkdir_with_parents(dir, 0o700);
+      const original = GdkPixbuf.Pixbuf.new_from_file(source);
+      const copy = original.copy();
+      copy.fill(0);
+      original.composite(
+        copy,
+        0,
+        0,
+        copy.width,
+        copy.height,
+        0,
+        0,
+        1,
+        1,
+        GdkPixbuf.InterpType.NEAREST,
+        Math.round(255 * (1 - amount / 100)),
+      );
+      copy.savev(file, "png", [], []);
+    }
+    return "border-image:url('" + file.replace(/'/g, "\\'") + "') 26 26 26 26;";
+  }
+  paintBackgrounds(amount) {
+    const panel = this.owner.panel;
+    if (!this.active || !panel || !amount) {
+      this.clearBackgrounds();
+      return;
+    }
+    const alpha = (100 - amount) / 100;
+    const paint = (actor, css) => {
+      if (!this.backgrounds.has(actor)) this.backgrounds.set(actor, actor.get_style());
+      const original = this.backgrounds.get(actor);
+      actor.set_style((original ? original + ";" : "") + css);
+    };
+    const rgba = (light, dark) => "rgba(" + (this.night ? dark : light) + "," + alpha + ")";
+    const edge = rgba("207,213,217", "57,63,70");
+    if (this.active === "qingfeng") {
+      const bar = rgba("252,252,253", "26,30,35");
+      paint(panel.actor, "background-color:" + bar + ";box-shadow:0 1px " + edge + ";");
+    } else {
+      const face = rgba("250,251,252", "32,38,44");
+      const css =
+        "background-color:" +
+        face +
+        ";border-color:" +
+        edge +
+        ";box-shadow:0 3px 8px rgba(0,0,0," +
+        (alpha * 0.16).toFixed(3) +
+        ");";
+      paint(panel._leftBox, css);
+      paint(panel._rightBox, css);
+      try {
+        paint(panel._centerBox, this.islandStyle(amount));
+      } catch (error) {
+        global.logError(error);
+      }
+    }
+  }
+  transparencyKey() {
+    return this.active + "-transparency";
+  }
+  updateTransparency() {
+    if (!this.active) return;
+    const value = this.owner.settings.getValue(this.transparencyKey());
+    this.paintBackgrounds(value);
+    if (this.slider && this.details.isOpen && this.page === "prefs") {
+      this.slider.setValue(value / 100);
+      this.percent.text = value + "%";
+    }
+  }
+  transparencyControl() {
+    const key = this.transparencyKey();
+    const value = this.owner.settings.getValue(key);
+    const group = stack("pvc-transparency");
+    this.percent = text(value + "%", "pvc-percent");
+    const reset = button("恢复不透明", "pvc-header-button", icon("edit-undo", 17), () => {
+      this.owner.settings.setValue(key, 0);
+      this.updateTransparency();
+    });
+    new Tooltips.Tooltip(reset, "恢复不透明");
+    group.add_child(
+      row("pvc-opacity-line", icon("display-brightness"), text("顶栏透明度"), space(), this.percent, reset),
+    );
+    const slider = (this.slider = new Slider(value / 100));
+    slider.actor.add_style_class_name("pvc-opacity-track");
+    slider.actor.accessible_name = "顶栏透明度";
+    slider.actor.can_focus = true;
+    let dragging = false;
+    const save = () => {
+      dragging = false;
+      const percent = Math.round(slider.value * 100);
+      if (percent !== this.owner.settings.getValue(key)) this.owner.settings.setValue(key, percent);
+    };
+    slider.connect("drag-begin", () => {
+      dragging = true;
+    });
+    slider.connect("value-changed", (_slider, level) => {
+      const percent = Math.round(level * 100);
+      this.percent.text = percent + "%";
+      this.paintBackgrounds(percent);
+      if (!dragging) save();
+    });
+    slider.connect("drag-end", save);
+    group.add_child(slider.actor);
+    return group;
   }
   toggle() {
     this.owner.forceDark = !this.owner.forceDark;
@@ -272,6 +404,7 @@ var MenuControls = class MenuControls {
   render() {
     const settings = this.page === "prefs";
     const body = this.body;
+    this.slider = null;
     body.destroy_all_children();
     const close = button("关闭", "pvc-header-button", icon("window-close", 17), () =>
       this.details.close(false),
@@ -314,6 +447,7 @@ var MenuControls = class MenuControls {
         choices.add_child(choice);
       }
       body.add_child(choices);
+      if (this.active) body.add_child(this.transparencyControl());
       this.prefSlot = row("pvc-switchbox");
       this.prefToggle = button(
         "开始菜单固定深色",
@@ -340,6 +474,7 @@ var MenuControls = class MenuControls {
     }
   }
   destroy() {
+    this.clearBackgrounds();
     this.theme.disconnect(this.themeId);
     this.details.destroy();
   }

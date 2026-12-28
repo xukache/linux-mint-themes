@@ -73,6 +73,8 @@ Run one command as your regular user, without `sudo`. The panel options replace 
 | Sync colors and enable Qingfeng with the Start menu | `./install.sh --panel qingfeng` |
 | Sync colors and enable Fudao with the Start menu | `./install.sh --panel fudao` |
 
+**Optional calendar and notifications** · On Cinnamon 6.8, enable sync first. From a version containing `panels/day@pineveil`, run `./install.sh --day`. Right-click the clock or bell to switch between A (single column) and D (calendar and notifications together). Both follow system colors. Shift-click the clock or bell to access the stock menus. Disable the extension under System Settings → Extensions to return to the stock menus.
+
 To use both a panel and the wallpapers, run the panel command first, then `./install.sh --sync --wallpaper`. All options keep your current pointer and its size.
 
 **Manual selection** · Open **System Settings → Themes → Advanced settings**. Set **Applications**, **Icons** and **Desktop** to either `Pineveil-Light` or `Pineveil-Dark`.
@@ -94,7 +96,7 @@ Qingfeng uses one continuous bar. Fudao splits the panel into three floating sec
 
 Press <kbd>Super</kbd> to see places, categories and apps together. Scroll through all apps or type to search. Use <kbd>↑</kbd> <kbd>↓</kbd> to select and <kbd>Enter</kbd> to open. Lock, logout and power options expand in place.
 
-**Right-click the four-tile launcher** to switch layouts. The menu uses Chinese labels. Choose **配置** (Configure) for layout previews. The gear opens Cinnamon’s native settings. Choose **关于** (About) for keyboard shortcuts.
+**Right-click the four-tile launcher** to switch layouts. The menu uses Chinese labels. Choose **配置** (Configure) to preview the layouts and adjust **顶栏透明度** (panel transparency). Each layout remembers its own value across light and dark modes. The reset arrow restores an opaque background. The gear opens Cinnamon’s native settings. Choose **关于** (About) for keyboard shortcuts.
 
 <details>
 <summary>Keep the Start menu dark on a light desktop</summary>

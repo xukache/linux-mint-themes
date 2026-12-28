@@ -1,0 +1,88 @@
+.menu.pc-menu, .pc-toast {
+  background-color: {BASE}; color:{INK}; border:1px solid {EDGE};border-radius:18px;
+  box-shadow:0 10px 26px rgba(0,0,0,{SHADOW});
+}
+.menu.pc-menu {margin:8px;}
+.pc-menu .popup-menu-content {padding:0;}
+.pc-cal {padding:17px 20px 19px;}
+.pc-head {spacing:7px;padding:0 0 10px;}
+.pc-title {font-size:.97em;font-weight:bold;color:{INK};}
+.pc-btn {color:{MUTE};padding:0 8px;border-radius:10px;min-height:32px;}
+.pc-tool {padding:0;width:30px;}
+.pc-btn:hover,.pc-btn:focus {background-color:{HOVER};color:{INK};}
+.pc-link-label,.pc-count {font-size:.73em;color:{ACCENT};}
+.pc-count {padding:0 5px;color:{MUTE};}
+.pc-mute,.pc-mark {color:{ACCENT};}
+.pc-week-cell {width:52px;height:32px;}
+.pc-week {font-weight:normal;color:{MUTE};font-size:.72em;}
+.pc-day {width:42px;height:40px;margin:2px 5px;border-radius:12px;color:{INK};}
+.pc-day-core {padding:4px 0 0;}
+.pc-pin {height:4px;width:4px;border-radius:2px;background-color:{ACCENT};}
+.pc-number {font-size:.82em;font-weight:normal;}
+.pc-day.pc-faint {color:{FAINT};}
+.pc-day:hover,.pc-day:focus {background-color:{HOVER};}
+.pc-now {box-shadow:inset 0 0 0 1.5px {ACCENT};color:{ACCENT};}
+.pc-picked,.pc-picked:hover,.pc-picked:focus {background-color:{ACCENT};color:{ON};}
+.pc-picked .pc-number {font-weight:bold;}
+.pc-picked .pc-pin {background-color:{ON};}
+.pc-events {margin-top:13px;padding:13px 5px 0;border-top:1px solid {EDGE};spacing:9px;}
+.pc-event {spacing:14px;}
+.pc-event-line {height:15px;width:4px;border-radius:2px;background-color:{ACCENT};}
+.pc-time {font-size:.78em;color:{MUTE};width:52px;font-weight:normal;}
+.pc-text {color:{INK};font-weight:normal;font-size:.82em;}
+.pc-strong {color:{INK};font-size:.81em;font-weight:bold;}
+.pc-sub {font-weight:normal;font-size:.72em;color:{MUTE};}
+.pc-timestamp {font-weight:normal;font-size:.66em;color:{MUTE};}
+.pc-face,.pc-inline {spacing:6px;}
+.pc-badge {color:{ACCENT};font-size:.73em;font-weight:bold;}
+.pc-art {height:92px;padding:0 24px;border-radius:17px 17px 0 0;background-image:url('ridge.svg');background-size:cover;spacing:15px;}
+.pc-art-text {padding-top:20px;}
+.pc-large {font-size:1.88em;font-weight:bold;color:{INK};}
+.pc-list {width:392px;padding:17px 18px 18px;}
+.pc-pair .pc-list {border-left:1px solid {EDGE};}
+.pc-pair .pc-cal {padding:17px 19px 18px;}
+.pc-list .pc-head {padding:0 2px 4px 6px;}
+.pc-card {border-radius:14px;background-color:{TILE};margin-top:10px;padding:13px 15px;spacing:10px;}
+.pc-dismiss {width:30px;height:30px;border-radius:15px;color:{MUTE};background-color:{BASE};}
+.pc-dismiss:hover,.pc-dismiss:focus {background-color:{HOVER};color:{INK};}
+.pc-content {spacing:3px;}
+
+.pc-mark-box {padding:8px;border-radius:12px;background-color:{BASE};color:{ACCENT};}
+.pc-mark {width:37px;height:37px;border-radius:12px;background-color:{BASE};}
+.pc-card.pc-rich {padding:12px 15px 12px 17px;spacing:8px;}
+.pc-source {spacing:8px;color:{ACCENT};padding-bottom:1px;}
+
+.pc-source .pc-sub {font-size:.68em;}
+.pc-empty {spacing:13px;padding:27px 0 32px;}
+.pc-quiet-disc {width:60px;height:60px;border-radius:30px;background-color:{TILE};color:{ACCENT};}
+.pc-quiet-label {font-size:.82em;font-weight:500;color:{MUTE};}
+.pc-quiet-day {color:{ACCENT};spacing:9px;padding:6px 0 3px;}
+.pc-quiet-day .pc-quiet-label {font-size:.77em;}
+.pc-toast {padding:13px 13px 13px 16px;height:39px;width:376px;spacing:12px;}
+.pc-toast .pc-mark {background-color:{TILE};}
+.pc-toast-wide {padding:0 12px 0 0;height:90px;width:422px;spacing:16px;}
+.pc-toast-copy {spacing:6px;}
+.pc-toast-title {font-size:.85em;font-weight:bold;color:{INK};}
+.pc-details {spacing:12px;}
+.pc-filename {font-size:.76em;font-weight:500;color:{INK};}
+.pc-detail-rule {height:14px;width:1px;background-color:{EDGE};}
+.pc-location {spacing:6px;color:{MUTE};}
+.pc-directory {font-size:.7em;font-weight:normal;color:{MUTE};}
+.pc-tile {width:89px;height:90px;background-image:url('ridge.svg');background-position:-635px 0;border-radius:17px 0 0 17px;}
+.pc-medal {width:36px;height:36px;border-radius:11px;color:{ACCENT};background-color:{BASE};}
+.pc-read {padding:0;border:none;background-color:transparent;text-align:left;}
+.pc-read:focus {background-color:{HOVER};border-radius:6px;}
+.pc-read .pc-strong {max-width:250px;}
+.pc-source .pc-sub {max-width:172px;}
+.pc-event .pc-text {max-width:260px;}
+.pc-feed {max-height:374px;}
+.pc-agenda {max-height:110px;}
+.pc-toast-wide .pc-toast-title,.pc-toast-wide .pc-filename {max-width:258px;}
+.pc-toast .pc-strong {max-width:275px;}
+.pc-location .pc-directory {max-width:80px;}
+.pc-toast {margin-from-right-edge-of-screen:18px;}
+.pc-options {spacing:5px;}
+.pc-action {color:{ACCENT};padding:3px 6px;font-size:.7em;border-radius:6px;background-color:{BASE};}
+.pc-action:hover,.pc-action:focus {background-color:{HOVER};}
+.pc-toast-line {spacing:14px;}
+.pc-events-inner {spacing:9px;}

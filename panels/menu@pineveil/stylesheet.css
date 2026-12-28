@@ -94,3 +94,17 @@
 .pvc-pop .pvc-keyrow {spacing:5px; padding:0 2px;}
 .pvc-pop .pvc-key {font-size:.73em;font-weight:normal;padding:2px 9px;border-radius:6px;background-color:#eceff1;color:#45505a;}
 .pvc-pop.pvc-night .pvc-key {background-color:#353d45;color:#c8d1d7;}
+.pvc-pop .pvc-transparency {padding:6px 9px 0;spacing:5px;}
+.pvc-pop .pvc-opacity-line {spacing:13px;}
+.pvc-pop .pvc-percent {font-size:.8em;color:#32674f;}
+.pvc-pop.pvc-night .pvc-percent {color:#a3dabe;}
+.pvc-pop .pvc-opacity-track {
+  height:26px; color:#386b56;
+  -slider-height:5px; -slider-handle-radius:8px; -slider-border-width:0;
+  -slider-background-color:#dfe5e8; -slider-active-background-color:#386b56;
+  -slider-border-color:transparent; -slider-active-border-color:transparent;
+}
+.pvc-pop.pvc-night .pvc-opacity-track {
+  color:#a3dabe; -slider-background-color:#424951; -slider-active-background-color:#9bcdb4;
+}
+.pvc-pop .pvc-opacity-track:focus {border-radius:9px;box-shadow:inset 0 0 0 1px #779d8d;}

@@ -1,0 +1,5 @@
+#panelLeft.pc-island {padding-right:0;spacing:0;}
+#panelLeft.pc-island .applet-separator-line {background-color:transparent;}
+#panelLeft.pc-island .applet-separator {padding:0 0 0 3px;margin:0;}
+#panelLeft.pc-island .applet-box.pc-clock {margin:0;padding:0 17px 0 15px;border-radius:0 20px 20px 0;border-left:1px solid rgba(127,139,148,.28);}
+.applet-box .applet-icon.pc-status-icon {icon-size:21px;}
