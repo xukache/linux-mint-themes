@@ -6,7 +6,7 @@ import subprocess
 import tempfile
 import time
 
-from gi.repository import GLib
+from gi.repository import Gio, GLib
 
 
 def check_sync(tmp):
@@ -19,6 +19,24 @@ def check_sync(tmp):
     desktop = "org.cinnamon.desktop.interface"
     shell = "org.cinnamon.theme"
     portal = "org.x.apps.portal"
+    background = "org.cinnamon.desktop.background"
+    lake = Path(env["XDG_DATA_HOME"]) / "backgrounds/Pineveil"
+    dark = (lake / "Pineveil-Dark.png").as_uri()
+    light = (lake / "Pineveil-Light.png").as_uri()
+    schema = Gio.SettingsSchemaSource.get_default().lookup(background, True)
+    multi = schema.has_key("picture-uri-list")
+    custom = "file:///studio.png"
+    settings("set", background, "picture-uri", custom)
+    if multi:
+        settings("set", background, "background-mode", "independent")
+        rows = [{"index": GLib.Variant("i", i), "connector": GLib.Variant("s", f"screen-{i}"),
+                 "picture-uri": GLib.Variant("s", custom), "picture-options": GLib.Variant("s", "zoom")}
+                for i in range(2)]
+
+        def layout():
+            return GLib.Variant("aa{sv}", rows).print_(True)
+
+        settings("set", background, "picture-uri-list", layout())
     settings("set", shell, "name", "Orchis-Dark")
     settings("set", desktop, "gtk-theme", "Orchis-Dark")
     settings("set", desktop, "icon-theme", "Papirus-Dark")
@@ -37,10 +55,31 @@ def check_sync(tmp):
 
     try:
         expect("Pineveil-Dark")
+        if multi:
+            assert settings("get", background, "picture-uri-list") == layout()
+        subprocess.run(["/usr/bin/python3", "-I", script, "--wallpaper"], env=env, check=True)
+        if multi:
+            for row in rows:
+                row["picture-uri"] = GLib.Variant("s", dark)
+            assert settings("get", background, "picture-uri-list") == layout()
+            rows[1]["picture-uri"] = GLib.Variant("s", custom)
+            settings("set", background, "picture-uri-list", layout())
         settings("set", portal, "color-scheme", "prefer-light")
         expect("Pineveil-Light")
+        if multi:
+            rows[0]["picture-uri"] = GLib.Variant("s", light)
+            assert settings("get", background, "picture-uri-list") == layout()
+            assert settings("get", background, "background-mode") == "'independent'"
+            assert settings("get", background, "picture-uri") == repr(custom)
+        else:
+            assert settings("get", background, "picture-uri") == repr(light)
         settings("set", portal, "color-scheme", "prefer-dark")
         expect("Pineveil-Dark")
+        if multi:
+            rows[0]["picture-uri"] = GLib.Variant("s", dark)
+            assert settings("get", background, "picture-uri-list") == layout()
+        else:
+            assert settings("get", background, "picture-uri") == repr(dark)
         settings("set", portal, "color-scheme", "prefer-light")
         settings("set", desktop, "gtk-theme", "Mint-Y")
         settings("set", desktop, "icon-theme", "Mint-Y")

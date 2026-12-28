@@ -68,13 +68,22 @@ cd Pineveil
 ./install.sh --sync
 ```
 
-自动同步需要已登录的 Cinnamon 桌面、用户级 systemd、Python 3 和 `python3-gi`。在「系统设置 → 主题 → 设置 → 深色模式」切换偏好后，桌面、应用和图标会一起更新，壁纸、鼠标指针和指针大小保持原样。高对比度模式下暂停同步。
+自动同步需要已登录的 Cinnamon 桌面、用户级 systemd、Python 3 和 `python3-gi`。在「系统设置 → 主题 → 设置 → 深色模式」切换偏好后，桌面、应用和图标会一起更新，保留自选壁纸、鼠标指针和指针大小。高对比度模式下暂停同步。
+
+**可选的山湖壁纸**　运行 `./install.sh --sync --wallpaper` 可立即为各屏幕选用下面的 4K 壁纸。日后切换深浅模式时，只有仍使用松霭山湖的屏幕跟随切换。手动为某块屏幕换一张其他壁纸就能保留自己的选择。
+
+<p align="center">
+  <a href="wallpapers/Pineveil/Pineveil-Dark.png"><img src="wallpapers/Pineveil/Pineveil-Dark.png" width="49%" alt="松霭山湖 · 夜色"></a>
+  <a href="wallpapers/Pineveil/Pineveil-Light.png"><img src="wallpapers/Pineveil/Pineveil-Light.png" width="49%" alt="松霭山湖 · 晨光"></a>
+</p>
 
 [暂停或恢复同步](docs/INSTALL.md#暂停和恢复同步) · [手动安装与卸载](docs/INSTALL.md#手动安装与卸载) · [适配范围](docs/INSTALL.md#适配范围)
 
 ## 文件图标
 
 Nemo 的深色版使用灰绿色文件夹 `#88AF99`，浅色版使用松绿色文件夹 `#567F6C`。同类文件共用一种图标，小尺寸列表另有 16 像素的文件图标。
+
+应用图标包括文件管理器、Velocitty 终端、文本编辑器、Pix 和系统设置。Nemo 底栏的定位标记和分支分别对应常用位置和目录树。侧栏箭头切换左侧栏（F9），眼睛切换文件预览（F7）。
 
 **[只下载图标](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-icons.tar.xz)** · 安装 Papirus 后，将压缩包内的 `Pineveil-Dark` 和 `Pineveil-Light` 两个目录复制到 `~/.local/share/icons/`，保留相对符号链接。重新打开主题设置，在「图标」中选一款即可。
 
@@ -111,7 +120,8 @@ Nemo 的深色版使用灰绿色文件夹 `#88AF99`，浅色版使用松绿色�
 | 位置 | 用途 |
 | --- | --- |
 | [themes/](themes/) | 深浅两版 Cinnamon 桌面和 GTK 样式 |
-| [icons/](icons/) | 文件夹、文件类型与操作图标 |
+| [icons/](icons/) | 文件夹、文件类型、应用和操作图标 |
+| [wallpapers/](wallpapers/) | 松霭山湖深浅两版，由 [构建脚本](scripts/build_wallpapers.py) 生成 |
 | [cursors/](cursors/) | 五套 Xcursor 主题、兼容名称与缩略图 |
 | [cursors/src/](cursors/src/) | 指针 SVG 源图和兼容名称表 |
 | [sync/](sync/) | 可选的深浅同步程序与用户服务 |
@@ -124,7 +134,7 @@ Nemo 的深色版使用灰绿色文件夹 `#88AF99`，浅色版使用松绿色�
 <details>
 <summary>修改桌面、应用样式和图标</summary>
 
-各版本的桌面样式在 `cinnamon/cinnamon.css`，GTK 3 主样式在 `gtk-3.0/gtk.css`。图标中的 `scalable/places` 存放文件夹，`scalable/actions` 存放操作符号，`scalable/mimetypes` 和 `16x16/mimetypes` 存放文件类型。添加同类格式时，优先用相对符号链接指向原 SVG。
+各版本的桌面样式在 `cinnamon/cinnamon.css`，GTK 3 主样式在 `gtk-3.0/gtk.css`。图标中的 `scalable/places` 存放文件夹，`scalable/apps` 存放应用图标，`scalable/actions` 存放操作符号，`scalable/nemo-statusbar` 仅放最小尺寸为 18 像素的底栏图标，`scalable/mimetypes` 和 `16x16/mimetypes` 存放文件类型。添加同类格式时，优先用相对符号链接指向原 SVG。
 
 </details>
 

@@ -7,7 +7,8 @@ from zipfile import ZipFile
 import gi
 
 gi.require_version('Gtk', '3.0')
-from gi.repository import Gio, GLib, Gtk
+gi.require_version('Gdk', '3.0')
+from gi.repository import Gdk, Gio, GLib, Gtk
 ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = {
     'word': 'application-wps-office.doc', 'excel': 'application-wps-office.xls',
@@ -45,10 +46,22 @@ def check(name, samples):
         assert not errors, (name, file, errors)
     actions = list((source_icons / 'scalable/actions').glob('*.svg'))
     assert len(actions) == 9
+    apps = list((source_icons / 'scalable/apps').glob('*.svg'))
+    assert len(apps) == 9 and len({svg.resolve() for svg in apps}) == 5
+    controls = list((source_icons / 'scalable/nemo-statusbar').glob('*.svg'))
+    assert len(controls) == 6
+    for source in controls:
+        for size in (12, 16, 18, 24):
+            info = icons.lookup_icon(source.stem, size, Gtk.IconLookupFlags.FORCE_SYMBOLIC)
+            expected = root / 'scalable/nemo-statusbar' / source.name
+            assert Path(info.get_filename()).samefile(expected) and info.is_symbolic()
+            assert source.read_bytes() == expected.read_bytes()
+            pixbuf, symbolic = info.load_symbolic(Gdk.RGBA(1, 1, 1, 1), None, None, None)
+            assert symbolic and pixbuf.get_width() == pixbuf.get_height() == max(18, size)
     for size in (16, 22, 24, 48, 64):
-        for source in actions:
+        for source in actions + apps:
             info = icons.lookup_icon(source.stem, size, 0)
-            expected = root / 'scalable/actions' / source.name
+            expected = root / source.relative_to(source_icons)
             assert Path(info.get_filename()).samefile(expected), (size, source)
             assert source.read_bytes() == expected.read_bytes(), source
             info.load_icon()
@@ -81,7 +94,8 @@ def check(name, samples):
             found = icons.lookup_icon(inherited, size, 0)
             assert 'Papirus' in found.get_filename(), found.get_filename()
             found.load_icon()
-    print(name, 'OK: Cinnamon assets, GTK 3 CSS,', len(actions), 'controls,', len(samples), 'sample files, 5 sizes')
+    print(name, 'OK: Cinnamon assets, GTK 3 CSS, 5 apps,', len(actions + controls),
+          'controls,', len(samples), 'sample files, 5 sizes')
 
 
 if __name__ == '__main__':

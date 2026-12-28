@@ -12,6 +12,7 @@ CURSORS = [Path('cursors') / f'Pineveil-{name}' for name in
 ICONS = [Path('icons') / name for name in VARIANTS]
 THEMES = [Path('themes') / name for name in VARIANTS] + ICONS + CURSORS
 EXTRA = {
+    **{f'wallpapers/Pineveil/{name}.png': f'wallpapers/Pineveil/{name}.png' for name in VARIANTS},
     'install.sh': 'install.sh',
     'sync/pineveil_sync.py': 'sync/pineveil_sync.py',
     'sync/pineveil-sync.service': 'sync/pineveil-sync.service',
@@ -45,6 +46,12 @@ def files_in(theme):
                      'cursors/progress', 'cursors/wait', 'cursors/pointer', 'cursors/text']
     else:
         required += ['scalable/places/folder.svg', 'scalable/actions/nemo-location-symbolic.svg']
+        required += [f'scalable/apps/{name}.svg' for name in
+                     ('system-file-manager', 'velocitty', 'accessories-text-editor', 'pix',
+                      'preferences-desktop')]
+        required += [f'scalable/nemo-statusbar/nemo-{name}-symbolic.svg' for name in
+                     ('sidebar-places', 'sidebar-tree', 'sidebar-show', 'sidebar-hide',
+                      'preview-show', 'preview-hide')]
     for file in required:
         if not (base / file).is_file():
             raise FileNotFoundError(base / file)

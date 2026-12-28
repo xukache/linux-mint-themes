@@ -2334,13 +2334,13 @@ On-Screen Keyboard (<= Cinnamon 6.4)
 /* Pineveil popovers, independent of the top bar */
 .menu, .popup-sub-menu, .popup-combo-menu { background-color:#fdfdfd; color:#26292d; }
 .menu { border:1px solid #d6d9dc; box-shadow:0 5px 18px rgba(0,0,0,0.18); }
-.menu-top { border-radius:0 0 14px 14px; }
+.menu-top { border-radius:0 0 20px 20px; }
 .popup-menu-content { padding:10px; }
 .popup-menu-item { padding:8px 14px; border-radius:7px; }
 .popup-menu-item:active, .menu-application-button-selected, .menu-category-button-selected,
 .menu-category-button-greyed:hover {background-color:#e9edef; color:#26292d; border-radius:7px;}
 .calendar-today, .calendar-today:selected, .calendar-today:hover {
-  background-color:#355f4d; color:#ffffff; border-radius:9px; }
+  background-color:#355f4d; color:#ffffff; border-radius:32px; }
 .calendar-day-base:hover {background-color:#e9edef; color:#26292d;}
 .calendar-day-base:active {background-color:#355f4d; color:#ffffff;}
 #Tooltip {background-color:#fdfdfd; color:#26292d; border:1px solid #d6d9dc; padding:7px 12px; border-radius:8px;}
@@ -2363,9 +2363,10 @@ On-Screen Keyboard (<= Cinnamon 6.4)
 .applet-cornerbar {background-color:#d6d9dc; border:1px solid #d6d9dc;}
 .applet-cornerbar-box:hover > .applet-cornerbar {background-color:#dce2e4;}
 .grouped-window-list-item-box.top {
- padding:0 8px; border-bottom-width:2px; border-color:transparent; color:#26292d; }
+ padding:0 11px; border-bottom-width:2px; border-color:transparent; color:#26292d; }
 .grouped-window-list-item-box:hover {background-color:#e3e7e9;color:#26292d;}
 .grouped-window-list-item-box:active, .grouped-window-list-item-box:checked {
  background-color:transparent; border-color:#d6d9dc; color:#26292d; }
-.grouped-window-list-item-box:focus, .grouped-window-list-item-box.top:focus {
+.grouped-window-list-item-box:focus {
  background-color:#e3e7e9; border-color:#355f4d; color:#26292d; }
+.grouped-window-list-item-box.top:focus {background-color:transparent; border-color:#34634f;}

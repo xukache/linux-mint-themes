@@ -4,17 +4,19 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 usage() {
-    echo "用法  ./install.sh [--sync | --cursors [主题名]]"
+    echo "用法  ./install.sh [--sync [--wallpaper] | --cursors [主题名]]"
     echo "默认安装整套主题。--sync 另启用自动切换。--cursors 只安装所有指针或指定的一款。"
+    echo "加 --sync --wallpaper 会为各屏幕选用跟随深浅模式的山湖壁纸。"
     echo "可选名称  ${cursor_names[*]}"
 }
 
 fail() { echo "$*" >&2; exit 1; }
 
 sync=false
+wallpaper=false
 only_cursors=false
 cursor_names=(Pineveil-Porcelain Pineveil-Prism Pineveil-Basalt Pineveil-Ivory Pineveil-Sail)
-if (( $# > 2 )) || { (( $# == 2 )) && [[ $1 != --cursors ]]; }; then usage >&2; exit 2; fi
+if (( $# > 2 )) || { (( $# == 2 )) && [[ $1 != --cursors && "$1 $2" != "--sync --wallpaper" ]]; }; then usage >&2; exit 2; fi
 case "${1:-}" in
     --cursors)
         only_cursors=true
@@ -27,7 +29,10 @@ case "${1:-}" in
             cursor_names=("$2")
         fi
         ;;
-    --sync) sync=true ;;
+    --sync)
+        sync=true
+        if (( $# == 2 )); then wallpaper=true; fi
+        ;;
     -h|--help) usage; exit 0 ;;
     '') ;;
     *) usage >&2; exit 2 ;;
@@ -35,6 +40,7 @@ esac
 
 apps="$HOME/.themes"
 icons="${XDG_DATA_HOME:-$HOME/.local/share}/icons"
+backgrounds="${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds"
 units="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 program="$HOME/.local/libexec/pineveil_sync.py"
 service="$units/pineveil-sync.service"
@@ -59,10 +65,13 @@ for name in "${cursor_names[@]}"; do
 done
 for name in "${names[@]}"; do
     [[ -f "themes/$name/gtk-3.0/gtk.css" && -f "themes/$name/cinnamon/cinnamon.css" &&
-       -f "icons/$name/index.theme" ]] || fail "缺少 $name 文件。"
+       -f "icons/$name/index.theme" && -f "wallpapers/Pineveil/$name.png" ]] || fail "缺少 $name 文件。"
     check_target "themes/$name" "$apps/$name"
     check_target "icons/$name" "$icons/$name"
 done
+if ! "$only_cursors"; then
+    check_target wallpapers/Pineveil "$backgrounds/Pineveil"
+fi
 if "$sync"; then
     check_target sync/pineveil_sync.py "$program"
     check_target sync/pineveil-sync.service "$service"
@@ -81,7 +90,8 @@ for name in "${cursor_names[@]}"; do
 done
 if "$only_cursors"; then exit 0; fi
 
-mkdir -p -- "$apps" "$icons"
+mkdir -p -- "$apps" "$icons" "$backgrounds"
+[[ -d "$backgrounds/Pineveil" ]] || cp -a -- wallpapers/Pineveil "$backgrounds/"
 for name in "${names[@]}"; do
     [[ -d "$apps/$name" ]] || cp -a -- "themes/$name" "$apps/"
     [[ -d "$icons/$name" ]] || cp -a -- "icons/$name" "$icons/"
@@ -93,6 +103,10 @@ echo "已安装松霭深色和浅色主题。"
 if "$sync"; then
     [[ -f "$program" ]] || install -Dm644 sync/pineveil_sync.py "$program"
     [[ -f "$service" ]] || install -Dm644 sync/pineveil-sync.service "$service"
+    if "$wallpaper"; then
+        /usr/bin/python3 -I "$program" --wallpaper
+        echo "已应用山湖壁纸。单独更换某块屏幕的壁纸即可让该屏幕退出壁纸同步。"
+    fi
     systemctl --user daemon-reload
     systemctl --user enable --now pineveil-sync.service
     echo "自动切换已启用。可在「系统设置 → 主题 → 设置 → 深色模式」切换。"

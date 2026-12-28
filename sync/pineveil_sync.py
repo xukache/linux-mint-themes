@@ -1,7 +1,8 @@
 #!/usr/bin/python3
-"""Follow Cinnamon's color scheme for the panel, applications and icons."""
+"""Follow Cinnamon's color scheme for the desktop and selected lake wallpapers."""
 from pathlib import Path
 import re
+import sys
 
 from gi.repository import Gio, GLib
 
@@ -13,6 +14,48 @@ def pineveil_theme(scheme, gtk_theme):
     else:
         dark = scheme == "prefer-dark"
     return "Pineveil-Dark" if dark else "Pineveil-Light"
+
+
+def update_wallpaper(target, *, select=False):
+    """Only an explicit selection can replace a background outside our pair."""
+    folder = Path(GLib.get_user_data_dir()) / "backgrounds/Pineveil"
+    image = folder / f"{target}.png"
+    if not image.is_file():
+        return not select
+    pair = {(folder / f"Pineveil-{mode}.png").as_uri() for mode in ("Dark", "Light")}
+    uri = image.as_uri()
+    schema = Gio.SettingsSchemaSource.get_default().lookup("org.cinnamon.desktop.background", True)
+    if not schema:
+        return not select
+    settings = Gio.Settings.new_full(schema, None, None)
+    key = "picture-uri-list"
+    layout = settings.get_value(key) if schema.has_key(key) else None
+    if layout is not None and layout.n_children():
+        # On newer Cinnamon the legacy picture-uri key resets the monitor layout.
+        # Preserve each monitor's identity, options and original variant types.
+        rows = []
+        for index in range(layout.n_children()):
+            entry = layout.get_child_value(index)
+            row = {k: entry.lookup_value(k, None) for k in entry.keys()}
+            rows.append(row)
+            if select:
+                row["picture-options"] = GLib.Variant("s", "zoom")
+                row.pop("slideshow", None)
+            else:
+                values = entry.unpack()
+                if values.get("slideshow") or values.get("picture-uri") not in pair:
+                    continue
+            row["picture-uri"] = GLib.Variant("s", uri)
+        updated = GLib.Variant("aa{sv}", rows)
+        return layout.equal(updated) or settings.set_value(key, updated)
+
+    # Older Cinnamon and an uninitialized layout use a single background.
+    current = settings.get_string("picture-uri")
+    if not select and current not in pair:
+        return True
+    if select and not settings.set_string("picture-options", "zoom"):
+        return False
+    return current == uri or settings.set_string("picture-uri", uri)
 
 
 class Sync:
@@ -61,9 +104,23 @@ class Sync:
             print(f"Could not set Cinnamon theme to {target}", flush=True)
             return GLib.SOURCE_REMOVE
         self.desktop.apply()
+        if not update_wallpaper(target):
+            print("Could not update the Pineveil wallpaper", flush=True)
         return GLib.SOURCE_REMOVE
 
 
 if __name__ == "__main__":
+    if sys.argv[1:] == ["--wallpaper"]:
+        portal = Gio.Settings.new("org.x.apps.portal")
+        desktop = Gio.Settings.new("org.cinnamon.desktop.interface")
+        gtk = desktop.get_string("gtk-theme")
+        if desktop.get_boolean("high-contrast") or gtk == "HighContrast":
+            sys.exit("High contrast is active. Keeping your wallpaper.")
+        if not update_wallpaper(pineveil_theme(portal.get_string("color-scheme"), gtk), select=True):
+            sys.exit("Could not select the Pineveil wallpaper")
+        Gio.Settings.sync()
+        sys.exit(0)
+    if len(sys.argv) != 1:
+        sys.exit("Usage: pineveil_sync.py [--wallpaper]")
     sync = Sync()
     GLib.MainLoop().run()

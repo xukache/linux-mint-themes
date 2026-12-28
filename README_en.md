@@ -66,7 +66,14 @@ To apply Pineveil immediately and enable automatic switching at login, replace t
 ./install.sh --sync
 ```
 
-Sync requires an active Cinnamon session, a systemd user service, Python 3 and `python3-gi`. Change your preference under **System Settings → Themes → Settings → Dark mode**. The desktop, applications and icons switch together. Your wallpaper, cursor theme and pointer size stay the same. High contrast pauses synchronization.
+Sync requires an active Cinnamon session, a systemd user service, Python 3 and `python3-gi`. Change your preference under **System Settings → Themes → Settings → Dark mode**. The desktop, applications and icons switch together. Custom wallpapers, cursor theme and pointer size stay the same. High contrast pauses synchronization.
+
+**Optional lake wallpapers**　Run `./install.sh --sync --wallpaper` to select the 4K lake pair on all screens. The service switches only screens still using one of the two installed images. Choose a different wallpaper on any screen to keep that screen independent.
+
+<p align="center">
+  <a href="wallpapers/Pineveil/Pineveil-Dark.png"><img src="wallpapers/Pineveil/Pineveil-Dark.png" width="49%" alt="Pineveil lake at night"></a>
+  <a href="wallpapers/Pineveil/Pineveil-Light.png"><img src="wallpapers/Pineveil/Pineveil-Light.png" width="49%" alt="Pineveil lake at dawn"></a>
+</p>
 
 To pause sync and keep the current theme, run `systemctl --user disable --now pineveil-sync.service`. To resume, run `systemctl --user enable --now pineveil-sync.service`.
 
@@ -77,6 +84,8 @@ The linked installation guide is in Chinese. The steps on this page cover setup 
 ## File icons
 
 Nemo uses sage folders (`#88AF99`) in dark mode and pine-green folders (`#567F6C`) in light mode. Related file types share an icon. Compact lists have dedicated 16-pixel file icons.
+
+The five application icons cover Nemo, Velocitty, Text Editor, Pix and System Settings. In Nemo’s status bar, the pin and branches switch between Places and Tree View. The side arrow toggles the sidebar (F9) and the eye toggles the preview pane (F7).
 
 **[Download icons only](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-icons.tar.xz)** · Install Papirus, then copy the extracted `Pineveil-Dark` and `Pineveil-Light` directories into `~/.local/share/icons/`. Preserve relative symbolic links. Reopen Themes and select a set under **Icons**.
 
@@ -112,6 +121,7 @@ Pineveil is the first series in this Linux Mint Cinnamon collection. The desktop
 
 If you enabled sync, disable it first with `systemctl --user disable --now pineveil-sync.service`. Select other themes for Applications, Icons and Desktop. You can keep the cursors independently.
 
+- Select another wallpaper on any screen using the lake pair before removing `${XDG_DATA_HOME:-$HOME/.local/share}/backgrounds/Pineveil`.
 - Move the `Pineveil-Dark` and `Pineveil-Light` directories out of both `~/.themes/` and `~/.local/share/icons/`.
 - If you installed sync, move `~/.local/libexec/pineveil_sync.py` and `~/.config/systemd/user/pineveil-sync.service` aside, then run `systemctl --user daemon-reload`.
 - To remove a cursor set, switch to another pointer first. Move only that set’s folder out of `~/.icons/`. Leave `~/.icons/default` and unrelated cursors in place.
@@ -123,7 +133,8 @@ If you set custom XDG paths, use `$XDG_DATA_HOME/icons/` and `$XDG_CONFIG_HOME/s
 | Path | Contents |
 | --- | --- |
 | [themes/](themes/) | Light and dark Cinnamon desktop and GTK styles |
-| [icons/](icons/) | Folder, file type and action icons |
+| [icons/](icons/) | Folder, file type, application and action icons |
+| [wallpapers/](wallpapers/) | Two 4K lake wallpapers and their [build script](scripts/build_wallpapers.py) |
 | [cursors/](cursors/) | Five Xcursor sets, aliases and thumbnails |
 | [cursors/src/](cursors/src/) | Cursor SVGs and alias tables |
 | [sync/](sync/) | Optional color scheme sync and user service |
@@ -136,7 +147,7 @@ If you set custom XDG paths, use `$XDG_DATA_HOME/icons/` and `$XDG_CONFIG_HOME/s
 <details>
 <summary>Edit desktop styles, application styles and icons</summary>
 
-Each variant has desktop styles in `cinnamon/cinnamon.css` and a GTK 3 entry point at `gtk-3.0/gtk.css`. Under the icon theme, folders live in `scalable/places`, actions in `scalable/actions` and file types in `scalable/mimetypes` and `16x16/mimetypes`. When adding a related format, use a relative symbolic link to the original SVG where possible.
+Each variant has desktop styles in `cinnamon/cinnamon.css` and a GTK 3 entry point at `gtk-3.0/gtk.css`. Under the icon theme, folders live in `scalable/places`, application icons in `scalable/apps`, Nemo status bar symbols in `scalable/nemo-statusbar`, other actions in `scalable/actions` and file types in `scalable/mimetypes` and `16x16/mimetypes`. When adding a related format, use a relative symbolic link to the original SVG where possible.
 
 </details>
 

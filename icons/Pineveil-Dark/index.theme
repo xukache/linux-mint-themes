@@ -1,9 +1,9 @@
 [Icon Theme]
 Name=Pineveil-Dark
-Comment=Two-tone folders, file icons and symbolic controls
+Comment=Two-tone folders, files, applications and symbolic controls
 Example=folder
 Inherits=Papirus-Dark
-Directories=scalable/places,scalable/mimetypes,16x16/mimetypes,scalable/actions
+Directories=scalable/nemo-statusbar,scalable/apps,scalable/places,scalable/mimetypes,16x16/mimetypes,scalable/actions
 
 [scalable/places]
 Size=48
@@ -33,3 +33,16 @@ MaxSize=64
 Type=Scalable
 Context=Actions
 
+[scalable/apps]
+Size=32
+Type=Scalable
+MinSize=16
+MaxSize=256
+Context=Applications
+
+[scalable/nemo-statusbar]
+Size=18
+MinSize=18
+MaxSize=64
+Type=Scalable
+Context=Actions

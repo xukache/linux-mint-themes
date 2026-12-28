@@ -30,7 +30,15 @@
 ./install.sh --sync
 ```
 
-到「系统设置 → 主题 → 设置 → 深色模式」选择优先深色或优先浅色。选择「让应用程序决定」时，服务按 GTK 主题名称中的独立 Dark 片段判断。高对比度模式下暂停同步。服务同步「应用程序」「图标」「桌面」。顶栏、任务按钮、日历、菜单和通知随桌面主题变化，保留面板的位置、高度和小程序排列。壁纸、指针、文件关联和窗口边框设置保持原样。
+到「系统设置 → 主题 → 设置 → 深色模式」选择优先深色或优先浅色。选择「让应用程序决定」时，服务按 GTK 主题名称中的独立 Dark 片段判断。高对比度模式下暂停同步。服务同步「应用程序」「图标」「桌面」。顶栏、任务按钮、日历、菜单和通知随桌面主题变化，保留面板的位置、高度和小程序排列。自选壁纸、指针、文件关联和窗口边框设置保持原样。
+
+**同时启用山湖壁纸**　以下命令会将当前各屏幕的背景换成松霭的 4K 山湖壁纸，保留 Cinnamon 现有的多屏布局。运行前可记下原来各屏的壁纸，方便恢复。
+
+```sh
+./install.sh --sync --wallpaper
+```
+
+深色用夜景，浅色用晨光。同步服务只切换仍使用安装目录中这两幅图的屏幕。给某一屏选择其他图片后，该屏幕保留自己的壁纸。在支持独立壁纸的 Cinnamon 上，每块屏幕都能单独选择。重新运行上面的命令可让全部屏幕重新使用山湖壁纸。
 
 **手动选择**。复制所有主题（含五款指针）并更新图标缓存，保留当前桌面选择。
 
@@ -62,13 +70,14 @@ systemctl --user enable --now pineveil-sync.service
 | --- | --- |
 | `themes/Pineveil-Dark` 和 `themes/Pineveil-Light` | `~/.themes/` |
 | `icons/Pineveil-Dark` 和 `icons/Pineveil-Light` | `~/.local/share/icons/` |
+| `wallpapers/Pineveil/` | `~/.local/share/backgrounds/Pineveil/` |
 | `cursors/` 下五个 `Pineveil-*` 主题目录 | `~/.icons/` |
 | `sync/pineveil_sync.py`（可选） | `~/.local/libexec/` |
 | `sync/pineveil-sync.service`（可选） | `~/.config/systemd/user/` |
 
-自定义 XDG 路径时，图标位于 `$XDG_DATA_HOME/icons/`，服务文件位于 `$XDG_CONFIG_HOME/systemd/user/`。手动复制请保留图标的相对符号链接。若只下载了独立图标包，直接把两个顶层目录放进图标目录，再到设置中选择图标。
+自定义 XDG 路径时，图标位于 `$XDG_DATA_HOME/icons/`，壁纸位于 `$XDG_DATA_HOME/backgrounds/Pineveil/`，服务文件位于 `$XDG_CONFIG_HOME/systemd/user/`。手动复制请保留图标的相对符号链接。若只下载了独立图标包，直接把两个顶层目录放进图标目录，再到设置中选择图标。
 
-卸载时，先停用已启用的同步服务，再切回其他应用程序和图标主题。按表格移走 Pineveil 的四个深浅主题目录和两个可选文件。鼠标指针可以独立保留或按上文单独卸载。移走服务文件后运行 `systemctl --user daemon-reload`。
+卸载时，先停用已启用的同步服务，再切回其他应用程序和图标主题。各屏幕选用其他背景后，可移走上表中的山湖壁纸目录。按表格移走 Pineveil 的四个深浅主题目录和两个可选文件。鼠标指针可以独立保留或按上文单独卸载。移走服务文件后运行 `systemctl --user daemon-reload`。
 
 ## 适配范围
 
