@@ -9,34 +9,40 @@
 
 <p align="center">
   <strong>Pineveil for Linux Mint Cinnamon</strong><br>
-  Windows, icons and panels follow your system colors. The Start menu can stay dark.
+  Windows, icons and panels follow system colors. Choose wallpapers per screen or keep the Start menu dark.
 </p>
 
 <p align="center">
-  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz"><strong>Download</strong></a> ·
+  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz"><strong>Download Pineveil</strong></a> ·
   <a href="#install">Install</a> ·
-  <a href="#optional-cinnamon-panels">Panels</a> ·
-  <a href="#file-icons">Icons</a> ·
-  <a href="#cursor-themes">Cursors</a>
+  <a href="https://github.com/xukache/linux-mint-themes/releases/latest">Release notes</a>
 </p>
 
 <p align="center">
   <a href="docs/images/qingfeng-light.png"><img src="docs/images/qingfeng-light.png" width="49%" alt="Light Qingfeng desktop with a continuous panel, centered clock and open Start menu"></a>
   <a href="docs/images/fudao-dark.png"><img src="docs/images/fudao-dark.png" width="49%" alt="Dark Fudao desktop with three floating panel sections, centered apps and open Start menu"></a>
   <br>
-  <sub>Qingfeng (light) · Fudao (dark) · Click to enlarge</sub>
+  <sub>Qingfeng · Light　 /　 Fudao · Dark</sub>
 </p>
 
-## <img src="docs/images/sections/install.svg" width="36" alt="">Install
+<p align="center"><a href="#optional-cinnamon-panels">Panels</a> · <a href="#desktop-preview">Wallpapers</a> · <a href="#file-icons">Icons</a> · <a href="#cursor-themes">Cursors</a></p>
 
-Install `papirus-icon-theme` from Linux Mint’s Software Manager to supply any missing icons. Skip this step for [cursors only](#cursor-themes).
+## <img src="docs/images/sections/install.svg" width="36" alt="Download tray">Install
 
-**[Download Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz)** · [Checksums](https://github.com/xukache/linux-mint-themes/releases/latest/download/SHA256SUMS) · [Release notes](https://github.com/xukache/linux-mint-themes/releases/latest)
+Install `papirus-icon-theme` from Software Manager for fallback icons. Skip this for [cursors only](#cursor-themes).
 
-Starting with v1.1.0, the full package includes both panels, the Start menu and [lake wallpapers](#desktop-preview). Extract it on Linux and open a terminal in the `Pineveil` directory.
+Extract [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz) on Linux. Open a terminal in `Pineveil` and run this as your regular user without `sudo`.
+
+```sh
+./install.sh
+```
+
+**Your current desktop stays in place.** Open **System Settings → Themes → Advanced settings**. Set **Applications**, **Icons** and **Desktop** to `Pineveil-Light` or `Pineveil-Dark`.
 
 <details>
 <summary>Verify and extract the download in a terminal</summary>
+
+[Download SHA256SUMS](https://github.com/xukache/linux-mint-themes/releases/latest/download/SHA256SUMS)
 
 Save the archive and `SHA256SUMS` in the same directory. Open a terminal there and run the check.
 
@@ -63,27 +69,29 @@ cd linux-mint-themes
 
 </details>
 
-Run one command as your regular user, without `sudo`. The panel options replace the stock menu, so check the [requirements and restore instructions](#optional-cinnamon-panels) first.
+### Follow system colors
+
+To apply Pineveil immediately, choose one command below. **Panel installation replaces the stock menu.** Check the [requirements and recovery steps](#optional-cinnamon-panels) first.
 
 | Goal | Command |
 | --- | --- |
-| Install the themes and choose one later | `./install.sh` |
 | Apply Pineveil and follow system colors | `./install.sh --sync` |
 | Sync colors and apply lake wallpapers to all screens | `./install.sh --sync --wallpaper` |
 | Sync colors and enable Qingfeng with the Start menu | `./install.sh --panel qingfeng` |
 | Sync colors and enable Fudao with the Start menu | `./install.sh --panel fudao` |
 
-**Optional calendar and notifications** · On Cinnamon 6.8, enable sync first. From a version containing `panels/day@pineveil`, run `./install.sh --day`. Right-click the clock or bell to switch between A (single column) and D (calendar and notifications together). Both follow system colors. Shift-click the clock or bell to access the stock menus. Disable the extension under System Settings → Extensions to return to the stock menus.
-
 To use both a panel and the wallpapers, run the panel command first, then `./install.sh --sync --wallpaper`. All options keep your current pointer and its size.
 
-**Manual selection** · Open **System Settings → Themes → Advanced settings**. Set **Applications**, **Icons** and **Desktop** to either `Pineveil-Light` or `Pineveil-Dark`.
+<details>
+<summary>Sync requirements, upgrades and removal</summary>
 
 **Automatic switching** · Choose a preference under **System Settings → Themes → Settings → Dark mode**. Sync requires an active Cinnamon session, user-level systemd, Python 3 and `python3-gi`. High contrast pauses sync. To stop the service, run `systemctl --user disable --now pineveil-sync.service`. To resume, run `systemctl --user enable --now pineveil-sync.service`.
 
 If the script has lost its executable bit, use `bash install.sh`. The installer stops if a destination already contains different files. Back up and move aside the conflicting version before retrying. [Installation guide in Chinese](docs/INSTALL.md) · [Uninstall](#uninstall)
 
-## <img src="docs/images/sections/panel.svg" width="36" alt="">Optional Cinnamon panels
+</details>
+
+## <img src="docs/images/sections/panel.svg" width="36" alt="Panel">Optional Cinnamon panels
 
 Qingfeng uses one continuous bar. Fudao splits the panel into three floating sections. Both support light and dark modes.
 
@@ -110,7 +118,14 @@ Right-click the launcher and enable **开始菜单固定深色**. Both layouts s
 
 </details>
 
-## <img src="docs/images/sections/lake.svg" width="36" alt="">Desktop preview
+<details>
+<summary>Optional calendar and notifications</summary>
+
+On Cinnamon 6.8, enable sync first. From a version containing `panels/day@pineveil`, run `./install.sh --day`. Right-click the clock or bell to switch between A (single column) and D (calendar and notifications together). Both follow system colors. Shift-click the clock or bell to access the stock menus. Disable the extension under System Settings → Extensions to return to the stock menus.
+
+</details>
+
+## <img src="docs/images/sections/lake.svg" width="36" alt="Lake">Desktop preview
 
 <p align="center">
   <a href="wallpapers/Pineveil/Pineveil-Light.png"><img src="wallpapers/Pineveil/Pineveil-Light.png" width="49%" alt="Pineveil lake at dawn in 4K"></a>
@@ -131,7 +146,7 @@ Right-click the launcher and enable **开始菜单固定深色**. Both layouts s
 
 Pineveil is the first series in this collection. The desktop was tested on Cinnamon 6.8.7 with X11. GTK 3 styling focuses on Nemo and System Settings. GTK 2 and GTK 4 use their respective base themes.
 
-## <img src="docs/images/sections/folder.svg" width="36" alt="">File icons
+## <img src="docs/images/sections/folder.svg" width="36" alt="Folder">File icons
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/nemo-dark.png">
@@ -146,7 +161,7 @@ Pineveil also includes icons for Nemo, Velocitty, Text Editor, Pix and System Se
 
 **[Download icons only](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil-icons.tar.xz)** · Install Papirus, then copy the extracted `Pineveil-Dark` and `Pineveil-Light` directories into `~/.local/share/icons/`. Preserve relative symbolic links. Reopen Themes and select a set under **Icons**.
 
-## <img src="docs/images/sections/cursor.svg" width="36" alt="">Cursor themes
+## <img src="docs/images/sections/cursor.svg" width="36" alt="Pointer">Cursor themes
 
 [![Porcelain, Prism, Basalt, Ivory and Sail cursors on light and dark backgrounds, including pointer, link, text, grab and wait states](docs/images/cursors.png)](docs/images/cursors.png)
 
@@ -165,7 +180,10 @@ Pineveil also includes icons for Nemo, Velocitty, Text Editor, Pix and System Se
 
 Reopen **System Settings → Themes → Advanced settings → Mouse pointer** and select your cursor. Some applications cache the previous cursor until you restart them. [Sizes, paths and removal instructions (Chinese)](docs/INSTALL.md#只安装鼠标指针)
 
-## <img src="docs/images/sections/restore.svg" width="36" alt="">Uninstall
+## <img src="docs/images/sections/restore.svg" width="36" alt="Restore">Uninstall
+
+<details>
+<summary>Restore the stock desktop and remove selected components</summary>
 
 If you installed the optional panels, run `/usr/bin/python3 -I ~/.local/libexec/pineveil_panel.py restore` first. This restores the original panel layout and stock menu. You can then move the `Pineveil-Qingfeng-*` and `Pineveil-Fudao-*` folders out of `~/.themes/` and remove `~/.local/share/cinnamon/applets/menu@pineveil`.
 
@@ -178,58 +196,8 @@ If you enabled sync, disable it with `systemctl --user disable --now pineveil-sy
 
 If you set custom XDG paths, use `$XDG_DATA_HOME/icons/` and `$XDG_CONFIG_HOME/systemd/user/` for icons and the service file.
 
-## <img src="docs/images/sections/source.svg" width="36" alt="">Repository layout
-
-| Path | Contents |
-| --- | --- |
-| [themes/](themes/) | Light and dark Cinnamon desktop and GTK styles |
-| [panels/](panels/) | Qingfeng and Fudao panels and the Start menu applet |
-| [icons/](icons/) | Folder, file type, application and action icons |
-| [wallpapers/](wallpapers/) | Two 4K lake wallpapers and their [build script](scripts/build_wallpapers.py) |
-| [cursors/](cursors/) | Five Xcursor sets, aliases and thumbnails |
-| [cursors/src/](cursors/src/) | Cursor SVGs and alias tables |
-| [sync/](sync/) | Optional color scheme sync and user service |
-| [docs/](docs/) | Installation, credits, terminology and previews |
-| [scripts/](scripts/) · [tests/](tests/) | Cursor builds, packaging and isolated tests |
-| `dist/` | Local release archives and checksums, excluded from Git |
-
-## <img src="docs/images/sections/build.svg" width="36" alt="">Maintenance and releases
-
-<details>
-<summary>Edit desktop styles, application styles and icons</summary>
-
-Each variant has desktop styles in `cinnamon/cinnamon.css` and a GTK 3 entry point at `gtk-3.0/gtk.css`. Under the icon theme, folders live in `scalable/places`, application icons in `scalable/apps`, Nemo status bar symbols in `scalable/nemo-statusbar`, other actions in `scalable/actions` and file types in `scalable/mimetypes` and `16x16/mimetypes`. When adding a related format, use a relative symbolic link to the original SVG where possible.
-
 </details>
 
-<details>
-<summary>Rebuild the cursors</summary>
+---
 
-The [build script](scripts/build_cursors.py) defines hotspots, animations and supporting graphics. After editing the SVGs, install PyGObject, the SVG loader for GdkPixbuf and `xcursorgen`. Run this command from the repository root.
-
-```sh
-/usr/bin/python3 -B scripts/build_cursors.py
-```
-
-Use `--output DIR` with an empty directory to compare a clean build without obsolete files. The repository includes compiled cursors, so ordinary installations can skip this step.
-
-</details>
-
-<details>
-<summary>Build, verify and publish a release</summary>
-
-Run these commands from the repository root on Linux. The tests use a temporary home directory and require `python3-cairo` for the panel installer.
-
-```sh
-/usr/bin/python3 -B scripts/package.py
-(cd dist && sha256sum -c SHA256SUMS)
-/usr/bin/python3 -B tests/check_release.py
-```
-
-The [packaging script](scripts/package.py) preserves relative symbolic links and normalizes ownership and timestamps. The full archive uses the [installation guide](docs/INSTALL.md) as its README. The script also writes an icons archive, a cursor bundle, five individual cursor archives and `SHA256SUMS` to `dist/`. It excludes design experiments, personal settings, caches and test assets.
-
-Review the [credits and permissions](docs/CREDITS.md). Prepare a `.md.in` file named after the tag in [.github/releases/](.github/releases/). Pushing a new stable `pineveil-vX.Y.Z` tag triggers [GitHub Actions](.github/workflows/pineveil-release.yml) to build and publish the assets. Ordinary branch pushes do not publish a release. Download links use fixed asset names, so recheck them before releasing another theme series.
-
-</details>
-
-[Installation guide](docs/INSTALL.md) · [Credits and modifications](docs/CREDITS.md) · [Terminology](docs/GLOSSARY.md) (in Chinese)
+[Maintenance and releases](docs/MAINTAIN_en.md) · [Installation](docs/INSTALL.md), [credits](docs/CREDITS.md) and [terminology](docs/GLOSSARY.md) in Chinese
