@@ -128,6 +128,13 @@ Cinnamon 6.8 用户在启用同步后，可从包含 `panels/day@pineveil` 的�
 
 </details>
 
+<details>
+<summary>横栏 · 窗口和工作区概览</summary>
+
+Cinnamon 6.8 用户启用同步后，可从包含 `panels/overview@pineveil` 的版本运行 `./install.sh --overview`。按 Ctrl + Alt + ↓ 查看窗口，拖到顶部缩略图可移动窗口。按 Ctrl + Alt + ↑ 查看工作区。左右切换工作区时，底部显示缩略图。配色跟随系统，保留原生 Alt+Tab。[快捷键、适配范围和停用方法](docs/INSTALL.md#横栏概览)
+
+</details>
+
 ## <img src="docs/images/sections/lake.svg" width="36" alt="山湖">桌面预览
 
 <p align="center">

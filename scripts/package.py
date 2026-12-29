@@ -32,6 +32,8 @@ EXTRA = {
         'go-next-symbolic.svg')},
     **{f'panels/meters@pineveil/{name}': f'panels/meters@pineveil/{name}' for name in (
         'build.py', 'metadata.json', 'extension.js', 'stylesheet.css')},
+    **{f'panels/overview@pineveil/{name}': f'panels/overview@pineveil/{name}' for name in (
+        'build.py', 'metadata.json', 'extension.js')},
     **{f'panels/osd@pineveil/{name}': f'panels/osd@pineveil/{name}' for name in (
         'build.py', 'metadata.json', 'settings-schema.json', 'extension.js', 'stylesheet.css')},
     'sync/pineveil-sync.service': 'sync/pineveil-sync.service',

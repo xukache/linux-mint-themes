@@ -1,0 +1,8 @@
+{
+  "uuid": "overview@pineveil",
+  "name": "松霭 · 横栏概览",
+  "description": "在顶部缩略图间切换工作区，拖动窗口卡片整理桌面。窗口概览、工作区概览和切换提示跟随松霭深浅配色。",
+  "icon": "preferences-desktop-workspaces",
+  "cinnamon-version": ["6.8"],
+  "url": "https://github.com/xukache/linux-mint-themes"
+}

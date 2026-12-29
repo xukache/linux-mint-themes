@@ -32,6 +32,11 @@ def check(work):
     extract('Pineveil-icons.tar.xz', work / 'icons only')
     extract('Pineveil-cursors.tar.xz', work / 'pointers')
     release = work / 'Pineveil'
+    overview = work / 'overview@pineveil'
+    runpy.run_path(str(release / 'panels' / overview.name / 'build.py'))['build'](overview)
+    assert {p.name for p in overview.iterdir()} == {'metadata.json', 'extension.js'}
+    assert json.loads((overview / 'metadata.json').read_text())['uuid'] == overview.name
+    assert (overview / 'extension.js').read_bytes() == (ROOT / 'panels' / overview.name / 'extension.js').read_bytes()
     osd = work / 'osd@pineveil'
     runpy.run_path(str(release / 'panels' / osd.name / 'build.py'))['build'](osd)
     assert json.loads((osd / 'metadata.json').read_text())['uuid'] == osd.name

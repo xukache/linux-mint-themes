@@ -106,6 +106,7 @@ def install(uuid="day@pineveil", builder=build):
         "control@pineveil": ("controls", ("network", "sound", "power"),
                              "松霭控制中心已启用。右键网络、声音或电源切换布局。"),
         "meters@pineveil": ("meters", (), "松霭内存与 CPU 文字样式已启用。"),
+        "overview@pineveil": ("overview", (), "松霭横栏概览已启用。使用系统的窗口概览和工作区概览快捷键。"),
         "osd@pineveil": ("osd", (), "松霭按键提示已启用。可在系统设置 → 扩展中调整样式和位置。"),
     }[uuid]
     if uuid == "meters@pineveil" and not any(

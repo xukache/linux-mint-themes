@@ -125,6 +125,13 @@ On Cinnamon 6.8, enable sync first. From a version containing `panels/day@pineve
 
 </details>
 
+<details>
+<summary>Optional window and workspace overviews</summary>
+
+On Cinnamon 6.8, enable sync and run `./install.sh --overview` from a version containing `panels/overview@pineveil`. Press Ctrl + Alt + ↓ and drag a window onto a workspace thumbnail. Press Ctrl + Alt + ↑ for the workspace overview. The strip and switch indicator follow system colors. Alt+Tab stays unchanged. The extension uses the stock UI at scales other than 1× or with more than six workspaces. Disable it under System Settings → Extensions to restore the stock overview.
+
+</details>
+
 ## <img src="docs/images/sections/lake.svg" width="36" alt="Lake">Desktop preview
 
 <p align="center">
