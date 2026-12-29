@@ -460,6 +460,8 @@ var MenuControls = class MenuControls {
       body.add_child(this.prefToggle);
       const osd = imports.ui.extensionSystem.extensionObj["osd@pineveil"]?.preferences?.();
       if (osd) body.add_child(osd);
+      const dialogs = imports.ui.extensionSystem.extensionObj["dialogs@pineveil"]?.preferences?.();
+      if (dialogs) body.add_child(dialogs);
     } else {
       body.add_child(landscape(null, this.night));
       const summary = text("打开常用位置，浏览分类或搜索应用。", "pvc-muted");

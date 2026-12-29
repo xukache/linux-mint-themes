@@ -142,6 +142,13 @@ Cinnamon 6.8 用户启用同步后，可从包含 `panels/overview@pineveil` 的
 
 </details>
 
+<details>
+<summary>松霭 · 系统弹窗</summary>
+
+启用深浅同步并安装 `python-nemo` 后，运行 `./install.sh --dialogs`，再重新登录。右键四格按钮，在「配置 → 系统弹窗」中选择 1「极简」或 4「松霭」，点击「试显」安全预览。会话确认和 Nemo 文件操作弹窗跟随系统亮暗变化。[安装范围和恢复方法](docs/INSTALL.md#松霭系统弹窗)
+
+</details>
+
 ## <img src="docs/images/sections/lake.svg" width="36" alt="山湖">桌面预览
 
 <p align="center">

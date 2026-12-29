@@ -1,0 +1,8 @@
+{
+  "uuid": "dialogs@pineveil",
+  "name": "松霭 · 系统弹窗",
+  "description": "为会话确认和 Nemo 文件操作提供极简、松霭两种样式，跟随松霭深浅主题。",
+  "icon": "preferences-desktop-theme",
+  "cinnamon-version": ["6.8"],
+  "url": "https://github.com/xukache/linux-mint-themes"
+}

@@ -32,6 +32,22 @@ def check(work):
     extract('Pineveil-icons.tar.xz', work / 'icons only')
     extract('Pineveil-cursors.tar.xz', work / 'pointers')
     release = work / 'Pineveil'
+    dialogs = work / 'dialogs@pineveil'
+    module = runpy.run_path(str(release / 'panels' / dialogs.name / 'build.py'))
+    module['build'](dialogs)
+    assert json.loads((dialogs / 'metadata.json').read_text())['uuid'] == dialogs.name
+    setting = json.loads((dialogs / 'settings-schema.json').read_text())['appearance']
+    assert set(setting['options'].values()) == {'A', 'D'} and setting['default'] == 'D'
+    for name in module['FILES']:
+        assert (dialogs / name).read_bytes() == (ROOT / 'panels' / dialogs.name / name).read_bytes()
+    plugin = Path('nemo/pineveil_dialogs.py')
+    assert (release / plugin).read_bytes() == (ROOT / plugin).read_bytes()
+    compile((release / plugin).read_text(), str(plugin), 'exec')
+    custom = work / 'menu@pineveil'
+    custom.mkdir()
+    (custom / 'applet.js').write_text('custom')
+    module['update_menu'](custom, work / 'backups')
+    assert (custom / 'applet.js').read_text() == 'custom' and not (work / 'backups').exists()
     overview = work / 'overview@pineveil'
     runpy.run_path(str(release / 'panels' / overview.name / 'build.py'))['build'](overview)
     assert {p.name for p in overview.iterdir()} == {'metadata.json', 'extension.js'}

@@ -1,0 +1,13 @@
+{
+  "appearance": {
+    "type": "combobox",
+    "description": "系统弹窗样式",
+    "default": "D",
+    "options": {"1 极简": "A", "4 松霭": "D"}
+  },
+  "preview": {
+    "type": "button",
+    "description": "试显弹窗",
+    "callback": "preview"
+  }
+}

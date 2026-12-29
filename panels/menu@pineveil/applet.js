@@ -523,6 +523,10 @@ class PineveilMenu extends Applet.Applet {
       关机: ["cinnamon-session-quit", "--power-off"],
     };
     this.menu.close(false);
+    if (title === "挂起") {
+      const dialogs = imports.ui.extensionSystem.extensionObj["dialogs@pineveil"];
+      if (dialogs?.confirmSuspend) return dialogs.confirmSuspend();
+    }
     Util.spawn(commands[title]);
   }
 }

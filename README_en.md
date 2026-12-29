@@ -139,6 +139,13 @@ With Nemo 6.8, `python-nemo`, `python3-gi-cairo` and the Pineveil GTK theme, run
 
 </details>
 
+<details>
+<summary>Optional session and file dialogs</summary>
+
+On Cinnamon and Nemo 6.8, enable sync, install `python-nemo`, run `./install.sh --dialogs` and sign in again. Right-click the Pineveil launcher and open 配置 → 系统弹窗 to choose 1 极简 (minimal) or 4 松霭 (landscape). 试显 shows a harmless preview. Both styles follow light and dark mode. Disable 松霭 · 系统弹窗 in Extensions to restore the original dialogs.
+
+</details>
+
 ## <img src="docs/images/sections/lake.svg" width="36" alt="Lake">Desktop preview
 
 <p align="center">

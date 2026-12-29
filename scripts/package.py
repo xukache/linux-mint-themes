@@ -14,6 +14,12 @@ THEMES = [Path('themes') / name for name in VARIANTS] + ICONS + CURSORS
 EXTRA = {
     **{f'wallpapers/Pineveil/{name}.png': f'wallpapers/Pineveil/{name}.png' for name in VARIANTS},
     'install.sh': 'install.sh',
+    'nemo/pineveil_dialogs.py': 'nemo/pineveil_dialogs.py',
+    **{f'panels/dialogs@pineveil/{name}': f'panels/dialogs@pineveil/{name}' for name in (
+        'build.py', 'metadata.json', 'settings-schema.json', 'extension.js', 'stylesheet.css',
+        'dark.png', 'light.png', 'power-symbolic.svg', 'restart-symbolic.svg', 'sleep-symbolic.svg',
+        'logout-symbolic.svg', 'copy-symbolic.svg', 'delete-symbolic.svg', 'warning-symbolic.svg',
+        'conflict-symbolic.svg')},
     'nemo/pineveil_context.py': 'nemo/pineveil_context.py',
     'sync/pineveil_sync.py': 'sync/pineveil_sync.py',
     'sync/pineveil_panel.py': 'sync/pineveil_panel.py',
