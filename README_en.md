@@ -132,6 +132,13 @@ On Cinnamon 6.8, enable sync and run `./install.sh --overview` from a version co
 
 </details>
 
+<details>
+<summary>Optional desktop and file manager context menus</summary>
+
+With Nemo 6.8, `python-nemo`, `python3-gi-cairo` and the Pineveil GTK theme, run `./install.sh --context-menu` and sign in again. Native file, folder and background menus use line icons and shortcut hints in both light and dark mode. Remove `~/.local/share/nemo-python/extensions/pineveil_context.py` and sign in again to restore the original appearance.
+
+</details>
+
 ## <img src="docs/images/sections/lake.svg" width="36" alt="Lake">Desktop preview
 
 <p align="center">

@@ -4,12 +4,13 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 usage() {
-    echo "用法  ./install.sh [--sync [--wallpaper] | --panel qingfeng|fudao | --day | --controls | --meters | --osd | --overview | --cursors [主题名]]"
+    echo "用法  ./install.sh [--sync [--wallpaper] | --panel qingfeng|fudao | --day | --controls | --meters | --osd | --overview | --context-menu | --cursors [主题名]]"
     echo "默认安装整套主题。--sync 另启用自动切换。--cursors 只安装所有指针或指定的一款。"
     echo "加 --sync --wallpaper 会为各屏幕选用跟随深浅模式的山湖壁纸。"
     echo "--panel 安装两款顶部面板和一屏菜单，启用深浅同步，选用清风或浮岛。"
     echo "--meters 给已有内存和 CPU 监控小程序应用文字百分比样式。"
     echo "--overview 安装横栏窗口概览、工作区概览和工作区切换提示。"
+    echo "--context-menu 安装松霭桌面与 Nemo 文件管理器右键菜单。"
     echo "--osd 安装四套音量、静音与屏幕亮度按键提示。"
     echo "--controls 安装分立、轻简、方格控制中心，保留系统小程序。"
     echo "--day 给已开启同步的松霭桌面安装素月与山湖日历及通知扩展。"
@@ -26,6 +27,27 @@ upgrade=false
 cursor_names=(Pineveil-Porcelain Pineveil-Prism Pineveil-Basalt Pineveil-Ivory Pineveil-Sail)
 if (( $# > 2 )) || { (( $# == 2 )) && [[ $1 != --cursors && $1 != --panel && "$1 $2" != "--sync --wallpaper" ]]; }; then usage >&2; exit 2; fi
 case "${1:-}" in
+    --context-menu)
+        src=nemo/pineveil_context.py
+        dst="${XDG_DATA_HOME:-$HOME/.local/share}/nemo-python/extensions/pineveil_context.py"
+        [[ -f "$src" ]] || fail "缺少 $src，请先完整解压。"
+        if [[ -L "$dst" ]] || { [[ -e "$dst" ]] && { [[ ! -f "$dst" ]] || ! cmp -s "$src" "$dst"; }; }; then
+            fail "同名扩展已存在且内容不同。请先备份并移走 $dst"
+        fi
+        /usr/bin/python3 -I -c 'import cairo, gi, sysconfig
+from pathlib import Path
+lib = Path("/usr/lib") / sysconfig.get_config_var("MULTIARCH")
+if not (lib / "nemo/extensions-3.0/libnemo-python.so").is_file():
+    raise SystemExit("找不到 Nemo Python 扩展加载器")
+gi.require_foreign("cairo")
+gi.require_version("Nemo", "3.0")
+gi.require_version("Gtk", "3.0")
+gi.require_version("PangoCairo", "1.0")
+from gi.repository import Nemo, Gtk, PangoCairo' || fail "请安装 python-nemo、python3-cairo 和 python3-gi-cairo。"
+        [[ -f "$dst" ]] || install -Dm644 "$src" "$dst"
+        echo "已安装松霭右键菜单。重新启动 Nemo 和 nemo-desktop 或重新登录后生效。"
+        exit 0
+        ;;
     --cursors)
         only_cursors=true
         if (( $# == 2 )); then

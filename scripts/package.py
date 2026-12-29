@@ -14,6 +14,7 @@ THEMES = [Path('themes') / name for name in VARIANTS] + ICONS + CURSORS
 EXTRA = {
     **{f'wallpapers/Pineveil/{name}.png': f'wallpapers/Pineveil/{name}.png' for name in VARIANTS},
     'install.sh': 'install.sh',
+    'nemo/pineveil_context.py': 'nemo/pineveil_context.py',
     'sync/pineveil_sync.py': 'sync/pineveil_sync.py',
     'sync/pineveil_panel.py': 'sync/pineveil_panel.py',
     **{f'panels/{name}': f'panels/{name}' for name in (

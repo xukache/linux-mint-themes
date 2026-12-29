@@ -67,6 +67,14 @@
 - 顶部居中、底部居中、右上角采用横排。右侧居中采用竖排，进度从下向上增长。选「随样式」后，四款依次默认位于顶部、底部、右侧和右上角。
 - 高对比度或其他桌面主题下使用原生提示。停用该扩展即可恢复系统外观。启用前的本机配置备份在 `~/.local/state/pineveil/osd/`。
 
+### 松霭右键菜单
+
+在 Linux Mint Cinnamon 的 Nemo 6.8 上使用。请先安装松霭应用程序主题和 `python-nemo`、`python3-cairo`、`python3-gi-cairo`。运行 `./install.sh --context-menu`，重新登录后生效。安装脚本不会关闭任何窗口。
+
+- 在桌面或文件管理器中右键单击文件、文件夹和空白处。常用命令旁会显示线性图标和当前快捷键。原有命令、扩展操作及子菜单仍由 Nemo 处理。
+- 菜单配色跟随 `Pineveil-Light` 或 `Pineveil-Dark` 应用程序主题。已启用松霭同步时，会随系统切换。其他应用、面板和非松霭主题的菜单保持原样。
+- 要停用，将 `~/.local/share/nemo-python/extensions/pineveil_context.py` 移到扩展目录以外再重新登录。如果设置了 `XDG_DATA_HOME`，请在该目录下查找 `nemo-python/extensions/`。其余扩展无需改动。
+
 ### 横栏概览
 
 在 Cinnamon 6.8 上开启松霭深浅同步后，运行 `./install.sh --overview`。扩展跟随松霭桌面主题，保留现有按键绑定和原生 Alt+Tab。下表使用 Cinnamon 的默认快捷键，已自定义时以「系统设置 → 键盘 → 快捷键」中的绑定为准。

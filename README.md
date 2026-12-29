@@ -135,6 +135,13 @@ Cinnamon 6.8 用户启用同步后，可从包含 `panels/overview@pineveil` 的
 
 </details>
 
+<details>
+<summary>松霭 · 桌面和文件管理器右键菜单</summary>
+
+使用 Nemo 6.8 和松霭应用程序主题时，运行 `./install.sh --context-menu`，重新登录后右键文件、文件夹或空白处即可看到线性图标和快捷键提示。菜单保留原生命令，配色随松霭应用程序主题变化。[依赖、范围和停用方法](docs/INSTALL.md#松霭右键菜单)
+
+</details>
+
 ## <img src="docs/images/sections/lake.svg" width="36" alt="山湖">桌面预览
 
 <p align="center">

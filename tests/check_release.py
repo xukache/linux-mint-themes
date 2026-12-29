@@ -55,7 +55,7 @@ def check(work):
     for file in staged.iterdir():
         assert file.read_bytes() == (ROOT / 'panels' / staged.name / file.name).read_bytes()
     assert set(p.name for p in release.iterdir()) == {
-        'themes', 'icons', 'cursors', 'wallpapers', 'sync', 'panels', 'install.sh', 'README.md', 'CREDITS.md'
+        'themes', 'icons', 'cursors', 'wallpapers', 'sync', 'panels', 'nemo', 'install.sh', 'README.md', 'CREDITS.md'
     }
     for folder in (release/'cursors', work/'pointers'):
         assert {item.name for item in folder.iterdir()} == set(CURSOR_NAMES)
@@ -90,6 +90,15 @@ def check(work):
         return subprocess.run(command, env=env, cwd=work, **kwargs)
 
     installer = release / 'install.sh'
+    plugin = data / 'nemo-python/extensions/pineveil_context.py'
+    assert (release / 'nemo' / plugin.name).read_bytes() == (ROOT / 'nemo' / plugin.name).read_bytes()
+    for _ in range(2):
+        run(installer, '--context-menu', check=True)
+        assert plugin.read_bytes() == (release / 'nemo' / plugin.name).read_bytes()
+    plugin.write_text('local changes')
+    assert run(installer, '--context-menu', capture_output=True).returncode != 0
+    assert plugin.read_text() == 'local changes'
+    plugin.unlink()
     default = home / '.icons/default/index.theme'
     default.parent.mkdir(parents=True)
     default.write_text('[Icon Theme]\nInherits=Bibata-Modern-Classic\n')
