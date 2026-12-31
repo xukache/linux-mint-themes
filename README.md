@@ -35,7 +35,7 @@
 
 在软件管理器安装 `papirus-icon-theme` 补齐图标。只装[鼠标指针](#五套独立的鼠标指针)可跳过这一步。
 
-想用[控制中心、按键提示、锁屏等新功能](#可选功能)，请跳到[获取新版源码](#获取新版源码)。**1.1.0 发布包**包含基础主题、图标、壁纸、指针、两套顶栏和一屏菜单。
+**[松霭 1.2.0](https://github.com/xukache/linux-mint-themes/releases/tag/pineveil-v1.2.0)** 完整包包含基础主题、图标、壁纸、指针、两套顶栏和一屏菜单，以及[控制中心、按键提示、锁屏等 8 项可选功能](#可选功能)。从旧版升级请先看[升级说明](docs/INSTALL.md#从-110-升级)。
 
 使用发布包时，解压 [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz)，在 `Pineveil` 目录打开终端。用普通账户运行，无需 `sudo`。
 
@@ -129,7 +129,7 @@ cd linux-mint-themes
 
 ## 可选功能
 
-以下 8 项可以分别安装。请在 [`main` 源码目录](#获取新版源码)中逐条运行需要的命令。**1.1.0 发布包不含这些选项**，可用 `./install.sh --help` 查看手头版本支持的命令。
+以下 8 项可以分别安装。在 1.2.0 完整包解压出的 `Pineveil` 目录或[源码目录](#获取新版源码)中，逐条运行需要的命令。用 `./install.sh --help` 查看当前版本支持的选项。
 
 在 Cinnamon 6.8 上，先用 [`--sync` 或 `--panel`](#让桌面跟随系统) 启用松霭。已有清风或浮岛且同步服务正在运行时，直接选下表中的功能即可。只想换 Nemo 右键菜单，可单独启用松霭应用程序主题。
 

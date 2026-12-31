@@ -1,0 +1,48 @@
+**[下载松霭 1.2.0 完整包]({{download}}/Pineveil.tar.xz)** · [校验文件]({{download}}/SHA256SUMS) · [安装与卸载]({{source}}/docs/INSTALL.md) · [English guide]({{source}}/README_en.md)
+
+松霭 1.2.0 为 Linux Mint Cinnamon 增加 **8 项可选功能**。可以只换日历或控制中心，也可以把山湖配色延伸到窗口概览、系统弹窗和锁屏。完整包已经包含全部组件，按需启用即可。
+
+## 新功能
+
+| 功能 | 主要变化 | 安装命令 |
+| --- | --- | --- |
+| 日历与通知 | 右键时钟或铃铛，在素月单栏和山湖双栏之间切换 | `./install.sh --day` |
+| 控制中心 | 右键网络、音量或电源，选择分立、轻简或方格 | `./install.sh --controls` |
+| 内存与 CPU | 统一百分比读数，点击打开系统监视器，保留内存告警 | `./install.sh --meters` |
+| 按键提示 | 音量、静音、亮度各支持四款样式和四个位置，右侧自动竖排 | `./install.sh --osd` |
+| 横栏概览 | 将窗口拖到工作区缩略图，保留系统快捷键和原生 Alt+Tab | `./install.sh --overview` |
+| 右键菜单 | 桌面和 Nemo 的常用命令增加线性图标和快捷键提示 | `./install.sh --context-menu` |
+| 系统弹窗 | 会话确认和 Nemo 文件操作弹窗可选极简或松霭 | `./install.sh --dialogs` |
+| 锁屏与唤醒 | 四套时钟和四套唤醒布局可独立搭配，密码验证由 Cinnamon 处理 | `./install.sh --lock-screen` |
+
+清风和浮岛现在可以分别保存顶栏透明度。右键四格按钮，打开「配置」即可调整透明度、试显按键提示和系统弹窗，或选择锁屏样式。
+
+新版四格菜单会在解锁或收到显存清空通知后刷新图标和文字缓存。若 Cinnamon 重载主题时漏掉菜单样式，松霭会重新加载完整主题和扩展样式。本版也修复了 Nemo 桌面背景遮挡壁纸的问题。
+
+## 安装与升级
+
+已在 Cinnamon 6.8.7 的 X11 会话中测试。请先安装 `papirus-icon-theme`。下载完整包和校验文件，在同一目录中用普通账户运行以下命令。
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+```
+
+确认 `Pineveil.tar.xz` 校验通过后，解压并进入安装目录。
+
+```sh
+tar -xJf Pineveil.tar.xz
+cd Pineveil
+```
+
+- **首次安装**可运行 `./install.sh`，保留当前桌面设置。要直接应用主题并启用深浅同步，运行 `./install.sh --sync`。加上 `--wallpaper` 可同时应用山湖壁纸。
+- **安装顶栏**可选择 `./install.sh --panel qingfeng` 或 `./install.sh --panel fudao`。两条命令都会启用同步、备份面板布局并替换系统菜单。
+- **从 1.1.0 升级**请先[查看升级步骤]({{source}}/docs/INSTALL.md#从-110-升级)。若提示同名目录内容不同，请备份并移走提示的旧目录后重试，保留原有设置和面板备份。
+- **启用可选功能**前，请查看[小程序和依赖要求]({{source}}/docs/INSTALL.md#安装速查)。监控读数需要已有的文字监控小程序。Nemo 集成需要 `python-nemo`，安装后重新登录。锁屏样式需要 Cinnamon 6.8 内置锁屏。
+
+## 单独下载
+
+[深浅两版图标]({{download}}/Pineveil-icons.tar.xz) · [五款鼠标指针合集]({{download}}/Pineveil-cursors.tar.xz)
+
+[雪瓷]({{download}}/Pineveil-Porcelain.tar.xz) · [折光]({{download}}/Pineveil-Prism.tar.xz) · [玄石]({{download}}/Pineveil-Basalt.tar.xz) · [象牙]({{download}}/Pineveil-Ivory.tar.xz) · [雾帆]({{download}}/Pineveil-Sail.tar.xz)
+
+[桌面预览与使用说明]({{source}}/README.md) · [来源及许可]({{source}}/docs/CREDITS.md)

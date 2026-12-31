@@ -32,7 +32,7 @@
 
 Install `papirus-icon-theme` from Software Manager for fallback icons. Skip this for [cursors only](#cursor-themes).
 
-For the [control center, OSD, lock screen and other optional features](#optional-features), [get the current source](#get-the-current-source). **Release 1.1.0** includes the base themes, icons, wallpapers, cursors, both panels and the Start menu.
+**[Pineveil 1.2.0](https://github.com/xukache/linux-mint-themes/releases/tag/pineveil-v1.2.0)** includes the base themes, icons, wallpapers, cursors, both panels, the Start menu and [eight optional features](#optional-features), including the control center, OSD and lock screen. [Upgrading from 1.1.0?](#upgrading-from-110)
 
 To use the release, extract [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz) on Linux. Open a terminal in `Pineveil` and run this as your regular user without `sudo`.
 
@@ -61,6 +61,10 @@ cd Pineveil
 ```
 
 </details>
+
+### Upgrading from 1.1.0
+
+Use the new full archive and rerun your original install command. If the installer detects different files, back up and move aside only the paths it reports, then retry. This can include the light and dark themes, the launcher and generated panel themes. Keep the original panel backup and your settings. Sign in again to load the updated launcher, then enable the [optional features](#optional-features) you want.
 
 ### Get the current source
 
@@ -126,7 +130,7 @@ Right-click the launcher and enable **开始菜单固定深色**. Both layouts s
 
 ## Optional features
 
-Choose any of the eight features below. Run each command separately from the [`main` checkout](#get-the-current-source). **The 1.1.0 release archive predates these options.** Run `./install.sh --help` to see what your copy supports.
+Choose any of the eight features below. Run each command separately from the extracted 1.2.0 `Pineveil` directory or the [source checkout](#get-the-current-source). Run `./install.sh --help` to see what your copy supports.
 
 On Cinnamon 6.8, start with [`--sync` or a panel command](#follow-system-colors). If Qingfeng or Fudao is already running with sync enabled, go straight to the table. For Nemo context menus alone, you can select the Pineveil application theme manually.
 
