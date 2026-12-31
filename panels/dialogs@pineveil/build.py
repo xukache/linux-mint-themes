@@ -13,10 +13,11 @@ FILES = (
     *(f"{name}-symbolic.svg" for name in
       ("power", "restart", "sleep", "logout", "copy", "delete", "warning", "conflict")),
 )
-# Only upgrade the unmodified pre-dialog menu. Leave custom menus alone.
+# Only upgrade unmodified releases of the launcher. Leave custom menus alone.
 PREVIOUS = {
-    "applet.js": "733d4be92c9664bffb09a802227cdb21d221325e331802d54fc02f9d50c0a32c",
-    "context.js": "d53045c66b61a13c739f1bf8d93d9516d9d0353af974bc4f51077fb227bfe02f",
+    "applet.js": ("733d4be92c9664bffb09a802227cdb21d221325e331802d54fc02f9d50c0a32c",),
+    "context.js": ("d53045c66b61a13c739f1bf8d93d9516d9d0353af974bc4f51077fb227bfe02f",
+                   "90eb83877e1ef788b968c4efdf9f419fca44bf3b0dcffc1f05101b0661f2a834"),
 }
 
 
@@ -30,13 +31,13 @@ def update_menu(menu, state):
     source = HERE.parent / "menu@pineveil"
     if menu.is_symlink() or not menu.is_dir():
         return
-    for name, digest in PREVIOUS.items():
+    for name, digests in PREVIOUS.items():
         current = menu / name
         if current.is_symlink() or not current.is_file():
             return
         data = current.read_bytes()
-        if data != (source / name).read_bytes() and sha256(data).hexdigest() != digest:
-            print("保留自定义菜单。请从系统设置 → 扩展调整弹窗样式。")
+        if data != (source / name).read_bytes() and sha256(data).hexdigest() not in digests:
+            print("保留自定义菜单。请从系统设置 → 扩展调整样式。")
             return
     if all((menu / n).read_bytes() == (source / n).read_bytes() for n in PREVIOUS):
         return

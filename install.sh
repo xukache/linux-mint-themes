@@ -4,11 +4,12 @@ set -euo pipefail
 cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
 
 usage() {
-    echo "用法  ./install.sh [--sync [--wallpaper] | --panel qingfeng|fudao | --day | --controls | --meters | --osd | --dialogs | --overview | --context-menu | --cursors [主题名]]"
+    echo "用法  ./install.sh [--sync [--wallpaper] | --panel qingfeng|fudao | --day | --controls | --meters | --osd | --dialogs | --lock-screen | --overview | --context-menu | --cursors [主题名]]"
     echo "默认安装整套主题。--sync 另启用自动切换。--cursors 只安装所有指针或指定的一款。"
     echo "加 --sync --wallpaper 会为各屏幕选用跟随深浅模式的山湖壁纸。"
     echo "--panel 安装两款顶部面板和一屏菜单，启用深浅同步，选用清风或浮岛。"
     echo "--meters 给已有内存和 CPU 监控小程序应用文字百分比样式。"
+    echo "--lock-screen 安装四套锁屏时钟与唤醒布局。"
     echo "--dialogs 安装极简与松霭会话及文件操作弹窗。"
     echo "--overview 安装横栏窗口概览、工作区概览和工作区切换提示。"
     echo "--context-menu 安装松霭桌面与 Nemo 文件管理器右键菜单。"
@@ -59,6 +60,10 @@ from gi.repository import Nemo, Gtk, PangoCairo' || fail "请安装 python-nemo�
             if ! "$found"; then usage >&2; exit 2; fi
             cursor_names=("$2")
         fi
+        ;;
+    --lock-screen)
+        systemctl --user is-active --quiet pineveil-sync.service || fail "请先用 --panel 或 --sync 开启松霭同步。"
+        exec /usr/bin/python3 -I panels/lock@pineveil/build.py
         ;;
     --dialogs)
         systemctl --user is-active --quiet pineveil-sync.service || fail "请先用 --panel 或 --sync 开启松霭同步。"

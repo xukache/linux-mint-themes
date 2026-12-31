@@ -1,0 +1,14 @@
+{
+  "clock": {
+    "type": "combobox",
+    "description": "锁屏时钟",
+    "default": "D",
+    "options": {"1 极简": "A", "2 沉浸": "B", "3 信息": "C", "4 松霭": "D"}
+  },
+  "wake": {
+    "type": "combobox",
+    "description": "唤醒布局",
+    "default": "D",
+    "options": {"1 极简": "A", "2 沉浸": "B", "3 信息": "C", "4 松霭": "D"}
+  }
+}

@@ -1,0 +1,37 @@
+.pvl-day { background-color:#295258; background-image:url("Pineveil-Light.png"); background-size:cover; }
+.pvl-night { background-color:#0f2532; background-image:url("Pineveil-Dark.png"); background-size:cover; }
+.screen-shield .prompt-dialog.pvl-A, .screen-shield .prompt-dialog.pvl-B,
+.screen-shield .prompt-dialog.pvl-C, .screen-shield .prompt-dialog.pvl-D {
+  width:25em; font-size:1.13em; border-radius:24px; spacing:0; padding:20px; color:white;
+}
+.screen-shield .prompt-dialog.pvl-C { background-color:rgba(12,33,44,.89); border:1px solid rgba(225,243,232,.35); }
+.screen-shield .prompt-dialog.pvl-D { padding:0; background-color:#192e36; border:1px solid rgba(242,249,240,.35); }
+.screen-shield .prompt-dialog.pvl-D.pvl-light { background-color:#f3f8f4; color:#18322d; }
+.screen-shield .pvl-D .pvl-banner { background-image:url("dark.png"); background-size:cover; height:62px; border-radius:23px 23px 0 0; }
+.screen-shield .pvl-D.pvl-light .pvl-banner { background-image:url("light.png"); }
+.screen-shield .prompt-dialog.pvl-D .dialog-content-box { padding:10px 16px 8px; }
+.screen-shield .prompt-dialog.pvl-D.pvl-light .user-widget-label,
+.screen-shield .prompt-dialog.pvl-D.pvl-light .prompt-dialog-info-label { color:#163c36; }
+.screen-shield .prompt-dialog.pvl-D.pvl-light .prompt-dialog-error-label { color:#aa2321; }
+.screen-shield .prompt-dialog.pvl-D.pvl-light .user-icon { border-color:#afc9be; }
+.screen-shield .prompt-dialog.pvl-light .prompt-dialog-password-entry,
+.screen-shield .prompt-dialog.pvl-dark .prompt-dialog-password-entry {
+  width:19em; font-size:1.06em; padding:10px 13px; border-radius:15px; color:white; caret-color:white;
+  background-color:rgba(10,30,37,.72); border:1px solid rgba(238,255,238,.52);
+}
+.screen-shield .prompt-dialog.pvl-light .prompt-dialog-password-entry:focus,
+.screen-shield .prompt-dialog.pvl-dark .prompt-dialog-password-entry:focus { border-color:#a5debd; }
+.screen-shield .prompt-dialog.pvl-light .prompt-dialog-password-entry StLabel.hint-text,
+.screen-shield .prompt-dialog.pvl-dark .prompt-dialog-password-entry StLabel.hint-text { color:#e2ebe7; }
+.screen-shield .prompt-dialog.pvl-D.pvl-light .prompt-dialog-password-entry { color:#14372e; caret-color:#14372e; background-color:white; border-color:#42795e; }
+.screen-shield .prompt-dialog.pvl-D.pvl-light .prompt-dialog-password-entry StLabel.hint-text,
+.screen-shield .prompt-dialog.pvl-D.pvl-light .prompt-dialog-password-entry StIcon.peek-password { color:#4a665d; }
+.pvc-pop .pvl-settings { spacing:7px; padding:10px 4px 0; border-top:1px solid rgba(127,139,148,.25); }
+.pvc-pop .pvl-row { spacing:6px; }
+.pvc-pop .pvl-choice { padding:7px 4px; border-radius:9px; background-color:#edf1f3; color:#27343a; font-size:.8em; }
+.pvc-pop.pvc-night .pvl-choice { background-color:#363f47; color:#edf3f5; }
+.pvc-pop .pvl-choice:hover { background-color:#dae3e6; }
+.pvc-pop.pvc-night .pvl-choice:hover { background-color:#47545c; }
+.pvc-pop .pvl-choice:checked { background-color:#35694f; color:#fff; }
+.pvc-pop.pvc-night .pvl-choice:checked { background-color:#a1d7ba; color:#132f21; }
+.pvc-pop .pvl-choice:focus { box-shadow:inset 0 0 0 2px #79b999; }

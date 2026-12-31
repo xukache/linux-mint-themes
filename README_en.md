@@ -140,6 +140,13 @@ With Nemo 6.8, `python-nemo`, `python3-gi-cairo` and the Pineveil GTK theme, run
 </details>
 
 <details>
+<summary>Optional lock screen</summary>
+
+With Pineveil sync active and the built-in Cinnamon 6.8 screen locker enabled, run `./install.sh --lock-screen`. Right-click the Pineveil launcher and open 配置 to choose the clock (锁屏) and wake layout (唤醒) independently. Both default to 松霭 and follow light and dark mode. Cinnamon still handles unlocking. You can also configure or disable 松霭 · 锁屏 in Extensions.
+
+</details>
+
+<details>
 <summary>Optional session and file dialogs</summary>
 
 On Cinnamon and Nemo 6.8, enable sync, install `python-nemo`, run `./install.sh --dialogs` and sign in again. Right-click the Pineveil launcher and open 配置 → 系统弹窗 to choose 1 极简 (minimal) or 4 松霭 (landscape). 试显 shows a harmless preview. Both styles follow light and dark mode. Disable 松霭 · 系统弹窗 in Extensions to restore the original dialogs.

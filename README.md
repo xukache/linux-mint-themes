@@ -143,6 +143,13 @@ Cinnamon 6.8 用户启用同步后，可从包含 `panels/overview@pineveil` 的
 </details>
 
 <details>
+<summary>松霭 · 锁屏</summary>
+
+启用松霭深浅同步后，在使用 Cinnamon 6.8 内置锁屏的桌面运行 `./install.sh --lock-screen`。右键四格按钮，打开「配置」，分别设置「锁屏」时钟和「唤醒」布局。两项都有极简、沉浸、信息和松霭四款，默认均为松霭。切换亮暗时保留选择。[安装与停用](docs/INSTALL.md#松霭锁屏)
+
+</details>
+
+<details>
 <summary>松霭 · 系统弹窗</summary>
 
 启用深浅同步并安装 `python-nemo` 后，运行 `./install.sh --dialogs`，再重新登录。右键四格按钮，在「配置 → 系统弹窗」中选择 1「极简」或 4「松霭」，点击「试显」安全预览。会话确认和 Nemo 文件操作弹窗跟随系统亮暗变化。[安装范围和恢复方法](docs/INSTALL.md#松霭系统弹窗)

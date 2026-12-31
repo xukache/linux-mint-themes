@@ -32,6 +32,23 @@ def check(work):
     extract('Pineveil-icons.tar.xz', work / 'icons only')
     extract('Pineveil-cursors.tar.xz', work / 'pointers')
     release = work / 'Pineveil'
+    lock = work / 'lock@pineveil'
+    locker = runpy.run_path(str(release / 'panels' / lock.name / 'build.py'))
+    locker['build'](lock)
+    assert json.loads((lock / 'metadata.json').read_text())['uuid'] == lock.name
+    schema = json.loads((lock / 'settings-schema.json').read_text())
+    for key in ('clock', 'wake'):
+        assert set(schema[key]['options'].values()) == set('ABCD')
+        assert schema[key]['default'] == 'D'
+    files = {name: ROOT / 'panels' / lock.name / name for name in locker['FILES']}
+    for tone in ('Light', 'Dark'):
+        image = f'Pineveil-{tone}.png'
+        banner = tone.lower() + '.png'
+        files[image] = ROOT / 'wallpapers' / 'Pineveil' / image
+        files[banner] = ROOT / 'panels' / 'dialogs@pineveil' / banner
+    assert {path.name for path in lock.iterdir()} == set(files)
+    for name, source in files.items():
+        assert (lock / name).read_bytes() == source.read_bytes()
     dialogs = work / 'dialogs@pineveil'
     module = runpy.run_path(str(release / 'panels' / dialogs.name / 'build.py'))
     module['build'](dialogs)

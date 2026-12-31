@@ -1,0 +1,8 @@
+{
+  "uuid": "lock@pineveil",
+  "name": "松霭 · 锁屏",
+  "description": "选择锁屏时钟和唤醒布局，配色跟随松霭桌面主题。解锁由 Cinnamon 处理。",
+  "icon": "preferences-desktop-screensaver",
+  "cinnamon-version": ["6.8"],
+  "url": "https://github.com/xukache/linux-mint-themes"
+}
