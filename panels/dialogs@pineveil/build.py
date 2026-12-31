@@ -17,7 +17,8 @@ FILES = (
 PREVIOUS = {
     "applet.js": ("733d4be92c9664bffb09a802227cdb21d221325e331802d54fc02f9d50c0a32c",),
     "context.js": ("d53045c66b61a13c739f1bf8d93d9516d9d0353af974bc4f51077fb227bfe02f",
-                   "90eb83877e1ef788b968c4efdf9f419fca44bf3b0dcffc1f05101b0661f2a834"),
+                   "90eb83877e1ef788b968c4efdf9f419fca44bf3b0dcffc1f05101b0661f2a834",
+                   "8a1216ed20da021fb07e9af990df5582cb533fa7f116f3e3d52ef6bb9505cc93"),
 }
 
 

@@ -9,11 +9,12 @@
 
 <p align="center">
   <strong>松霭 · Linux Mint Cinnamon 桌面主题</strong><br>
-  让窗口、图标和顶栏随系统切换深浅色。山湖壁纸可以逐屏选择，开始菜单也可以一直用深色。
+  从文件夹、顶栏到锁屏，配色跟随系统明暗。日历、控制中心、按键提示和工作区概览可以按需安装。
 </p>
 
 <p align="center">
-  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz"><strong>下载完整包</strong></a> ·
+  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz"><strong>下载发布包</strong></a> ·
+  <a href="#获取新版源码">获取新版源码</a> ·
   <a href="#快速安装">快速安装</a> ·
   <a href="https://github.com/xukache/linux-mint-themes/releases/latest">版本说明</a>
 </p>
@@ -28,13 +29,15 @@
   <sub>清风 · 浅色通栏　 /　 浮岛 · 深色三段式顶栏</sub>
 </p>
 
-<p align="center"><a href="#清风与浮岛">顶栏</a> · <a href="#桌面预览">壁纸</a> · <a href="#文件图标">图标</a> · <a href="#五套独立的鼠标指针">指针</a></p>
+<p align="center"><a href="#清风与浮岛">顶栏</a> · <a href="#可选功能">8 项可选功能</a> · <a href="#桌面预览">壁纸</a> · <a href="#文件图标">图标</a> · <a href="#五套独立的鼠标指针">指针</a></p>
 
 ## <img src="docs/images/sections/install.svg" width="36" alt="下载托盘">快速安装
 
 在软件管理器安装 `papirus-icon-theme` 补齐图标。只装[鼠标指针](#五套独立的鼠标指针)可跳过这一步。
 
-解压 [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz)，在 `Pineveil` 目录打开终端。用普通账户运行，无需 `sudo`。
+想用[控制中心、按键提示、锁屏等新功能](#可选功能)，请跳到[获取新版源码](#获取新版源码)。**1.1.0 发布包**包含基础主题、图标、壁纸、指针、两套顶栏和一屏菜单。
+
+使用发布包时，解压 [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz)，在 `Pineveil` 目录打开终端。用普通账户运行，无需 `sudo`。
 
 ```sh
 ./install.sh
@@ -62,15 +65,16 @@ cd Pineveil
 
 </details>
 
-<details>
-<summary>也可以用 Git 获取源码</summary>
+### 获取新版源码
+
+在 Linux 上用 Git 获取 `main`，保留图标和指针的符号链接。
 
 ```sh
 git clone --depth 1 https://github.com/xukache/linux-mint-themes.git
 cd linux-mint-themes
 ```
 
-</details>
+下文的命令都在这个目录运行。已有源码时，先确认本地修改已保存，再用 `git pull --ff-only` 更新当前的 `main` 分支。
 
 ### 让桌面跟随系统
 
@@ -109,6 +113,8 @@ cd linux-mint-themes
 
 **右键左上角的四格按钮**即可切换布局。进入「配置」可以预览两套顶栏，拖动「顶栏透明度」实时调整背景。清风和浮岛分别保存数值，回转箭头恢复不透明。右上角的齿轮打开 Cinnamon 原生设置。「关于」里可以查看快捷键。
 
+新版四格菜单支持**顶栏自动恢复**。解锁或收到显存清空通知后，菜单会刷新文字和图标缓存。若 Cinnamon 重载主题时漏掉菜单样式，松霭会重新加载完整主题和扩展样式，保留布局和透明度。
+
 <details>
 <summary>想让开始菜单一直用深色？</summary>
 
@@ -121,38 +127,66 @@ cd linux-mint-themes
 
 </details>
 
-<details>
-<summary>素月与山湖 · 可选日历和通知</summary>
+## 可选功能
 
-Cinnamon 6.8 用户在启用同步后，可从包含 `panels/day@pineveil` 的版本运行 `./install.sh --day`。右键时钟或铃铛，切换 A 素月和 D 山湖。按住 Shift 左键点击时钟或铃铛可查看原生界面。两套都跟随系统深浅模式。[设置与停用](docs/INSTALL.md#素月与山湖日历和通知)
+以下 8 项可以分别安装。请在 [`main` 源码目录](#获取新版源码)中逐条运行需要的命令。**1.1.0 发布包不含这些选项**，可用 `./install.sh --help` 查看手头版本支持的命令。
+
+在 Cinnamon 6.8 上，先用 [`--sync` 或 `--panel`](#让桌面跟随系统) 启用松霭。已有清风或浮岛且同步服务正在运行时，直接选下表中的功能即可。只想换 Nemo 右键菜单，可单独启用松霭应用程序主题。
+
+| 功能与使用说明 | 安装命令 | 装好后从哪里打开 |
+| --- | --- | --- |
+| [日历与通知](docs/INSTALL.md#素月与山湖日历和通知) | `./install.sh --day` | 右键时钟或铃铛，切换素月单栏和山湖双栏 |
+| [控制中心](docs/INSTALL.md#控制中心) | `./install.sh --controls` | 右键网络、音量或电源，选择分立、轻简或方格 |
+| [内存与 CPU](docs/INSTALL.md#内存与-cpu) | `./install.sh --meters` | 点击顶栏的 MEM 或 CPU 百分比查看系统资源 |
+| [按键提示 OSD](docs/INSTALL.md#osd) | `./install.sh --osd` | 按音量、静音或屏幕亮度键，四格菜单里可试显 |
+| [横栏概览](docs/INSTALL.md#横栏概览) | `./install.sh --overview` | 按 `Ctrl + Alt + ↓` 找窗口，按 `Ctrl + Alt + ↑` 看工作区 |
+| [桌面与 Nemo 右键菜单](docs/INSTALL.md#松霭右键菜单) | `./install.sh --context-menu` | 重新登录后，右键文件、文件夹或空白处查看图标和快捷键 |
+| [系统弹窗](docs/INSTALL.md#松霭系统弹窗) | `./install.sh --dialogs` | 在「配置 → 系统弹窗」切换极简和松霭，重新登录后也应用于 Nemo |
+| [锁屏与唤醒](docs/INSTALL.md#松霭锁屏) | `./install.sh --lock-screen` | 在「配置」中分别选择时钟和解锁框布局，共 16 种搭配 |
+
+**右键四格按钮 → 配置**，已安装的按键提示、系统弹窗、锁屏和唤醒选项会出现在顶栏设置下方。使用其他启动器或菜单尚未刷新时，可从「系统设置 → 扩展」配置对应功能。这里也可以逐项停用松霭扩展。
+
+<details>
+<summary>日历、通知与控制中心需要哪些小程序？</summary>
+
+保留系统的日历和通知小程序各一个。默认的「山湖」把月历、日程和通知放在一起，点铃铛可单独查看消息。「素月」使用单栏月历和单行横幅。悬停通知标题可看正文，勿扰开关在当前会话生效。
+
+控制中心需要网络、声音和电源小程序各一个。默认「方格」用卡片排列开关，「轻简」把设备和滑块排成一列，「分立」让三个图标各自打开系统菜单。在轻简和方格中，点击网络名称查看列表，点击圆形开关会直接切换连接。按住 <kbd>Shift</kbd> 左键点时钟、铃铛或控制中心图标，可临时打开原生菜单。
 
 </details>
 
 <details>
-<summary>横栏 · 窗口和工作区概览</summary>
+<summary>怎样显示 MEM 37% 和 CPU 12%？</summary>
 
-Cinnamon 6.8 用户启用同步后，可从包含 `panels/overview@pineveil` 的版本运行 `./install.sh --overview`。按 Ctrl + Alt + ↓ 查看窗口，拖到顶部缩略图可移动窗口。按 Ctrl + Alt + ↑ 查看工作区。左右切换工作区时，底部显示缩略图。配色跟随系统，保留原生 Alt+Tab。[快捷键、适配范围和停用方法](docs/INSTALL.md#横栏概览)
-
-</details>
-
-<details>
-<summary>松霭 · 桌面和文件管理器右键菜单</summary>
-
-使用 Nemo 6.8 和松霭应用程序主题时，运行 `./install.sh --context-menu`，重新登录后右键文件、文件夹或空白处即可看到线性图标和快捷键提示。菜单保留原生命令，配色随松霭应用程序主题变化。[依赖、范围和停用方法](docs/INSTALL.md#松霭右键菜单)
+先在面板添加 `mem-monitor-text@datanom.net` 或 `cpu-monitor-text@gnemonix`，可以只装其中一个。松霭统一标签和百分比的字号与颜色，保留原有采样和内存告警。点击读数可打开 Superlight 系统监视器的「资源」页，未安装时沿用原小程序的打开方式。
 
 </details>
 
 <details>
-<summary>松霭 · 锁屏</summary>
+<summary>按键提示和锁屏的样式怎样搭配？</summary>
 
-启用松霭深浅同步后，在使用 Cinnamon 6.8 内置锁屏的桌面运行 `./install.sh --lock-screen`。右键四格按钮，打开「配置」，分别设置「锁屏」时钟和「唤醒」布局。两项都有极简、沉浸、信息和松霭四款，默认均为松霭。切换亮暗时保留选择。[安装与停用](docs/INSTALL.md#松霭锁屏)
+- **按键提示**默认是底部居中的浮动胶囊。细线条、浮动胶囊、圆角标尺和松霭卡片都可放在顶部居中、底部居中、右上角或右侧居中。右侧自动竖排，其他位置横排。「试显」不会改变实际音量。
+- **锁屏**需要 Cinnamon 内置锁屏。锁屏和唤醒两行均可选极简、沉浸、信息或松霭，默认都是松霭。每块屏幕单独显示时钟，信息款遵循锁屏通知设置。密码验证、键盘布局和屏幕键盘仍由 Cinnamon 处理。
 
 </details>
 
 <details>
-<summary>松霭 · 系统弹窗</summary>
+<summary>怎样把窗口拖到另一个工作区？</summary>
 
-启用深浅同步并安装 `python-nemo` 后，运行 `./install.sh --dialogs`，再重新登录。右键四格按钮，在「配置 → 系统弹窗」中选择 1「极简」或 4「松霭」，点击「试显」安全预览。会话确认和 Nemo 文件操作弹窗跟随系统亮暗变化。[安装范围和恢复方法](docs/INSTALL.md#松霭系统弹窗)
+在窗口概览中，把窗口卡片拖到顶部工作区缩略图。在工作区概览中，左键点击大图进入工作区，右键点击大图打开系统管理界面。用 `Ctrl + Alt + ← / →` 切换工作区时，底部显示缩略图。
+
+概览沿用现有快捷键，保留原生 `Alt + Tab`。主屏展示所有显示器上的窗口。缩放比例不是 1× 或工作区超过六个时，自动使用原生概览。
+
+</details>
+
+<details>
+<summary>Nemo 右键菜单和系统弹窗如何安装与恢复？</summary>
+
+在 Nemo 6.8 上使用松霭应用程序主题，先安装 `python-nemo`。右键菜单另需 `python3-cairo` 和 `python3-gi-cairo`。两个功能可以分别安装，完成后重新登录一次即可。
+
+右键菜单沿用 Nemo 的命令和子菜单。系统弹窗覆盖关机、重启、注销确认，以及 Nemo 的删除、重名、进度和错误提示。「试显」不会执行电源操作。
+
+要恢复原样，在「系统设置 → 扩展」中停用「松霭 · 系统弹窗」，再按需将 `pineveil_context.py` 或 `pineveil_dialogs.py` 移出 `~/.local/share/nemo-python/extensions/`，重新登录。
 
 </details>
 

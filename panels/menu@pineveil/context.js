@@ -1,5 +1,6 @@
 // Controls belonging only to the Pineveil launcher. The desktop owns the panel palette.
 const Applet = imports.ui.applet;
+const Main = imports.ui.main;
 const { Slider } = imports.ui.slider;
 const Popup = imports.ui.popupMenu;
 const Tooltips = imports.ui.tooltips;
@@ -176,6 +177,68 @@ function landscape(profile, night) {
   return area;
 }
 
+// Cinnamon's launcher, clock and status applets share the same glyph and icon
+// caches. Coalesce display resets and defer work until the session is unlocked.
+class PanelRecovery {
+  constructor(menu) {
+    this.menu = menu;
+    this.context = St.ThemeContext.get_for_stage(global.stage);
+    this.pending = 0;
+    this.refreshCaches = false;
+    this.lastTheme = this.context.get_theme();
+    this.themeId = this.context.connect("changed", () => {
+      const theme = this.context.get_theme();
+      if (theme === this.lastTheme) return;
+      this.lastTheme = theme;
+      this.schedule(false);
+    });
+    this.displayId = global.display.connect("gl-video-memory-purged", () => this.schedule(true));
+    this.lockId = Main.screensaverController.connect("locked-changed", (_controller, locked) => {
+      if (!locked) this.schedule(true);
+    });
+  }
+  schedule(refreshCaches) {
+    if (this.reloading || !this.menu.active) return;
+    if (refreshCaches) this.refreshCaches = true;
+    if (this.pending || Main.screensaverController.locked) return;
+    // Allow a normal theme-set to finish attaching applet and extension CSS.
+    this.pending = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 250, () => {
+      this.pending = 0;
+      if (this.menu.active && !Main.screensaverController.locked) this.restore();
+      return GLib.SOURCE_REMOVE;
+    });
+  }
+  restore() {
+    const sheet = this.menu.path + "/stylesheet.css";
+    const theme = this.context.get_theme();
+    // Cinnamon 6.8 also replaces St.Theme on a video memory purge. A partial
+    // reload skips theme-set, leaving the applet and extension sheets behind.
+    const missing = !theme.get_custom_stylesheets().includes(sheet) && GLib.file_test(sheet, GLib.FileTest.IS_REGULAR);
+    if (missing) {
+      this.reloading = true;
+      try {
+        Main.themeManager._changeTheme();
+      } finally {
+        this.reloading = false;
+      }
+    }
+    if (!this.refreshCaches) return;
+    this.refreshCaches = false;
+    const fonts = Clutter.get_font_map();
+    imports.gi.CoglPango.font_map_clear_glyph_cache(fonts);
+    fonts.changed();
+    // The full theme change already refreshes the GTK icon search path.
+    if (!missing) St.TextureCache.get_default().get_icon_theme().emit("changed");
+    global.stage.queue_redraw();
+  }
+  destroy() {
+    if (this.pending) GLib.source_remove(this.pending);
+    this.context.disconnect(this.themeId);
+    global.display.disconnect(this.displayId);
+    Main.screensaverController.disconnect(this.lockId);
+  }
+}
+
 var MenuControls = class MenuControls {
   constructor(owner, orientation, path) {
     this.owner = owner;
@@ -219,6 +282,7 @@ var MenuControls = class MenuControls {
     }
     this.themeId = this.theme.connect("changed::name", () => this.refresh());
     this.refresh();
+    this.recovery = new PanelRecovery(this);
   }
   localIcon(name, size = 20) {
     const mark = icon("view-grid", size);
@@ -480,6 +544,7 @@ var MenuControls = class MenuControls {
     }
   }
   destroy() {
+    this.recovery.destroy();
     this.clearBackgrounds();
     this.theme.disconnect(this.themeId);
     this.details.destroy();

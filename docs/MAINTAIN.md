@@ -7,7 +7,8 @@
 | 位置 | 用途 |
 | --- | --- |
 | [themes/](../themes/) | 深浅两版 Cinnamon 桌面和 GTK 样式 |
-| [panels/](../panels/) | 清风、浮岛、一屏菜单、日历与通知 |
+| [panels/](../panels/) | 清风、浮岛、一屏菜单，以及日历与通知、控制中心、监控读数、按键提示、横栏概览、系统弹窗和锁屏扩展 |
+| [nemo/](../nemo/) | 桌面与文件管理器右键菜单、文件操作弹窗 |
 | [icons/](../icons/) | 文件夹、文件类型、应用和操作图标 |
 | [wallpapers/](../wallpapers/) | 松霭山湖深浅两版，由 [构建脚本](../scripts/build_wallpapers.py) 生成 |
 | [cursors/](../cursors/) | 五套 Xcursor 主题、兼容名称与缩略图 |
@@ -18,6 +19,8 @@
 | `dist/` | 本地生成的发布包与校验文件，未纳入版本控制 |
 
 ## <img src="images/sections/build.svg" width="36" alt="构建">维护和发布
+
+改动四格菜单后，运行 `bash tests/check_panel_recovery.sh`。测试在 Xvfb 中启动独立的 Cinnamon 6.8 会话，模拟主题加载不完整、显存清空和解锁事件，检查右键菜单样式、缓存刷新和小程序重载。需要 `xvfb`、`xauth`、`dbus-run-session`、`python3-gi` 和 `python3-cairo`。
 
 <details>
 <summary>修改桌面、应用样式和图标</summary>

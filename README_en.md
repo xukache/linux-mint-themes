@@ -9,11 +9,12 @@
 
 <p align="center">
   <strong>Pineveil for Linux Mint Cinnamon</strong><br>
-  Windows, icons and panels follow system colors. Choose wallpapers per screen or keep the Start menu dark.
+  Folders, panels and the lock screen follow system colors. Add a calendar, control center, on-screen display or workspace overview as needed.
 </p>
 
 <p align="center">
-  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz"><strong>Download Pineveil</strong></a> ·
+  <a href="https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz"><strong>Download release</strong></a> ·
+  <a href="#get-the-current-source">Get the current source</a> ·
   <a href="#install">Install</a> ·
   <a href="https://github.com/xukache/linux-mint-themes/releases/latest">Release notes</a>
 </p>
@@ -25,13 +26,15 @@
   <sub>Qingfeng · Light　 /　 Fudao · Dark</sub>
 </p>
 
-<p align="center"><a href="#optional-cinnamon-panels">Panels</a> · <a href="#desktop-preview">Wallpapers</a> · <a href="#file-icons">Icons</a> · <a href="#cursor-themes">Cursors</a></p>
+<p align="center"><a href="#optional-cinnamon-panels">Panels</a> · <a href="#optional-features">8 optional features</a> · <a href="#desktop-preview">Wallpapers</a> · <a href="#file-icons">Icons</a> · <a href="#cursor-themes">Cursors</a></p>
 
 ## <img src="docs/images/sections/install.svg" width="36" alt="Download tray">Install
 
 Install `papirus-icon-theme` from Software Manager for fallback icons. Skip this for [cursors only](#cursor-themes).
 
-Extract [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz) on Linux. Open a terminal in `Pineveil` and run this as your regular user without `sudo`.
+For the [control center, OSD, lock screen and other optional features](#optional-features), [get the current source](#get-the-current-source). **Release 1.1.0** includes the base themes, icons, wallpapers, cursors, both panels and the Start menu.
+
+To use the release, extract [Pineveil.tar.xz](https://github.com/xukache/linux-mint-themes/releases/latest/download/Pineveil.tar.xz) on Linux. Open a terminal in `Pineveil` and run this as your regular user without `sudo`.
 
 ```sh
 ./install.sh
@@ -59,15 +62,16 @@ cd Pineveil
 
 </details>
 
-<details>
-<summary>Get the source with Git instead</summary>
+### Get the current source
+
+Clone `main` on Linux to preserve icon and cursor symlinks.
 
 ```sh
 git clone --depth 1 https://github.com/xukache/linux-mint-themes.git
 cd linux-mint-themes
 ```
 
-</details>
+Run the commands below from this directory. If you already have a checkout on `main`, save any local changes first and run `git pull --ff-only`.
 
 ### Follow system colors
 
@@ -106,6 +110,8 @@ Press <kbd>Super</kbd> to see places, categories and apps together. Scroll throu
 
 **Right-click the four-tile launcher** to switch layouts. The menu uses Chinese labels. Choose **配置** (Configure) to preview the layouts and adjust **顶栏透明度** (panel transparency). Each layout remembers its own value across light and dark modes. The reset arrow restores an opaque background. The gear opens Cinnamon’s native settings. Choose **关于** (About) for keyboard shortcuts.
 
+**Panel recovery** is built into the current launcher. It refreshes text and icon caches after unlock or a video memory purge. If Cinnamon skips the launcher stylesheet during a theme reload, Pineveil reloads the theme and extension styles while preserving the layout and transparency settings.
+
 <details>
 <summary>Keep the Start menu dark on a light desktop</summary>
 
@@ -118,38 +124,66 @@ Right-click the launcher and enable **开始菜单固定深色**. Both layouts s
 
 </details>
 
-<details>
-<summary>Optional calendar and notifications</summary>
+## Optional features
 
-On Cinnamon 6.8, enable sync first. From a version containing `panels/day@pineveil`, run `./install.sh --day`. Right-click the clock or bell to switch between A (single column) and D (calendar and notifications together). Both follow system colors. Shift-click the clock or bell to access the stock menus. Disable the extension under System Settings → Extensions to return to the stock menus.
+Choose any of the eight features below. Run each command separately from the [`main` checkout](#get-the-current-source). **The 1.1.0 release archive predates these options.** Run `./install.sh --help` to see what your copy supports.
+
+On Cinnamon 6.8, start with [`--sync` or a panel command](#follow-system-colors). If Qingfeng or Fudao is already running with sync enabled, go straight to the table. For Nemo context menus alone, you can select the Pineveil application theme manually.
+
+| Feature | Install | Where to find it |
+| --- | --- | --- |
+| Calendar and notifications | `./install.sh --day` | Right-click the clock or bell for a single column or a two-column layout |
+| Control center | `./install.sh --controls` | Right-click network, sound or power to choose separate menus, a list or a grid |
+| Memory and CPU | `./install.sh --meters` | Click a MEM or CPU percentage to open System Monitor |
+| On-screen display (OSD) | `./install.sh --osd` | Press a volume, mute or screen brightness key, or preview from the launcher |
+| Window and workspace overviews | `./install.sh --overview` | Use `Ctrl + Alt + ↓` for windows and `Ctrl + Alt + ↑` for workspaces |
+| Desktop and Nemo context menus | `./install.sh --context-menu` | Sign in again, then right-click a file, folder or empty space for icons and shortcuts |
+| Session and file dialogs | `./install.sh --dialogs` | Choose a style in 配置 → 系统弹窗 and sign in again for Nemo |
+| Lock screen | `./install.sh --lock-screen` | Choose the clock and wake layout independently in 配置 for 16 combinations |
+
+**Right-click the four-tile launcher → 配置 (Configure).** Installed OSD, dialog and lock screen options appear below the panel settings. If you use another launcher or the menu has not refreshed, open **System Settings → Extensions**. You can also disable individual Pineveil extensions there.
+
+<details>
+<summary>Which applets do the calendar and control center need?</summary>
+
+Keep one stock Calendar applet and one Notifications applet. The default 山湖 layout combines the calendar, events and notifications. Click the bell for messages alone. 素月 uses a single calendar column and one-line banners. Hover over a title to read the message. Do Not Disturb lasts for the current session.
+
+The control center needs one instance each of the stock Network, Sound and Power applets. 方格 (default) uses cards, 轻简 puts devices and sliders in one column, and 分立 opens each system menu separately. In the combined layouts, click a network name to see the list or its round toggle to change the connection. Shift-click the clock, bell or a control center icon to open its stock menu.
 
 </details>
 
 <details>
-<summary>Optional window and workspace overviews</summary>
+<summary>How do I get MEM 37% and CPU 12% in the panel?</summary>
 
-On Cinnamon 6.8, enable sync and run `./install.sh --overview` from a version containing `panels/overview@pineveil`. Press Ctrl + Alt + ↓ and drag a window onto a workspace thumbnail. Press Ctrl + Alt + ↑ for the workspace overview. The strip and switch indicator follow system colors. Alt+Tab stays unchanged. The extension uses the stock UI at scales other than 1× or with more than six workspaces. Disable it under System Settings → Extensions to restore the stock overview.
-
-</details>
-
-<details>
-<summary>Optional desktop and file manager context menus</summary>
-
-With Nemo 6.8, `python-nemo`, `python3-gi-cairo` and the Pineveil GTK theme, run `./install.sh --context-menu` and sign in again. Native file, folder and background menus use line icons and shortcut hints in both light and dark mode. Remove `~/.local/share/nemo-python/extensions/pineveil_context.py` and sign in again to restore the original appearance.
+Add `mem-monitor-text@datanom.net`, `cpu-monitor-text@gnemonix` or both to the panel first. Pineveil matches the labels and percentages in size and color. The applets keep collecting readings and handling memory alerts. Clicking a reading opens the Resources tab in Superlight System Monitor when available, with the applet’s original launch action as a fallback.
 
 </details>
 
 <details>
-<summary>Optional lock screen</summary>
+<summary>How do I mix OSD and lock screen styles?</summary>
 
-With Pineveil sync active and the built-in Cinnamon 6.8 screen locker enabled, run `./install.sh --lock-screen`. Right-click the Pineveil launcher and open 配置 to choose the clock (锁屏) and wake layout (唤醒) independently. Both default to 松霭 and follow light and dark mode. Cinnamon still handles unlocking. You can also configure or disable 松霭 · 锁屏 in Extensions.
+- **按键提示 (OSD)** defaults to a bottom-centered pill. Choose a thin line, pill, rounded gauge or Pineveil card. Each style can sit at the top center, bottom center, top right or middle of the right edge. Only the last position uses a vertical gauge. 试显 previews the display without changing the volume.
+- **锁屏 (clock) and 唤醒 (wake layout)** each offer 极简 (minimal), 沉浸 (immersive), 信息 (status) and 松霭 (Pineveil, the default). Each monitor has its own clock. The status style respects the lock screen notification setting. This requires Cinnamon’s built-in locker. Cinnamon handles authentication, keyboard layouts and the on-screen keyboard.
 
 </details>
 
 <details>
-<summary>Optional session and file dialogs</summary>
+<summary>How do I move a window to another workspace?</summary>
 
-On Cinnamon and Nemo 6.8, enable sync, install `python-nemo`, run `./install.sh --dialogs` and sign in again. Right-click the Pineveil launcher and open 配置 → 系统弹窗 to choose 1 极简 (minimal) or 4 松霭 (landscape). 试显 shows a harmless preview. Both styles follow light and dark mode. Disable 松霭 · 系统弹窗 in Extensions to restore the original dialogs.
+In the window overview, drag a window card to a workspace thumbnail at the top. In the workspace overview, click the large preview to enter or right-click it for Cinnamon’s workspace manager. Switching with `Ctrl + Alt + ← / →` shows a thumbnail strip at the bottom.
+
+The overview keeps your existing key bindings and stock `Alt + Tab`. The primary screen shows windows from all monitors. Cinnamon’s own overview takes over with more than six workspaces or a display scale other than 1×.
+
+</details>
+
+<details>
+<summary>How do I set up or remove the Nemo integrations?</summary>
+
+Use the Pineveil application theme with Nemo 6.8 and install `python-nemo`. Context menus also require `python3-cairo` and `python3-gi-cairo`. You can install either feature or both, then sign in again once.
+
+Nemo keeps its own commands and submenus. The dialog extension covers shutdown, restart and logout confirmations, plus deletion, name conflicts, progress and errors in Nemo. Choose 极简 (minimal) or 松霭 (Pineveil, the default). 试显 previews the dialog without performing a power action.
+
+To restore the original appearance, disable 松霭 · 系统弹窗 in Extensions if installed. Move the relevant file, `pineveil_context.py` or `pineveil_dialogs.py`, out of `~/.local/share/nemo-python/extensions/` and sign in again.
 
 </details>
 
@@ -212,6 +246,8 @@ Reopen **System Settings → Themes → Advanced settings → Mouse pointer** an
 
 <details>
 <summary>Restore the stock desktop and remove selected components</summary>
+
+Disable the Pineveil extensions you added under **System Settings → Extensions**. See the [Nemo instructions](#optional-features) above to remove the file manager plugins.
 
 If you installed the optional panels, run `/usr/bin/python3 -I ~/.local/libexec/pineveil_panel.py restore` first. This restores the original panel layout and stock menu. You can then move the `Pineveil-Qingfeng-*` and `Pineveil-Fudao-*` folders out of `~/.themes/` and remove `~/.local/share/cinnamon/applets/menu@pineveil`.
 

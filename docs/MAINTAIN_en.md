@@ -7,7 +7,8 @@
 | Path | Contents |
 | --- | --- |
 | [themes/](../themes/) | Light and dark Cinnamon desktop and GTK styles |
-| [panels/](../panels/) | Qingfeng and Fudao panels, Start menu, calendar and notifications |
+| [panels/](../panels/) | Qingfeng, Fudao, the launcher and extensions for calendars and notifications, controls, meters, OSD, overviews, dialogs and the lock screen |
+| [nemo/](../nemo/) | Desktop and file manager context menus and file operation dialogs |
 | [icons/](../icons/) | Folder, file type, application and action icons |
 | [wallpapers/](../wallpapers/) | Two 4K lake wallpapers and their [build script](../scripts/build_wallpapers.py) |
 | [cursors/](../cursors/) | Five Xcursor sets, aliases and thumbnails |
@@ -18,6 +19,8 @@
 | `dist/` | Local release archives and checksums, excluded from Git |
 
 ## <img src="images/sections/build.svg" width="36" alt="Build">Maintenance and releases
+
+After changing the launcher, run `bash tests/check_panel_recovery.sh`. The test starts a private Cinnamon 6.8 session under Xvfb. It simulates a partial theme reload, a video memory purge and an unlock, then checks menu styling, cache refreshes and applet reloading. It requires `xvfb`, `xauth`, `dbus-run-session`, `python3-gi` and `python3-cairo`.
 
 <details>
 <summary>Edit desktop styles, application styles and icons</summary>
